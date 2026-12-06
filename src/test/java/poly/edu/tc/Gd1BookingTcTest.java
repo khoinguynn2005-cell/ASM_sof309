@@ -48,12 +48,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class Gd1BookingTcTest extends TcSupport {
 
     private static final String FORM = "bookingForm";
-    private static final String D3 = LocalDate.now().plusDays(3).toString();
+    // v3: H+30 nằm ngoài khoảng ngày của lịch mẫu (tối đa ngày reset + 14) -> không bao giờ trùng lịch mẫu.
+    // (Bản cũ dùng H+3: nếu DB reset trước 2 ngày thì H+3 trùng lịch mẫu #5 và các test "đặt hợp lệ" fail oan.)
+    private static final String D30 = LocalDate.now().plusDays(30).toString();
 
     @Autowired BookingRepository bookingRepository;
     @Autowired FileStorageService fileStorageService;
 
-    /** Request hợp lệ (gói 1, CV1, H+3, 09:00-10:00), ghi đè bằng các cặp (tên, giá trị). */
+    /** Request hợp lệ (gói 1, CV1, H+30, 09:00-10:00), ghi đè bằng các cặp (tên, giá trị). */
     private MockMultipartHttpServletRequestBuilder save(String... overrides) {
         Map<String, String> p = new LinkedHashMap<>();
         p.put("fullName", "Nguyễn Văn A");
@@ -61,7 +63,7 @@ class Gd1BookingTcTest extends TcSupport {
         p.put("phone", "0901234567");
         p.put("consultationPackageId", "1");
         p.put("consultantId", "1");
-        p.put("preferredDate", D3);
+        p.put("preferredDate", D30);
         p.put("preferredTime", "09:00-10:00");
         for (int i = 0; i < overrides.length; i += 2) {
             p.put(overrides[i], overrides[i + 1]);
@@ -478,8 +480,10 @@ class Gd1BookingTcTest extends TcSupport {
     @Test
     @DisplayName("TC-BOOK-44: Chuyên viên đã có lịch cùng ngày giờ -> lỗi trùng lịch")
     void book44() throws Exception {
-        // Lịch mẫu #5: CV1, H+5, 09:00-10:00 (CONFIRMED)
-        expectFieldError(save("preferredDate", LocalDate.now().plusDays(5).toString()), "preferredTime", "booking.slot.taken")
+        // v3: tự tạo lịch có sẵn thay vì đoán ngày lịch mẫu #5 (H+5 tính theo ngày reset DB -> lệch ngày là fail oan)
+        String day = LocalDate.now().plusDays(20).toString();
+        expectSaved(save("preferredDate", day));                       // lần 1: CV1, H+20, 09:00-10:00 -> lưu được
+        expectFieldError(save("preferredDate", day), "preferredTime", "booking.slot.taken")   // lần 2: y hệt -> trùng
                 .andExpect(content().string(containsString("Chuyên viên đã có lịch vào ngày và khung giờ này")));
     }
 

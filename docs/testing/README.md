@@ -58,7 +58,9 @@ Các lỗi trên có ở bản GĐ1 và **đã được sửa ở GĐ2**. Ở Y3
 | `src/test/java/poly/edu/selenium/` | Selenium + TestNG + Page Object, Extent report |
 | `.github/workflows/ci.yml` | GitHub Actions: job smoke → job full, upload báo cáo |
 
-Chạy test:
+Cấu hình DB (từ 07/12/2026): tạo file `.env` ở thư mục gốc (cạnh `pom.xml`, đã có trong `.gitignore`) gồm 3 dòng `DB_URL=...`, `DB_USERNAME=...`, `DB_PASSWORD=...`. `application.properties` đọc 3 biến này; trên CI lấy từ secret `DB_PASSWORD`.
+
+Chạy test (hiện có 349 test JUnit + 10 Selenium):
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-19"; .\mvnw.cmd clean test
@@ -69,3 +71,29 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-19"; .\mvnw.cmd test "-Dgroups=smoke
 ```
 
 Mặc định Chrome **hiện lên** khi chạy trên máy; thêm `"-Dheadless=true"` để chạy ẩn (CI dùng cách này). Báo cáo Selenium: `target/extent-report/ExtentReport.html`.
+
+## Sửa test phụ thuộc ngày reset DB + kiểm thử đột biến – 07/12/2026
+
+`database.sql` tạo ngày của lịch mẫu theo **ngày chạy script** (`@Today`), còn một số test lại tự tính ngày theo **ngày chạy test** (`LocalDate.now()`). DB không reset đúng ngày thì các test đó fail oan dù web đúng. Chỉ sửa code test (`src/test`), không đụng code web và `database.sql`:
+
+| Test | Trước | Sau |
+|---|---|---|
+| TC-BOOK-44, TC-CHK-05, `CartCheckoutTest.checkout_chuyenVienDaBanGioDo_bichan` | Đặt trùng "lịch mẫu #5 ở H+5" | Tự tạo 1 lịch (CV1, H+20, 09:00-10:00) rồi đặt lại y hệt |
+| TC-SCH-01 | Mong đợi H+5, H+14 | Đọc ngày thật của lịch #5, #8 từ DB, chỉ giữ buổi chưa qua |
+| TC-ADM-BKG-03 | Lọc ngày đặt = hôm nay | Lọc theo ngày đặt thật của lịch #8 (đọc từ DB) |
+| Ngày mặc định của form đặt lịch (`Gd1BookingTcTest`, `Gd1UploadLimitTcTest`, `BookingControllerTest`) | H+3 (trùng lịch mẫu #5 khi DB reset trước 2 ngày) | H+30, nằm ngoài khoảng ngày của lịch mẫu (tối đa +14) |
+
+Kiểm chứng (DB reset 05/12, chạy 07/12, **không reset lại**), log trong `results/debug/`:
+
+| Bước | Kết quả | Log |
+|---|---|---|
+| Trước khi sửa, 4 test | 4 đỏ (vd TC-SCH-01 mong 12/12, 21/12 nhưng DB có 10/12, 19/12) | `Y3_4test_truoc_sua_0712.log` |
+| Sau khi sửa, 4 test | 4 xanh | `Y3_4test_sau_sua_0712.log` |
+| Đột biến 1: tắt kiểm tra trùng lịch (`BookingService`) | TC-BOOK-44, TC-CHK-05 + test cũ đỏ | `Y3_mutation1_trung_lich_0712.log` |
+| Đột biến 2: lịch chuyên viên hiện cả buổi đã qua | TC-SCH-01 đỏ | `Y3_mutation2_buoi_da_qua_0712.log` |
+| Đột biến 3: lọc ngày đặt `<=` thành `<` (`BookingRepository`) | TC-ADM-BKG-03 đỏ (mong [8], nhận []) | `Y3_mutation3_loc_ngay_0712.log` |
+| Trả code web về nguyên trạng, chạy toàn bộ | JUnit 315/315, Selenium 10/10, BUILD SUCCESS; DB vẫn 8 lịch / 12 chi tiết | `Y3_full_sau_sua_0712.log` |
+| Nhánh `main` mới (có thêm PR #1: cấu hình DB bằng `.env`, `testlog/` +34 test), **chưa** có bản sửa | 349 test: 19 fail, đều là test lệch ngày ở trên; Selenium 10/10 | `Y3_full_main_0712.log` |
+| Nhánh `main` mới + bản sửa | **JUnit 349/349**, Selenium 10/10, BUILD SUCCESS; DB vẫn 8 lịch / 12 chi tiết | `Y3_full_main_sau_sua_0712.log` |
+
+Lưu ý: SQL Server Express bật `AUTO_CLOSE` cho database này; khi máy thiếu RAM, kết nối đầu tiên có thể "Read timed out" / "Cannot open database". Mở sẵn một kết nối (SSMS) trong lúc chạy test thì hết.

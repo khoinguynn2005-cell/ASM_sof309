@@ -1,0 +1,1488 @@
+00:44:12.074 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.CartCheckoutTest]: CartCheckoutTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:44:12.331 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.CartCheckoutTest
+00:44:12.541 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-07T00:44:12.940+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.CartCheckoutTest                : Starting CartCheckoutTest using Java 19.0.1 with PID 9828 (started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm)
+2026-12-07T00:44:12.942+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.CartCheckoutTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T00:44:13.893+07:00  INFO 9828 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T00:44:13.990+07:00  INFO 9828 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 7 JPA repository interfaces.
+2026-12-07T00:44:15.026+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07T00:44:15.130+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-07T00:44:15.782+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T00:44:15.821+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T00:44:16.206+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: a4d36a98-c976-4c71-901a-004931f8e495
+2026-12-07T00:44:16.209+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T00:44:16.552+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T00:44:17.847+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T00:44:21.641+07:00  INFO 9828 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T00:44:21.929+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T00:44:25.745+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T00:44:25.746+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T00:44:25.748+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-07T00:44:25.782+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.CartCheckoutTest                : Started CartCheckoutTest in 13.255 seconds (process running for 15.718)
+2026-12-07T00:44:25.786+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-07T00:44:25.789+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-07T00:44:25.789+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-07T00:44:25.789+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-07T00:44:25.791+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-07T00:44:25.811+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-07T00:44:25.815+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-07T00:44:25.825+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-07T00:44:25.829+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-07T00:44:25.833+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-07T00:44:25.836+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-07T00:44:25.838+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-07T00:44:26.497+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:26 | GET /cart/add/1 | user=- | role=GUEST | ALLOWED | 302 | 133ms
+2026-12-07T00:44:26.526+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:26 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 20ms
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-07T00:44:26.680+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:26 | POST /booking/checkout | user=minhlinh | role=STUDENT | ALLOWED | 302 | 150ms
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+2026-12-07T00:44:26.691+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:26 | GET /cart/add/2 | user=- | role=GUEST | ALLOWED | 302 | 6ms
+2026-12-07T00:44:26.693+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:26 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 1ms
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        c1_0.FullName
+2026-12-07T00:44:27.196+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:27 | GET /booking/checkout | user=minhlinh | role=STUDENT | ALLOWED | 200 | 502ms
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /cart/add/1
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@fbd0581}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#add(Integer, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.add.success
+        Attribute = messageArg
+            value = La bàn sự nghiệp của bạn
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /cart/update
+       Parameters = {items[0].packageId=[1], items[0].consultantId=[1], items[0].preferredDate=[2026-12-27], items[0].preferredTime=[09:00-10:00]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@fbd0581}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#update(CartUpdateForm, BindingResult, String, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.update.success
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /booking/checkout
+       Parameters = {fullName=[B], email=[b@gmail.com], phone=[0901234567]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=checkout.success, messageArg=69}, targetRequestPath=/booking/detail/69, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@53f92771, scopedTarget.cartService=poly.edu.service.CartService@fbd0581}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#checkout(CheckoutForm, BindingResult, Model, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/booking/detail/69
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = checkout.success
+        Attribute = messageArg
+            value = 69
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/booking/detail/69"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /booking/detail/69
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /cart/add/2
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@6ed80c52}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#add(Integer, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.add.success
+        Attribute = messageArg
+            value = Chọn ngành đúng ngay từ đầu
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /cart/update
+       Parameters = {items[0].packageId=[2], items[0].consultantId=[1], items[0].preferredDate=[2026-12-27], items[0].preferredTime=[09:00-10:00]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@6ed80c52}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#update(CartUpdateForm, BindingResult, String, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.update.success
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /booking/checkout
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@6db22fce, scopedTarget.cartService=poly.edu.service.CartService@6ed80c52}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#checkoutForm(Model, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = booking/checkout
+             View = null
+        Attribute = currentPath
+            value = /booking/checkout
+        Attribute = langUrlVi
+            value = /booking/checkout?lang=vi
+        Attribute = langUrlEn
+            value = /booking/checkout?lang=en
+        Attribute = currentUser
+            value = poly.edu.dto.AuthUser@6db22fce
+           errors = []
+        Attribute = cartCount
+            value = 1
+        Attribute = checkoutForm
+            value = CheckoutForm(fullName=Nguyễn Minh Linh, email=minhlinh@student.edu.vn, phone=null, note=null)
+           errors = []
+        Attribute = items
+            value = [CartItem(packageId=2, packageName=Chọn ngành đúng ngay từ đầu, imageUrl=https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=760&q=80, price=350000.0, duration=45, consultantId=1, preferredDate=2026-12-27, preferredTime=09:00-10:00)]
+        Attribute = packageMap
+            value = {2=poly.edu.entity.ConsultationPackage@32144b3c}
+        Attribute = consultantMap
+            value = {1=poly.edu.entity.Consultant@66ffee26, 2=poly.edu.entity.Consultant@6da42046, 3=poly.edu.entity.Consultant@5647e00b, 4=poly.edu.entity.Consultant@1ff45d4f, 5=poly.edu.entity.Consultant@43645c21, 6=poly.edu.entity.Consultant@2d907fcc}
+        Attribute = problems
+            value = {}
+        Attribute = total
+            value = 350000.0
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"vi", Content-Type:"text/html;charset=UTF-8"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<!--
+    Xác nhận đặt lịch /booking/checkout (BOOKING-01) - cần đăng nhập Student.
+    Model: checkoutForm, items (giỏ), packageMap (gói đọc lại từ DB -> giá mới nhất),
+           consultantMap, problems (Map id gói -> danh sách key lỗi), total
+    Có lỗi ở bất kỳ gói nào thì không cho xác nhận, phải quay lại giỏ sửa.
+-->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>Xác nhận đặt lịch · CareerPath Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/booking/checkout?lang=vi" title="Tiếng Việt" class="active">VI</a>
+                    <span>|</span>
+                    <a href="/booking/checkout?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+
+                <!-- Khách + Student: đặt lịch, lịch đã đặt -->
+                
+                    <a class="nav-link" href="/booking/form">Đặt lịch</a>
+                    <a class="nav-link" href="/booking/list">Lịch đã đặt</a>
+                
+                <!-- Consultant: lịch được phân công -->
+                
+                <!-- Admin: khu quản trị -->
+                
+
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: chỉ Khách và Student (đúng ma trận phân quyền /cart/**) -->
+                <a class="cart-link" href="/cart/index">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span>Giỏ đặt lịch</span>
+                    <span class="cart-count">1</span>
+                </a>
+
+                <!-- Chưa đăng nhập -->
+                
+
+                <!-- Đã đăng nhập: tên + menu thả xuống (hiện khi rê chuột / bấm vào) -->
+                <div class="profile-menu">
+                    <button class="profile-trigger" type="button">
+                        <span class="avatar avatar-small">MI</span>
+                        <span class="profile-name">Nguyễn Minh Linh</span>
+                        <span class="role-badge">Sinh viên</span>
+                        <span class="chevron">⌄</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        
+                            <a href="/booking/list">Lịch đã đặt</a>
+                            <a href="/booking/my-packages">Gói đã từng đặt</a>
+                        
+                        
+                        
+                        <a href="/account/profile">Hồ sơ cá nhân</a>
+                        <a href="/account/change-password">Đổi mật khẩu</a>
+                        <a href="/auth/logout">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!--
+    Thông báo flash dùng chung: Controller gọi
+      redirectAttributes.addFlashAttribute("successKey" | "errorKey", "key.trong.messages")
+      (+ "messageArg" nếu câu thông báo có {0})
+    rồi redirect -> trang đích hiện thông báo 1 lần.
+-->
+
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> ĐẶT LỊCH TƯ VẤN</div>
+            <h1>Xác nhận đặt lịch</h1>
+            <p>Kiểm tra lại các buổi tư vấn và thông tin liên hệ trước khi xác nhận.</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container booking-layout">
+            <form class="form-card" action="/booking/checkout" method="post" novalidate>
+                <!-- Lỗi ở các buổi trong giỏ -->
+                
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Gói tư vấn</th>
+                            <th>Chuyên viên</th>
+                            <th>Thời gian</th>
+                            <th class="right">Giá</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <b>Chọn ngành đúng ngay từ đầu</b>
+                                
+                            </td>
+                            <td>Nguyễn Anh Tuấn</td>
+                            <td class="nowrap">
+                                27/12/2026
+                                <br><small class="muted">09:00-10:00</small>
+                            </td>
+                            <td class="right nowrap">350.000 ₫</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3" class="right"><b>Tổng tiền</b></td>
+                            <td class="right nowrap"><b>350.000 ₫</b></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <h3 class="section-title form-section">Thông tin liên hệ</h3>
+                
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="fullName">Họ tên <span class="required">*</span></label>
+                        <input type="text" maxlength="100" id="fullName" name="fullName" value="Nguyễn Minh Linh">
+                        
+                    </div>
+                    <div class="field">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" maxlength="100" id="email" name="email" value="minhlinh@student.edu.vn">
+                        
+                    </div>
+                    <div class="field">
+                        <label for="phone">Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" maxlength="11" inputmode="numeric" id="phone" name="phone" value="">
+                        
+                    </div>
+                    <div class="field full">
+                        <label for="note">Ghi chú</label>
+                        <textarea maxlength="255" id="note" name="note"></textarea>
+                        
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-orange" type="submit">
+                        Xác nhận đặt lịch <span>→</span></button>
+                    <a class="button button-outline" href="/cart/index">Quay lại giỏ</a>
+                </div>
+            </form>
+            <aside class="booking-aside">
+                <h3>Lưu ý khi đặt lịch</h3>
+                <ul>
+                    <li>Mỗi gói trong giỏ là một buổi tư vấn trong cùng một lịch đặt.</li>
+                    <li>Giá được tính theo giá hiện tại của gói.</li>
+                    <li>Đặt thành công, giỏ sẽ được làm trống.</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 15.49 s <<< FAILURE! -- in poly.edu.CartCheckoutTest
+[ERROR] poly.edu.CartCheckoutTest.checkout_chuyenVienDaBanGioDo_bichan -- Time elapsed: 1.381 s <<< FAILURE!
+java.lang.AssertionError: 
+Model attribute 'problems'
+Expected: map containing [<2>->ANYTHING]
+     but: map was []
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ModelResultMatchers.lambda$attribute$0(ModelResultMatchers.java:64)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at poly.edu.CartCheckoutTest.checkout_chuyenVienDaBanGioDo_bichan(CartCheckoutTest.java:130)
+
+2026-12-07T00:44:27.249+07:00  INFO 9828 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.CartCheckoutTcTest]: CartCheckoutTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T00:44:27.251+07:00  INFO 9828 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T00:44:27.288+07:00  INFO 9828 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.CartCheckoutTcTest
+2026-12-07T00:44:27.302+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-07T00:44:27.338+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.tc.CartCheckoutTcTest           : Starting CartCheckoutTcTest using Java 19.0.1 with PID 9828 (started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm)
+2026-12-07T00:44:27.339+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.tc.CartCheckoutTcTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T00:44:27.593+07:00  INFO 9828 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T00:44:27.618+07:00  INFO 9828 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 7 JPA repository interfaces.
+2026-12-07T00:44:27.710+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07T00:44:27.741+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T00:44:27.742+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-07T00:44:27.769+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection ConnectionID:11 ClientConnectionId: 733a62ca-fc2d-4a88-aff2-2bbd2d099a9c
+2026-12-07T00:44:27.769+07:00  INFO 9828 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-07T00:44:28.166+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T00:44:28.265+07:00  INFO 9828 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T00:44:29.159+07:00  INFO 9828 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T00:44:29.489+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T00:44:29.489+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T00:44:29.491+07:00  INFO 9828 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-07T00:44:29.502+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.tc.CartCheckoutTcTest           : Started CartCheckoutTcTest in 2.201 seconds (process running for 19.439)
+2026-12-07T00:44:29.503+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-07T00:44:29.503+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-07T00:44:29.503+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-07T00:44:29.503+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-07T00:44:29.504+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-07T00:44:29.507+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-07T00:44:29.508+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-07T00:44:29.510+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-07T00:44:29.512+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-07T00:44:29.513+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-07T00:44:29.514+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-07T00:44:29.514+07:00  INFO 9828 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-07T00:44:29.539+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | GET /cart/add/1 | user=- | role=GUEST | ALLOWED | 302 | 15ms
+2026-12-07T00:44:29.543+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 3ms
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-07T00:44:29.572+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | POST /booking/checkout | user=minhlinh | role=STUDENT | ALLOWED | 302 | 27ms
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+2026-12-07T00:44:29.576+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | GET /cart/add/2 | user=- | role=GUEST | ALLOWED | 302 | 3ms
+2026-12-07T00:44:29.578+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 1ms
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        c1_0.FullName
+2026-12-07T00:44:29.643+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | GET /booking/checkout | user=minhlinh | role=STUDENT | ALLOWED | 200 | 64ms
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /cart/add/1
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@3c92e802}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#add(Integer, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.add.success
+        Attribute = messageArg
+            value = La bàn sự nghiệp của bạn
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /cart/update
+       Parameters = {items[0].packageId=[1], items[0].consultantId=[1], items[0].preferredDate=[2026-12-27], items[0].preferredTime=[09:00-10:00]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@3c92e802}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#update(CartUpdateForm, BindingResult, String, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.update.success
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /booking/checkout
+       Parameters = {fullName=[B], email=[b@gmail.com], phone=[0901234567]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=La bàn sự nghiệp của bạn}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=checkout.success, messageArg=70}, targetRequestPath=/booking/detail/70, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@2c895dff, scopedTarget.cartService=poly.edu.service.CartService@3c92e802}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#checkout(CheckoutForm, BindingResult, Model, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/booking/detail/70
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = checkout.success
+        Attribute = messageArg
+            value = 70
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/booking/detail/70"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /booking/detail/70
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /cart/add/2
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@37548587}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#add(Integer, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.add.success
+        Attribute = messageArg
+            value = Chọn ngành đúng ngay từ đầu
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /cart/update
+       Parameters = {items[0].packageId=[2], items[0].consultantId=[1], items[0].preferredDate=[2026-12-27], items[0].preferredTime=[09:00-10:00]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], scopedTarget.cartService=poly.edu.service.CartService@37548587}
+
+Handler:
+             Type = poly.edu.controller.CartController
+           Method = poly.edu.controller.CartController#update(CartUpdateForm, BindingResult, String, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/cart/index
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = successKey
+            value = cart.update.success
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/cart/index"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /cart/index
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /booking/checkout
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={successKey=cart.add.success, messageArg=Chọn ngành đúng ngay từ đầu}, targetRequestPath=/cart/index, targetRequestParams={}], FlashMap [attributes={successKey=cart.update.success}, targetRequestPath=/cart/index, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@1d047267, scopedTarget.cartService=poly.edu.service.CartService@37548587}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#checkoutForm(Model, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = booking/checkout
+             View = null
+        Attribute = currentPath
+            value = /booking/checkout
+        Attribute = langUrlVi
+            value = /booking/checkout?lang=vi
+        Attribute = langUrlEn
+            value = /booking/checkout?lang=en
+        Attribute = currentUser
+            value = poly.edu.dto.AuthUser@1d047267
+           errors = []
+        Attribute = cartCount
+            value = 1
+        Attribute = checkoutForm
+            value = CheckoutForm(fullName=Nguyễn Minh Linh, email=minhlinh@student.edu.vn, phone=null, note=null)
+           errors = []
+        Attribute = items
+            value = [CartItem(packageId=2, packageName=Chọn ngành đúng ngay từ đầu, imageUrl=https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=760&q=80, price=350000.0, duration=45, consultantId=1, preferredDate=2026-12-27, preferredTime=09:00-10:00)]
+        Attribute = packageMap
+            value = {2=poly.edu.entity.ConsultationPackage@a4822d0}
+        Attribute = consultantMap
+            value = {1=poly.edu.entity.Consultant@67943f4b, 2=poly.edu.entity.Consultant@5cb8009e, 3=poly.edu.entity.Consultant@14eb6c42, 4=poly.edu.entity.Consultant@3771cad9, 5=poly.edu.entity.Consultant@3e898efe, 6=poly.edu.entity.Consultant@70224e31}
+        Attribute = problems
+            value = {}
+        Attribute = total
+            value = 350000.0
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"vi", Content-Type:"text/html;charset=UTF-8"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<!--
+    Xác nhận đặt lịch /booking/checkout (BOOKING-01) - cần đăng nhập Student.
+    Model: checkoutForm, items (giỏ), packageMap (gói đọc lại từ DB -> giá mới nhất),
+           consultantMap, problems (Map id gói -> danh sách key lỗi), total
+    Có lỗi ở bất kỳ gói nào thì không cho xác nhận, phải quay lại giỏ sửa.
+-->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>Xác nhận đặt lịch · CareerPath Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/booking/checkout?lang=vi" title="Tiếng Việt" class="active">VI</a>
+                    <span>|</span>
+                    <a href="/booking/checkout?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+
+                <!-- Khách + Student: đặt lịch, lịch đã đặt -->
+                
+                    <a class="nav-link" href="/booking/form">Đặt lịch</a>
+                    <a class="nav-link" href="/booking/list">Lịch đã đặt</a>
+                
+                <!-- Consultant: lịch được phân công -->
+                
+                <!-- Admin: khu quản trị -->
+                
+
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: chỉ Khách và Student (đúng ma trận phân quyền /cart/**) -->
+                <a class="cart-link" href="/cart/index">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span>Giỏ đặt lịch</span>
+                    <span class="cart-count">1</span>
+                </a>
+
+                <!-- Chưa đăng nhập -->
+                
+
+                <!-- Đã đăng nhập: tên + menu thả xuống (hiện khi rê chuột / bấm vào) -->
+                <div class="profile-menu">
+                    <button class="profile-trigger" type="button">
+                        <span class="avatar avatar-small">MI</span>
+                        <span class="profile-name">Nguyễn Minh Linh</span>
+                        <span class="role-badge">Sinh viên</span>
+                        <span class="chevron">⌄</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        
+                            <a href="/booking/list">Lịch đã đặt</a>
+                            <a href="/booking/my-packages">Gói đã từng đặt</a>
+                        
+                        
+                        
+                        <a href="/account/profile">Hồ sơ cá nhân</a>
+                        <a href="/account/change-password">Đổi mật khẩu</a>
+                        <a href="/auth/logout">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!--
+    Thông báo flash dùng chung: Controller gọi
+      redirectAttributes.addFlashAttribute("successKey" | "errorKey", "key.trong.messages")
+      (+ "messageArg" nếu câu thông báo có {0})
+    rồi redirect -> trang đích hiện thông báo 1 lần.
+-->
+
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> ĐẶT LỊCH TƯ VẤN</div>
+            <h1>Xác nhận đặt lịch</h1>
+            <p>Kiểm tra lại các buổi tư vấn và thông tin liên hệ trước khi xác nhận.</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container booking-layout">
+            <form class="form-card" action="/booking/checkout" method="post" novalidate>
+                <!-- Lỗi ở các buổi trong giỏ -->
+                
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Gói tư vấn</th>
+                            <th>Chuyên viên</th>
+                            <th>Thời gian</th>
+                            <th class="right">Giá</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <b>Chọn ngành đúng ngay từ đầu</b>
+                                
+                            </td>
+                            <td>Nguyễn Anh Tuấn</td>
+                            <td class="nowrap">
+                                27/12/2026
+                                <br><small class="muted">09:00-10:00</small>
+                            </td>
+                            <td class="right nowrap">350.000 ₫</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3" class="right"><b>Tổng tiền</b></td>
+                            <td class="right nowrap"><b>350.000 ₫</b></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <h3 class="section-title form-section">Thông tin liên hệ</h3>
+                
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="fullName">Họ tên <span class="required">*</span></label>
+                        <input type="text" maxlength="100" id="fullName" name="fullName" value="Nguyễn Minh Linh">
+                        
+                    </div>
+                    <div class="field">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" maxlength="100" id="email" name="email" value="minhlinh@student.edu.vn">
+                        
+                    </div>
+                    <div class="field">
+                        <label for="phone">Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" maxlength="11" inputmode="numeric" id="phone" name="phone" value="">
+                        
+                    </div>
+                    <div class="field full">
+                        <label for="note">Ghi chú</label>
+                        <textarea maxlength="255" id="note" name="note"></textarea>
+                        
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-orange" type="submit">
+                        Xác nhận đặt lịch <span>→</span></button>
+                    <a class="button button-outline" href="/cart/index">Quay lại giỏ</a>
+                </div>
+            </form>
+            <aside class="booking-aside">
+                <h3>Lưu ý khi đặt lịch</h3>
+                <ul>
+                    <li>Mỗi gói trong giỏ là một buổi tư vấn trong cùng một lịch đặt.</li>
+                    <li>Giá được tính theo giá hiện tại của gói.</li>
+                    <li>Đặt thành công, giỏ sẽ được làm trống.</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.425 s <<< FAILURE! -- in GĐ2 – Giỏ đặt lịch & checkout
+[ERROR] poly.edu.tc.CartCheckoutTcTest.chk05 -- Time elapsed: 0.143 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Gói 2 phải bị báo trùng lịch (booking.slot.taken) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at poly.edu.tc.CartCheckoutTcTest.chk05(CartCheckoutTcTest.java:243)
+
+2026-12-07T00:44:29.675+07:00  INFO 9828 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1BookingTcTest]: Gd1BookingTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T00:44:29.676+07:00  INFO 9828 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T00:44:29.681+07:00  INFO 9828 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1BookingTcTest
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-07T00:44:29.750+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | POST /booking/save | user=minhlinh | role=STUDENT | ALLOWED | 302 | 31ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-07T00:44:29.768+07:00  INFO 9828 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:44:29 | POST /booking/save | user=minhlinh | role=STUDENT | ALLOWED | 302 | 8ms
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /booking/save
+       Parameters = {fullName=[Nguyễn Văn A], email=[a@gmail.com], phone=[0901234567], consultationPackageId=[1], consultantId=[1], preferredDate=[2026-12-27], preferredTime=[09:00-10:00]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8"]
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={savedBookingId=71}, targetRequestPath=/booking/list, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@15d0cd8c, scopedTarget.cartService=poly.edu.service.CartService@3650cc1a}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#save(BookingForm, BindingResult, RedirectAttributes, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/booking/list
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = savedBookingId
+            value = 71
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/booking/list"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /booking/list
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /booking/save
+       Parameters = {fullName=[Nguyễn Văn A], email=[a@gmail.com], phone=[0901234567], consultationPackageId=[1], consultantId=[1], preferredDate=[2026-12-27], preferredTime=[09:00-10:00]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8"]
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={savedBookingId=72}, targetRequestPath=/booking/list, targetRequestParams={}]], authUser=poly.edu.dto.AuthUser@7c3f358c, scopedTarget.cartService=poly.edu.service.CartService@18456783}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#save(BookingForm, BindingResult, RedirectAttributes, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/booking/list
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = savedBookingId
+            value = 72
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/booking/list"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /booking/list
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.127 s <<< FAILURE! -- in GĐ1 – Đặt lịch nhanh (/booking/form)
+[ERROR] poly.edu.tc.Gd1BookingTcTest.book44 -- Time elapsed: 0.110 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<302>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at poly.edu.tc.Gd1BookingTcTest.expectFieldError(Gd1BookingTcTest.java:87)
+	at poly.edu.tc.Gd1BookingTcTest.book44(Gd1BookingTcTest.java:486)
+
+[ERROR] Failures: 
+[ERROR]   CartCheckoutTest.checkout_chuyenVienDaBanGioDo_bichan:130 Model attribute 'problems'
+Expected: map containing [<2>->ANYTHING]
+     but: map was []
+[ERROR]   CartCheckoutTcTest.chk05:243 Gói 2 phải bị báo trùng lịch (booking.slot.taken) ==> expected: <true> but was: <false>
+[ERROR]   Gd1BookingTcTest.book44:486->expectFieldError:87 Status expected:<200> but was:<302>
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project CareerPathBooking: There are test failures.
+[ERROR] 
+[ERROR] See D:\FPT-study\JAVA203_MrBinh\asm\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

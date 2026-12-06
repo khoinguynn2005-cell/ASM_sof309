@@ -1,0 +1,397 @@
+00:36:53.479 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.tc.AdminCrudTcTest]: AdminCrudTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:36:53.486 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:36:53.934 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.AdminCrudTcTest
+00:36:54.229 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-07T00:36:54.790+07:00  INFO 2684 --- [CareerPathBooking] [           main] poly.edu.tc.AdminCrudTcTest              : Starting AdminCrudTcTest using Java 19.0.1 with PID 2684 (started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm)
+2026-12-07T00:36:54.794+07:00  INFO 2684 --- [CareerPathBooking] [           main] poly.edu.tc.AdminCrudTcTest              : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T00:36:55.901+07:00  INFO 2684 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T00:36:56.020+07:00  INFO 2684 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 104 ms. Found 7 JPA repository interfaces.
+2026-12-07T00:36:57.178+07:00  INFO 2684 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-07T00:36:57.288+07:00  INFO 2684 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-07T00:36:57.883+07:00  INFO 2684 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T00:36:57.919+07:00  INFO 2684 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T00:36:58.297+07:00  INFO 2684 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 739c5fec-d4eb-455b-be0d-7be85505a918
+2026-12-07T00:36:58.300+07:00  INFO 2684 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T00:36:58.506+07:00  INFO 2684 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T00:37:00.235+07:00  INFO 2684 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T00:37:03.900+07:00  INFO 2684 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T00:37:04.133+07:00  INFO 2684 --- [CareerPathBooking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T00:37:07.492+07:00  INFO 2684 --- [CareerPathBooking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T00:37:07.492+07:00  INFO 2684 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T00:37:07.496+07:00  INFO 2684 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-07T00:37:07.542+07:00  INFO 2684 --- [CareerPathBooking] [           main] poly.edu.tc.AdminCrudTcTest              : Started AdminCrudTcTest in 13.33 seconds (process running for 16.191)
+2026-12-07T00:37:07.548+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-07T00:37:07.550+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-07T00:37:07.551+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-07T00:37:07.551+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-07T00:37:07.556+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-07T00:37:07.586+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-07T00:37:07.592+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-07T00:37:07.602+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-07T00:37:07.608+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-07T00:37:07.613+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-07T00:37:07.619+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-07T00:37:07.619+07:00  INFO 2684 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Hibernate: 
+    select
+        b1_0.Id,
+        b1_0.Username,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    where
+        b1_0.Id=?
+Hibernate: 
+    select
+        distinct top (?) b1_0.Id,
+        b1_0.Username,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    left join
+        BookingDetails d1_0 
+            on b1_0.Id=d1_0.BookingId 
+    where
+        (
+            ? is null 
+            or b1_0.Status=?
+        ) 
+        and (
+            ? is null 
+            or b1_0.BookingDate>=?
+        ) 
+        and (
+            ? is null 
+            or b1_0.BookingDate<?
+        ) 
+        and (
+            ? is null 
+            or d1_0.ConsultantId=?
+        ) 
+    order by
+        b1_0.BookingDate desc,
+        b1_0.Id desc
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    order by
+        c1_0.FullName
+2026-12-07T00:37:08.847+07:00  INFO 2684 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 07/12/2026 00:37:08 | GET /admin/booking/index | user=admin | role=ADMIN | ALLOWED | 200 | 515ms
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /admin/booking/index
+       Parameters = {from=[2026-12-05], to=[2026-12-05]}
+          Headers = []
+             Body = null
+    Session Attrs = {authUser=poly.edu.dto.AuthUser@703aca0d, scopedTarget.cartService=poly.edu.service.CartService@439df92e}
+
+Handler:
+             Type = poly.edu.controller.admin.AdminBookingController
+           Method = poly.edu.controller.admin.AdminBookingController#index(String, LocalDate, LocalDate, Integer, int, Model, HttpServletRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = admin/booking/index
+             View = null
+        Attribute = currentPath
+            value = /admin/booking/index
+        Attribute = langUrlVi
+            value = /admin/booking/index?lang=vi
+        Attribute = langUrlEn
+            value = /admin/booking/index?lang=en
+        Attribute = currentUser
+            value = poly.edu.dto.AuthUser@703aca0d
+           errors = []
+        Attribute = cartCount
+            value = 0
+        Attribute = page
+            value = Page 1 of 0 containing UNKNOWN instances
+           errors = []
+        Attribute = bookings
+            value = []
+        Attribute = pageLinks
+            value = [PageLink[type=first, number=1, url=/admin/booking/index?from=2026-12-05&to=2026-12-05&page=1, active=false, disabled=true], PageLink[type=prev, number=1, url=/admin/booking/index?from=2026-12-05&to=2026-12-05&page=1, active=false, disabled=true], PageLink[type=number, number=1, url=/admin/booking/index?from=2026-12-05&to=2026-12-05&page=1, active=true, disabled=false], PageLink[type=next, number=1, url=/admin/booking/index?from=2026-12-05&to=2026-12-05&page=1, active=false, disabled=true], PageLink[type=last, number=1, url=/admin/booking/index?from=2026-12-05&to=2026-12-05&page=1, active=false, disabled=true]]
+        Attribute = status
+            value = null
+        Attribute = from
+            value = 2026-12-05
+        Attribute = to
+            value = 2026-12-05
+        Attribute = consultantId
+            value = null
+        Attribute = statuses
+            value = [NEW, CONFIRMED, DONE, CANCELLED]
+        Attribute = consultants
+            value = [poly.edu.entity.Consultant@78a3a68b, poly.edu.entity.Consultant@577457ad, poly.edu.entity.Consultant@25d48650, poly.edu.entity.Consultant@1bb386b3, poly.edu.entity.Consultant@5f3072ac, poly.edu.entity.Consultant@47354906]
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"vi", Content-Type:"text/html;charset=UTF-8"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<!--
+    Quản lý lịch đặt /admin/booking/index (ADMIN): lọc theo ngày đặt (từ - đến), trạng thái, chuyên viên; 10 lịch / trang.
+    Model: page, bookings, pageLinks, status, from, to, consultantId, statuses, consultants
+-->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>Lịch đặt · Quản trị</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/admin/booking/index?lang=vi" title="Tiếng Việt" class="active">VI</a>
+                    <span>|</span>
+                    <a href="/admin/booking/index?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+
+                <!-- Khách + Student: đặt lịch, lịch đã đặt -->
+                
+                <!-- Consultant: lịch được phân công -->
+                
+                <!-- Admin: khu quản trị -->
+                <a class="nav-link active" href="/admin/index">Quản trị</a>
+
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: chỉ Khách và Student (đúng ma trận phân quyền /cart/**) -->
+                
+
+                <!-- Chưa đăng nhập -->
+                
+
+                <!-- Đã đăng nhập: tên + menu thả xuống (hiện khi rê chuột / bấm vào) -->
+                <div class="profile-menu">
+                    <button class="profile-trigger" type="button">
+                        <span class="avatar avatar-small avatar-admin">AD</span>
+                        <span class="profile-name">Quản trị viên</span>
+                        <span class="role-badge">Quản trị viên</span>
+                        <span class="chevron">⌄</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        
+                        
+                        
+                            <a href="/admin/index">Quản trị</a>
+                            <a href="/admin/booking/index">Quản lý lịch đặt</a>
+                            <a href="/admin/report/index">Báo cáo thống kê</a>
+                        
+                        <a href="/account/profile">Hồ sơ cá nhân</a>
+                        <a href="/account/change-password">Đổi mật khẩu</a>
+                        <a href="/auth/logout">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!--
+    Thông báo flash dùng chung: Controller gọi
+      redirectAttributes.addFlashAttribute("successKey" | "errorKey", "key.trong.messages")
+      (+ "messageArg" nếu câu thông báo có {0})
+    rồi redirect -> trang đích hiện thông báo 1 lần.
+-->
+
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <nav class="admin-nav" aria-label="Quản trị">
+    <div class="container admin-nav-inner">
+        <a href="/admin/index">Tổng quan</a>
+        <a href="/admin/category/index">Loại tư vấn</a>
+        <a href="/admin/package/index">Gói tư vấn</a>
+        <a href="/admin/consultant/index">Chuyên viên</a>
+        <a href="/admin/account/index">Tài khoản</a>
+        <a href="/admin/booking/index" class="active">Lịch đặt</a>
+        <a href="/consultant/schedule">Lịch tư vấn</a>
+        <a href="/admin/report/index">Báo cáo</a>
+    </div>
+</nav>
+    <section class="page-body">
+        <div class="container">
+            <h2 class="section-title">Lịch đặt</h2>
+            <form class="toolbar" action="/admin/booking/index" method="get">
+                <label class="toolbar-label">Ngày đặt từ</label>
+                <input type="date" name="from" value="2026-12-05">
+                <label class="toolbar-label">đến</label>
+                <input type="date" name="to" value="2026-12-05">
+                <select name="status">
+                    <option value="">Mọi trạng thái</option>
+                    <option value="NEW">Mới</option>
+                    <option value="CONFIRMED">Đã xác nhận</option>
+                    <option value="DONE">Hoàn tất</option>
+                    <option value="CANCELLED">Đã hủy</option>
+                </select>
+                <select name="consultantId">
+                    <option value="">Tất cả chuyên viên</option>
+                    <option value="6">Đặng Quốc Bảo</option>
+                    <option value="4">Lê Phương Linh</option>
+                    <option value="1">Nguyễn Anh Tuấn</option>
+                    <option value="3">Phạm Minh Quân</option>
+                    <option value="2">Trần Hà Nguyên</option>
+                    <option value="5">Võ Thanh Hằng</option>
+                </select>
+                <button class="button button-primary button-small" type="submit">Lọc</button>
+                <a class="text-link" href="/admin/booking/index">Làm mới</a>
+            </form>
+
+            <div class="empty-state">
+                <strong>Chưa có lịch đặt nào</strong>
+            </div>
+            
+            
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 15.91 s <<< FAILURE! -- in GĐ2 – Quản trị (CRUD)
+[ERROR] poly.edu.tc.AdminCrudTcTest.bkg03 -- Time elapsed: 1.268 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <[8]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at poly.edu.tc.AdminCrudTcTest.bkg03(AdminCrudTcTest.java:365)
+
+[ERROR] Failures: 
+[ERROR]   AdminCrudTcTest.bkg03:365 expected: <[8]> but was: <[]>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project CareerPathBooking: There are test failures.
+[ERROR] 
+[ERROR] See D:\FPT-study\JAVA203_MrBinh\asm\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

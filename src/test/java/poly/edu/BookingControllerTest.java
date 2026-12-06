@@ -63,7 +63,7 @@ class BookingControllerTest {
         params.put("phone", "0901234567");
         params.put("consultationPackageId", "1");
         params.put("consultantId", "1");
-        params.put("preferredDate", LocalDate.now().plusDays(3).toString());
+        params.put("preferredDate", LocalDate.now().plusDays(30).toString());   // ngoài khoảng ngày lịch mẫu
         params.put("preferredTime", "09:00-10:00");
         params.put("note", "Ghi chú test");
         for (int i = 0; i < overrides.length; i += 2) {

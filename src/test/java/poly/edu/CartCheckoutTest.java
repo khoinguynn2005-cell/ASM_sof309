@@ -114,10 +114,18 @@ class CartCheckoutTest {
 
     @Test
     void checkout_chuyenVienDaBanGioDo_bichan() throws Exception {
-        // Chuyên viên #1 đã có buổi (lịch #5, CONFIRMED) vào hôm nay+5, 09:00-10:00
+        // Tạo trước 1 lịch: chuyên viên #1, FUTURE, 09:00-10:00 (không đoán ngày lịch mẫu #5 -> không phụ thuộc ngày reset DB)
+        MockHttpSession first = new MockHttpSession();
+        mvc.perform(get("/cart/add/1").session(first));
+        updateItem(first, 0, 1, 1, FUTURE, "09:00-10:00");
+        loginAsStudent(first);
+        mvc.perform(post("/booking/checkout").session(first)
+                        .param("fullName", "B").param("email", "b@gmail.com").param("phone", "0901234567"))
+                .andExpect(flash().attribute("successKey", "checkout.success"));
+
         MockHttpSession session = new MockHttpSession();
         mvc.perform(get("/cart/add/2").session(session));
-        updateItem(session, 0, 2, 1, LocalDate.now().plusDays(5).toString(), "09:00-10:00");
+        updateItem(session, 0, 2, 1, FUTURE, "09:00-10:00");
         loginAsStudent(session);
         mvc.perform(get("/booking/checkout").session(session)).andExpect(model().attribute("problems", hasKey(2)));
 

@@ -135,11 +135,17 @@ class BookingRoleTcTest extends TcSupport {
     // ============================ SCH ============================
 
     @Test
-    @DisplayName("TC-SCH-01: Consultant xem buổi sắp tới: H+5, H+14")
+    @DisplayName("TC-SCH-01: Consultant xem buổi sắp tới: buổi của lịch #5, #8 chưa qua")
     void sch01() throws Exception {
+        // v3: đọc ngày thật của buổi CV1 trong lịch mẫu #5, #8 từ DB (không tự tính H+5, H+14 theo hôm nay)
+        // rồi chỉ giữ buổi từ hôm nay trở đi -> đúng dù DB reset ngày nào
+        LocalDate today = LocalDate.now();
+        List<LocalDate> expected = List.of(5L, 8L).stream()
+                .map(id -> bookingRepository.findWithDetailsById(id).orElseThrow().getFirstSessionDate())
+                .filter(d -> !d.isBefore(today))
+                .sorted().toList();
         List<BookingDetail> details = schedule(TestSessions.consultant());
-        assertEquals(List.of(LocalDate.now().plusDays(5), LocalDate.now().plusDays(14)),
-                details.stream().map(BookingDetail::getPreferredDate).sorted().toList());
+        assertEquals(expected, details.stream().map(BookingDetail::getPreferredDate).sorted().toList());
     }
 
     @Test

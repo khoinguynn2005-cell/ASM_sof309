@@ -18,7 +18,6 @@ import poly.edu.repository.ConsultantRepository;
 import poly.edu.repository.ConsultationCategoryRepository;
 import poly.edu.repository.ConsultationPackageRepository;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasProperty;
@@ -357,10 +356,11 @@ class AdminCrudTcTest extends TcSupport {
     }
 
     @Test
-    @DisplayName("TC-ADM-BKG-03: Lọc ngày đặt = hôm nay -> lịch #8")
+    @DisplayName("TC-ADM-BKG-03: Lọc ngày đặt = ngày đặt của lịch #8 (ngày reset DB) -> chỉ lịch #8")
     void bkg03() throws Exception {
-        String today = LocalDate.now().toString();
-        List<Booking> list = modelOf(mvc.perform(get("/admin/booking/index").session(admin).param("from", today).param("to", today))
+        // v3: lọc theo ngày đặt THẬT của lịch #8 (= ngày reset DB), không giả định là hôm nay
+        String bookedOn = bookingRepository.findById(8L).orElseThrow().getBookingDate().toString();
+        List<Booking> list = modelOf(mvc.perform(get("/admin/booking/index").session(admin).param("from", bookedOn).param("to", bookedOn))
                 .andReturn(), "bookings");
         assertEquals(List.of(8L), list.stream().map(Booking::getId).toList());
     }

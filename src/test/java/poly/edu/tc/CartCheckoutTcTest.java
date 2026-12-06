@@ -227,11 +227,21 @@ class CartCheckoutTcTest extends TcSupport {
     @Test
     @DisplayName("TC-CHK-05: Chuyên viên đã bận giờ đó -> không tạo lịch")
     void chk05() throws Exception {
+        // v3: tự tạo lịch có sẵn (CV1, H+20, 09:00-10:00) thay vì đoán ngày lịch mẫu #5
+        MockHttpSession first = guest();
+        add(first, 1);
+        update(first, 0, 1, 1, D20, "09:00-10:00");
+        loginStudent(first);
+        mvc.perform(post("/booking/checkout").session(first)
+                        .param("fullName", "B").param("email", "b@gmail.com").param("phone", "0901234567"))
+                .andExpect(flash().attribute("successKey", "checkout.success"));
+
         MockHttpSession s = guest();
         add(s, 2);
-        update(s, 0, 2, 1, LocalDate.now().plusDays(5).toString(), "09:00-10:00");   // trùng lịch mẫu #5
+        update(s, 0, 2, 1, D20, "09:00-10:00");   // trùng lịch vừa tạo
         loginStudent(s);
-        assertTrue(problems(s).get(2).contains("booking.slot.taken"));
+        assertTrue(problems(s).getOrDefault(2, List.of()).contains("booking.slot.taken"),
+                "Gói 2 phải bị báo trùng lịch (booking.slot.taken)");
         long before = bookingRepository.count();
         mvc.perform(post("/booking/checkout").session(s)
                         .param("fullName", "A").param("email", "a@gmail.com").param("phone", "0901234567"))
