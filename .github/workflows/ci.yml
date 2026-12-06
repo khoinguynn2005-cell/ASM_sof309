@@ -21,7 +21,9 @@ concurrency:                      # push liên tiếp cùng nhánh -> hủy lầ
 
 env:
   DB_PASSWORD: ${{ secrets.DB_PASSWORD }}   # application.properties đọc ${DB_PASSWORD}
-  DB_USERNAME: sa
+  DB_USERNAME: sa                           # cố định: SQL Server của CI dùng tài khoản sa
+  # Có repository variable DB_URL thì dùng, không có thì dùng SQL Server service container ở localhost:1433.
+  DB_URL: ${{ vars.DB_URL || 'jdbc:sqlserver://localhost:1433;databaseName=CareerPathBooking;encrypt=true;trustServerCertificate=true' }}
 
 jobs:
   smoke:
