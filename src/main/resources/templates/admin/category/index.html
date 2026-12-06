@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+    Quản lý loại tư vấn /admin/category/index (ADMIN).
+    Model: categoryForm, editing (true = đang sửa), categories, packageCounts (Map id loại -> số gói)
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.category} · #{menu.admin}|">Loại tư vấn</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container admin-split">
+            <!-- Form thêm / sửa: cùng một form, đổi th:action theo chế độ -->
+            <form class="form-card" th:object="${categoryForm}"
+                  th:action="${editing} ? @{/admin/category/update} : @{/admin/category/create}" method="post" novalidate>
+                <h2 class="section-title" th:text="${editing} ? #{admin.category.edit} : #{admin.category.create}">Thêm loại</h2>
+                <div class="field">
+                    <label for="id"><th:block th:text="#{admin.category.id}">Mã loại</th:block> <span class="required">*</span></label>
+                    <!-- Đang sửa: mã không đổi được (readonly vẫn gửi lên server, disabled thì không) -->
+                    <input type="text" th:field="*{id}" th:errorclass="is-invalid" maxlength="20" th:readonly="${editing}">
+                    <span class="field-hint" th:text="#{admin.category.id.hint}">2-20 ký tự, viết hoa</span>
+                    <span class="field-error" th:errors="*{id}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="name"><th:block th:text="#{admin.category.name}">Tên loại</th:block> <span class="required">*</span></label>
+                    <input type="text" th:field="*{name}" th:errorclass="is-invalid" maxlength="100">
+                    <span class="field-error" th:errors="*{name}">Lỗi</span>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="${editing} ? #{common.update} : #{common.create}">Thêm</button>
+                    <a class="button button-outline" th:if="${editing}" th:href="@{/admin/category/index}" th:text="#{common.cancel}">Hủy</a>
+                </div>
+            </form>
+
+            <div>
+                <h2 class="section-title" th:text="#{admin.nav.category}">Loại tư vấn</h2>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{admin.category.id}">Mã</th>
+                            <th th:text="#{admin.category.name}">Tên</th>
+                            <th class="right" th:text="#{admin.category.packages}">Số gói</th>
+                            <th th:text="#{common.actions}">Thao tác</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${categories}" th:classappend="${editing and c.id == categoryForm.id} ? 'row-highlight'">
+                            <td class="mono" th:text="${c.id}">CAREER</td>
+                            <td><a th:href="@{/consultation/category/{id}(id=${c.id})}" th:text="${c.name}">Tên</a></td>
+                            <td class="right" th:text="${packageCounts[c.id] ?: 0}">0</td>
+                            <td class="nowrap">
+                                <a class="text-link" th:href="@{/admin/category/edit/{id}(id=${c.id})}" th:text="#{common.edit}">Sửa</a>
+                                <!-- Xóa bằng POST + hỏi lại; loại còn gói thì server từ chối -->
+                                <form class="inline-form" th:action="@{/admin/category/delete/{id}(id=${c.id})}" method="post"
+                                      th:data-confirm="#{common.confirmDelete}">
+                                    <button class="link-button danger" type="submit" th:text="#{common.delete}">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Đăng ký /account/sign-up: tạo tài khoản STUDENT. Model: signUpForm -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.signUp} · #{app.name}|">Đăng ký</title>
+</head>
+<body>
+<main>
+    <section class="page-body auth-section">
+        <div class="container auth-container">
+            <form class="form-card auth-card" th:object="${signUpForm}" th:action="@{/account/sign-up}" method="post" novalidate>
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{app.name}">CareerPath Booking</th:block></div>
+                <h1 th:text="#{signup.title}">Tạo tài khoản</h1>
+                <p class="muted" th:text="#{signup.subtitle}">Tài khoản sinh viên để đặt lịch tư vấn.</p>
+
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+
+                <div class="field">
+                    <label for="username"><th:block th:text="#{login.username}">Tên đăng nhập</th:block> <span class="required">*</span></label>
+                    <input type="text" th:field="*{username}" th:errorclass="is-invalid" maxlength="50" autocomplete="username">
+                    <span class="field-hint" th:text="#{account.username.hint}">4-50 ký tự</span>
+                    <span class="field-error" th:errors="*{username}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="fullname"><th:block th:text="#{account.fullname}">Họ tên</th:block> <span class="required">*</span></label>
+                    <input type="text" th:field="*{fullname}" th:errorclass="is-invalid" maxlength="100" autocomplete="name">
+                    <span class="field-error" th:errors="*{fullname}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="email"><th:block th:text="#{account.email}">Email</th:block> <span class="required">*</span></label>
+                    <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100" autocomplete="email">
+                    <span class="field-error" th:errors="*{email}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="password"><th:block th:text="#{login.password}">Mật khẩu</th:block> <span class="required">*</span></label>
+                    <input type="password" th:field="*{password}" th:errorclass="is-invalid" maxlength="50" autocomplete="new-password">
+                    <span class="field-hint" th:text="#{account.password.hint}">Ít nhất 6 ký tự</span>
+                    <span class="field-error" th:errors="*{password}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="confirmPassword"><th:block th:text="#{account.confirmPassword}">Nhập lại mật khẩu</th:block> <span class="required">*</span></label>
+                    <input type="password" th:field="*{confirmPassword}" th:errorclass="is-invalid" maxlength="50" autocomplete="new-password">
+                    <span class="field-error" th:errors="*{confirmPassword}">Lỗi</span>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{signup.submit}">Đăng ký</button>
+                </div>
+                <p class="muted auth-links">
+                    <th:block th:text="#{signup.hasAccount}">Đã có tài khoản?</th:block>
+                    <a class="text-link" th:href="@{/auth/login}" th:text="#{login.submit}">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

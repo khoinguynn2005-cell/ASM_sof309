@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Không đủ quyền /auth/access-denied (HTTP 403): AuthInterceptor chuyển tới đây. -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.accessDenied} · #{app.name}|">Không đủ quyền</title>
+</head>
+<body>
+<main>
+    <section class="page-body">
+        <div class="container">
+            <div class="empty-state">
+                <strong th:text="#{accessDenied.title}">Bạn không có quyền truy cập trang này</strong>
+                <p th:if="${currentUser != null}"
+                   th:text="#{accessDenied.text(${currentUser.username}, ${#messages.msg('role.' + currentUser.role)})}">Tài khoản hiện tại không đủ quyền.</p>
+                <div class="form-actions center">
+                    <a class="button button-primary button-small" th:href="@{/home/index}" th:text="#{menu.home}">Trang chủ</a>
+                    <a class="button button-outline button-small" th:href="@{/auth/logout}" th:text="#{accessDenied.switch}">Đăng nhập tài khoản khác</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

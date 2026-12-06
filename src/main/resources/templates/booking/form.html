@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+    Form đặt lịch /booking/form (MVC-05, MVC-06).
+    Model: bookingForm (object form), packages, consultants, timeSlots, today, allowedExtensions, errorKey (flash)
+
+    th:object="${bookingForm}" : gắn form với object; *{field} = bookingForm.field
+    th:field="*{fullName}"     : tự sinh id, name="fullName", value = giá trị hiện tại
+                                 -> submit sai, dữ liệu đã nhập được hiện lại, không bị mất
+    th:errors="*{fullName}"    : hiện thông báo lỗi của field (từ BindingResult)
+    th:errorclass="is-invalid" : field có lỗi thì thêm class is-invalid (viền đỏ)
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.bookingForm} · #{app.name}|">Đặt lịch tư vấn</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{booking.eyebrow}">ĐẶT LỊCH TƯ VẤN</th:block></div>
+            <h1 th:text="#{booking.form.title}">Đặt lịch tư vấn</h1>
+            <p th:text="#{booking.form.subtitle}">Điền thông tin, chọn gói và thời gian phù hợp.</p>
+        </div>
+    </section>
+
+    <section class="page-body">
+        <div class="container booking-layout">
+            <!--
+                POST + enctype="multipart/form-data": bắt buộc khi form có ô chọn file.
+                novalidate: tắt kiểm tra của trình duyệt để thấy rõ validation chạy ở SERVER.
+            -->
+            <form class="form-card" th:object="${bookingForm}" th:action="@{/booking/save}"
+                  method="post" enctype="multipart/form-data" novalidate>
+
+                <!-- Lỗi file quá lớn (GlobalExceptionHandler) hiện ở vùng thông báo chung của layout -->
+
+                <!-- Thông báo lỗi tổng quát ở đầu form -->
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}">
+                    <div>
+                        <b th:text="#{booking.form.errorSummary(${#fields.allErrors().size()})}">Vui lòng kiểm tra lại 3 thông tin</b>
+                        <ul>
+                            <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Lỗi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="fullName"><th:block th:text="#{booking.fullName}">Họ tên</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{fullName}" th:errorclass="is-invalid" maxlength="100" autocomplete="name">
+                        <span class="field-error" th:errors="*{fullName}">Lỗi họ tên</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="email"><th:block th:text="#{booking.email}">Email</th:block> <span class="required">*</span></label>
+                        <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100" autocomplete="email">
+                        <span class="field-error" th:errors="*{email}">Lỗi email</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone"><th:block th:text="#{booking.phone}">Số điện thoại</th:block> <span class="required">*</span></label>
+                        <input type="tel" th:field="*{phone}" th:errorclass="is-invalid" maxlength="11" inputmode="numeric" autocomplete="tel">
+                        <span class="field-hint" th:text="#{booking.phone.hint}">10-11 chữ số</span>
+                        <span class="field-error" th:errors="*{phone}">Lỗi số điện thoại</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="consultationPackageId"><th:block th:text="#{booking.package}">Gói tư vấn</th:block> <span class="required">*</span></label>
+                        <!-- th:field trên select: option có value bằng giá trị đang có sẽ tự được chọn -->
+                        <select th:field="*{consultationPackageId}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{booking.package.choose}">-- Chọn gói tư vấn --</option>
+                            <!-- data-consultant: site.js dùng để tự chọn chuyên viên phụ trách gói -->
+                            <option th:each="p : ${packages}" th:value="${p.id}"
+                                    th:attr="data-consultant=${p.consultant?.id}"
+                                    th:text="|${p.name} · ${#numbers.formatDecimal(p.price, 0, 'POINT', 0, 'COMMA')} ₫|">Gói</option>
+                        </select>
+                        <span class="field-error" th:errors="*{consultationPackageId}">Lỗi gói</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="consultantId"><th:block th:text="#{booking.consultant}">Chuyên viên</th:block> <span class="required">*</span></label>
+                        <select th:field="*{consultantId}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{booking.consultant.choose}">-- Chọn chuyên viên --</option>
+                            <option th:each="c : ${consultants}" th:value="${c.id}"
+                                    th:text="|${c.fullName} · ${c.specialty}|">Chuyên viên</option>
+                        </select>
+                        <span class="field-error" th:errors="*{consultantId}">Lỗi chuyên viên</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="preferredDate"><th:block th:text="#{booking.preferredDate}">Ngày mong muốn</th:block> <span class="required">*</span></label>
+                        <!-- th:min: trình duyệt không cho chọn ngày trước hôm nay (server vẫn kiểm tra lại) -->
+                        <input type="date" th:field="*{preferredDate}" th:min="${today}" th:errorclass="is-invalid">
+                        <span class="field-error" th:errors="*{preferredDate}">Lỗi ngày</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="preferredTime"><th:block th:text="#{booking.preferredTime}">Khung giờ</th:block> <span class="required">*</span></label>
+                        <select th:field="*{preferredTime}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{booking.preferredTime.choose}">-- Chọn khung giờ --</option>
+                            <option th:each="slot : ${timeSlots}" th:value="${slot}" th:text="${slot}">08:00-09:00</option>
+                        </select>
+                        <span class="field-error" th:errors="*{preferredTime}">Lỗi khung giờ</span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="note" th:text="#{booking.note}">Ghi chú</label>
+                        <textarea th:field="*{note}" th:errorclass="is-invalid" maxlength="255"
+                                  th:placeholder="#{booking.note.placeholder}"></textarea>
+                        <span class="field-hint" th:text="#{booking.note.hint}">Tối đa 255 ký tự</span>
+                        <span class="field-error" th:errors="*{note}">Lỗi ghi chú</span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="attachment" th:text="#{booking.attachment}">Tài liệu / minh chứng</label>
+                        <input type="file" th:field="*{attachment}" th:errorclass="is-invalid"
+                               accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                        <span class="field-hint" th:text="#{booking.attachment.hint(${allowedExtensions})}">PDF, JPG... tối đa 5MB</span>
+                        <!-- Trình duyệt luôn xóa file đã chọn khi trang tải lại -> nhắc người dùng chọn lại -->
+                        <span class="field-hint field-warning"
+                              th:if="${#fields.hasErrors('*') and bookingForm.attachment != null and !bookingForm.attachment.empty}"
+                              th:text="#{booking.attachment.reselect(${bookingForm.attachment.originalFilename})}">Vui lòng chọn lại file</span>
+                        <span class="field-error" th:errors="*{attachment}">Lỗi file</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button button-orange" type="submit">
+                        <th:block th:text="#{booking.form.submit}">Xác nhận đặt lịch</th:block> <span>→</span></button>
+                    <a class="button button-outline" th:href="@{/consultation/list}" th:text="#{booking.form.cancel}">Xem gói tư vấn</a>
+                </div>
+            </form>
+
+            <aside class="booking-aside">
+                <h3 th:text="#{booking.aside.title}">Lưu ý khi đặt lịch</h3>
+                <ul>
+                    <li th:text="#{booking.aside.1}">...</li>
+                    <li th:text="#{booking.aside.2}">...</li>
+                    <li th:text="#{booking.aside.3}">...</li>
+                </ul>
+                <a class="text-link" th:href="@{/booking/list}"><th:block th:text="#{menu.myBookings}">Lịch đã đặt</th:block> <span>↗</span></a>
+            </aside>
+        </div>
+    </section>
+</main>
+</body>
+</html>

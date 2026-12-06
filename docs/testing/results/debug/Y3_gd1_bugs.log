@@ -1,0 +1,1795 @@
+20:53:24.996 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.BugRegressionGd1Test]: BugRegressionGd1Test does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:53:25.128 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.BugRegressionGd1Test
+20:53:25.276 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-03T20:53:25.595+07:00  INFO 1920 --- [CareerPathBooking] [           main] poly.edu.BugRegressionGd1Test            : Starting BugRegressionGd1Test using Java 19.0.1 with PID 1920 (started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm\target\gd1-worktree)
+2026-12-03T20:53:25.597+07:00  INFO 1920 --- [CareerPathBooking] [           main] poly.edu.BugRegressionGd1Test            : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T20:53:26.301+07:00  INFO 1920 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T20:53:26.373+07:00  INFO 1920 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 59 ms. Found 6 JPA repository interfaces.
+2026-12-03T20:53:27.018+07:00  INFO 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T20:53:27.099+07:00  INFO 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03T20:53:27.649+07:00  INFO 1920 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T20:53:27.700+07:00  INFO 1920 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T20:53:27.986+07:00  INFO 1920 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: e7eba579-0e11-4a24-bd4d-812a83451d41
+2026-12-03T20:53:27.988+07:00  INFO 1920 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T20:53:28.090+07:00  INFO 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T20:53:29.114+07:00  INFO 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T20:53:29.421+07:00  INFO 1920 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T20:53:29.511+07:00  INFO 1920 --- [CareerPathBooking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T20:53:30.676+07:00  WARN 1920 --- [CareerPathBooking] [           main] o.s.w.s.resource.ResourceHandlerUtils    : Appended trailing slash to static resource location: file:///D:/FPT-study/JAVA203_MrBinh/asm/target/gd1-worktree/target/test-uploads/
+2026-12-03T20:53:30.973+07:00  INFO 1920 --- [CareerPathBooking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T20:53:30.974+07:00  INFO 1920 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T20:53:30.977+07:00  INFO 1920 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-03T20:53:31.003+07:00  INFO 1920 --- [CareerPathBooking] [           main] poly.edu.BugRegressionGd1Test            : Started BugRegressionGd1Test in 5.739 seconds (process running for 6.859)
+2026-12-03T20:53:31.008+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-03T20:53:31.010+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-03T20:53:31.010+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-03T20:53:31.011+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-03T20:53:31.012+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-03T20:53:31.022+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-03T20:53:31.025+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-03T20:53:31.028+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-03T20:53:31.030+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-03T20:53:31.032+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-03T20:53:31.035+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-03T20:53:31.035+07:00  INFO 1920 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-03T20:53:31.472+07:00  WARN 1920 --- [CareerPathBooking] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'packageId': Failed to convert value of type 'java.lang.String' to required type 'java.util.Optional'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.lang.Integer] for value [abc]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /booking/form
+       Parameters = {packageId=[abc]}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#form(Optional, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /booking/save
+       Parameters = {fullName=[Nguyễn Văn A], email=[a@b], phone=[0901234567], consultationPackageId=[1], consultantId=[1], preferredDate=[2026-12-06], preferredTime=[09:00-10:00]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8"]
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={savedBookingId=52}, targetRequestPath=/booking/list, targetRequestParams={}]]}
+
+Handler:
+             Type = poly.edu.controller.BookingController
+           Method = poly.edu.controller.BookingController#save(BookingForm, BindingResult, RedirectAttributes, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/booking/list
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = savedBookingId
+            value = 52
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"vi", Location:"/booking/list"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /booking/list
+          Cookies = []
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Price between ? and ? 
+    order by
+        cp1_0.Active desc,
+        cp1_0.CreatedDate desc,
+        cp1_0.Id
+2026-12-03T20:53:31.821+07:00  WARN 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 8023, SQLState: S0001
+2026-12-03T20:53:31.821+07:00  WARN 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.jdbc.error             : The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Price between ? and ? 
+    order by
+        cp1_0.Active desc,
+        cp1_0.CreatedDate desc,
+        cp1_0.Id
+2026-12-03T20:53:31.839+07:00  WARN 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 8023, SQLState: S0001
+2026-12-03T20:53:31.840+07:00  WARN 1920 --- [CareerPathBooking] [           main] org.hibernate.orm.jdbc.error             : The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.PackageId=cp1_0.Id) desc,
+        cp1_0.CreatedDate desc
+Hibernate: 
+    select
+        top (?) c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.ConsultantId=c1_0.Id) desc,
+        c1_0.FullName
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        count_big(cp1_0.Id) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        count_big(c1_0.Id) 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /home/index
+       Parameters = {lang=[fr]}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = poly.edu.controller.HomeController
+           Method = poly.edu.controller.HomeController#index(Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = home/index
+             View = null
+        Attribute = currentPath
+            value = /home/index
+        Attribute = langUrlVi
+            value = /home/index?lang=vi
+        Attribute = langUrlEn
+            value = /home/index?lang=en
+        Attribute = featuredPackages
+            value = [poly.edu.entity.ConsultationPackage@623c181c, poly.edu.entity.ConsultationPackage@7d0bca3d, poly.edu.entity.ConsultationPackage@75ac2594, poly.edu.entity.ConsultationPackage@38c408c7]
+        Attribute = featuredConsultants
+            value = [poly.edu.entity.Consultant@5aa943c5, poly.edu.entity.Consultant@a1c87e6, poly.edu.entity.Consultant@10a8bfac, poly.edu.entity.Consultant@5e5616f2]
+        Attribute = categories
+            value = [poly.edu.entity.ConsultationCategory@191c2629, poly.edu.entity.ConsultationCategory@7240599c, poly.edu.entity.ConsultationCategory@a151493, poly.edu.entity.ConsultationCategory@7359781c]
+        Attribute = packageCount
+            value = 11
+        Attribute = bookingCount
+            value = 8
+        Attribute = consultantCount
+            value = 6
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Set-Cookie:"lang=fr; Path=/; Max-Age=2592000; Expires=Sat, 2 Jan 2027 13:53:31 GMT; SameSite=Lax", Content-Language:"fr", Content-Type:"text/html;charset=UTF-8"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<!--
+    Trang chủ /home/index (MVC-02). Giao diện từ lab1, nhưng KHÔNG còn viết cứng dữ liệu:
+    mọi gói tư vấn, chuyên viên, con số thống kê đều do HomeController đưa vào Model:
+      featuredPackages, featuredConsultants, categories, packageCount, bookingCount, consultantCount
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>CareerPath Booking · Tìm người đồng hành</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <!-- #locale: ngôn ngữ hiện tại do CookieLocaleResolver xác định -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/home/index?lang=vi" title="Tiếng Việt">VI</a>
+                    <span>|</span>
+                    <a href="/home/index?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link active" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+                <a class="nav-link" href="/booking/form">Đặt lịch</a>
+                <a class="nav-link" href="/booking/list">Lịch đã đặt</a>
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: số lượng lấy từ session ở GĐ2, chưa có thì hiện 0 -->
+                <a class="cart-link" href="/cart/index">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span>Giỏ đặt lịch</span>
+                    <span class="cart-count">0</span>
+                </a>
+                <a class="button button-small button-outline" href="/auth/login">
+                    <span>Đăng nhập</span> <span class="login-arrow">↗</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <!-- ===== Hero: tên hệ thống, mô tả ngắn, ô tìm kiếm ===== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> CHỌN ĐÚNG HƯỚNG, VỮNG TƯƠNG LAI</div>
+                <h1>Mở lối tương lai,<br><span>bắt đầu từ hôm nay.</span></h1>
+                <p class="hero-description">Gặp gỡ chuyên gia, tháo gỡ băn khoăn và tự tin bước tiếp trên hành trình học tập, sự nghiệp của bạn.</p>
+                <!-- Tìm kiếm: GET /consultation/search?keyword=... (@RequestParam ở ConsultationController) -->
+                <form class="search-form" action="/consultation/search" method="get" role="search">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" name="keyword" placeholder="Bạn đang cần tư vấn về điều gì?" aria-label="Bạn đang cần tư vấn về điều gì?">
+                    <button class="button button-orange" type="submit">Tìm tư vấn <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="hero-trust">
+                    <!-- chữ viết tắt của các chuyên viên tiêu biểu -->
+                    <div class="mini-avatars">
+                        <span>AT</span><span>PL</span><span>MQ</span><span>HN</span><span>+</span>
+                    </div>
+                    <!-- #{key(${tham số})}: chèn số lượt đặt vào câu {0} trong file messages -->
+                    <span><b>8</b> lượt đặt lịch tư vấn đã được thực hiện</span>
+                </div>
+            </div>
+            <div class="hero-art" aria-label="Sinh viên cùng nhau học tập">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="hero-image"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=960&q=85" alt="Sinh viên cùng nhau học tập"></div>
+                <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+                <div class="floating-note"><span class="note-icon">↗</span><span><b>Định hướng rõ ràng</b><small>Từng bước đến mục tiêu</small></span></div>
+                <div class="hero-art-caption">YOUR NEXT CHAPTER<br><b>STARTS HERE.</b></div>
+            </div>
+            <div class="hero-bottom-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== Thống kê: lấy từ database ===== -->
+    <section class="stats-section">
+        <div class="container stats-inner">
+            <div class="stats-label"><span class="tiny-star">✳</span><span>NHỮNG CON SỐ<br>BIẾT NÓI</span></div>
+            <div class="stat"><strong>11</strong><span>Gói tư vấn đang mở</span></div>
+            <div class="stat"><strong>8</strong><span>Lượt đặt lịch</span></div>
+            <div class="stat"><strong>6</strong><span>Chuyên viên đồng hành</span></div>
+            <div class="stats-footnote">Cập nhật mỗi ngày<br>vì tương lai của bạn.</div>
+        </div>
+    </section>
+
+    <!-- ===== Gói tư vấn nổi bật = được đặt nhiều nhất ===== -->
+    <section class="section packages-section" id="consultations">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">GÓI TƯ VẤN NỔI BẬT</div>
+                    <h2>Chọn hướng đi của bạn.</h2>
+                    <p>Những gói tư vấn được sinh viên đặt nhiều nhất.</p>
+                </div>
+                <a class="text-link" href="/consultation/list">Xem tất cả <span>↗</span></a>
+            </div>
+
+            <!-- Lọc nhanh theo loại: /consultation/category/{id} (@PathVariable) -->
+            <div class="category-pills">
+                <a class="category-pill active" href="/consultation/list">Tất cả <span>11</span></a>
+                <a class="category-pill" href="/consultation/category/CAREER">Định hướng nghề nghiệp</a><a class="category-pill" href="/consultation/category/STUDY">Học tập &amp; du học</a><a class="category-pill" href="/consultation/category/SKILL">Kỹ năng sự nghiệp</a><a class="category-pill" href="/consultation/category/PERSONAL">Phát triển bản thân</a>
+            </div>
+
+            <!-- Danh sách rỗng thì hiện thông báo, có dữ liệu thì hiện lưới thẻ -->
+            
+            <div class="package-grid">
+                <!-- Thẻ gói dùng fragment chung; st.first: gói đứng đầu (đặt nhiều nhất) gắn nhãn "Được yêu thích" -->
+                <!-- th:replace chạy TRƯỚC th:each nếu đặt chung 1 thẻ, nên tách th:each ra th:block bên ngoài -->
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="La bàn sự nghiệp của bạn" loading="lazy" referrerpolicy="no-referrer">
+        <span class="image-label">ĐƯỢC YÊU THÍCH</span>
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/CAREER">ĐỊNH HƯỚNG NGHỀ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>La bàn sự nghiệp của bạn</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">AT</span>
+            Nguyễn Anh Tuấn
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>450.000 ₫</strong>
+            <span>60 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/1">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Phỏng vấn tự tin, ghi điểm" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Phỏng vấn tự tin, ghi điểm</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">PL</span>
+            Lê Phương Linh
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>350.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/7">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="CV &amp; LinkedIn nổi bật" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>CV &amp; LinkedIn nổi bật</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>300.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/8">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Kế hoạch học tập hiệu quả" loading="lazy" referrerpolicy="no-referrer">
+        
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/STUDY">HỌC TẬP &amp; DU HỌC</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Kế hoạch học tập hiệu quả</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>250.000 ₫</strong>
+            <span>30 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/6">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Chuyên viên tiêu biểu = nhiều lượt tư vấn nhất ===== -->
+    <section class="section consultants-section">
+        <div class="container">
+            <div class="section-heading consultant-heading">
+                <div>
+                    <div class="eyebrow">NHỮNG NGƯỜI ĐỒNG HÀNH</div>
+                    <h2>Đi xa hơn, cùng nhau.</h2>
+                    <p>Chuyên viên tiêu biểu với nhiều lượt tư vấn nhất.</p>
+                </div>
+                <a class="text-link" href="/booking/form">Đặt lịch ngay <span>↗</span></a>
+            </div>
+            
+            <div class="consultant-grid">
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Nguyễn Anh Tuấn" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Nguyễn Anh Tuấn</h3>
+                    <p>Chiến lược nghề nghiệp</p>
+                    <div class="consultant-footer"><span>tuan.nguyen@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Lê Phương Linh" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Lê Phương Linh</h3>
+                    <p>Kỹ năng phỏng vấn</p>
+                    <div class="consultant-footer"><span>linh.le@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Phạm Minh Quân" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Phạm Minh Quân</h3>
+                    <p>Tâm lý &amp; phát triển bản thân</p>
+                    <div class="consultant-footer"><span>quan.pham@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Trần Hà Nguyên" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Trần Hà Nguyên</h3>
+                    <p>Du học &amp; học bổng</p>
+                    <div class="consultant-footer"><span>nguyen.tran@careerpath.vn</span><span>↗</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div>
+                <div class="eyebrow">BƯỚC ĐẦU TIÊN LUÔN ĐÁNG GIÁ</div>
+                <h2>Câu chuyện tiếp theo là của bạn.</h2>
+            </div>
+            <a class="button button-orange" href="/booking/form">Đặt lịch tư vấn <span>→</span></a>
+            <span class="closing-star">✳</span>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[MockCookie@143f4d52 name = 'lang', value = 'fr', comment = [null], domain = [null], maxAge = 2592000, path = '/', secure = false, version = 0, httpOnly = false]]
+[ERROR] Tests run: 5, Failures: 3, Errors: 2, Skipped: 0, Time elapsed: 7.489 s <<< FAILURE! -- in poly.edu.BugRegressionGd1Test
+[ERROR] poly.edu.BugRegressionGd1Test.TC_BOOK_05 -- Time elapsed: 0.462 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at poly.edu.BugRegressionGd1Test.TC_BOOK_05(BugRegressionGd1Test.java:43)
+
+[ERROR] poly.edu.BugRegressionGd1Test.TC_BOOK_15 -- Time elapsed: 0.219 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<302>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at poly.edu.BugRegressionGd1Test.TC_BOOK_15(BugRegressionGd1Test.java:70)
+
+[ERROR] poly.edu.BugRegressionGd1Test.TC_CONS_35 -- Time elapsed: 0.097 s <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at poly.edu.BugRegressionGd1Test.TC_CONS_35(BugRegressionGd1Test.java:50)
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:154)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:129)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:103)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:581)
+	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:353)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+	at jdk.proxy2/jdk.proxy2.$Proxy157.findByPriceBetween(Unknown Source)
+	at poly.edu.service.ConsultationService.searchByPrice(ConsultationService.java:67)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at poly.edu.service.ConsultationService$$SpringCGLIB$$0.searchByPrice(<generated>)
+	at poly.edu.controller.ConsultationController.searchPrice(ConsultationController.java:88)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	... 21 more
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:63)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:148)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:502)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:429)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153)
+	at org.hibernate.query.Query.getResultList(Query.java:121)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:138)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:97)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:166)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:156)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+	... 50 more
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:404)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:2064)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:878)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:775)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:8005)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:5138)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:370)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:288)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:675)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	... 80 more
+
+[ERROR] poly.edu.BugRegressionGd1Test.TC_CONS_36 -- Time elapsed: 0.011 s <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1009)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:160)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:127)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+	at poly.edu.BugRegressionGd1Test.TC_CONS_36(BugRegressionGd1Test.java:58)
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:154)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:129)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:103)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:581)
+	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:353)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+	at jdk.proxy2/jdk.proxy2.$Proxy157.findByPriceBetween(Unknown Source)
+	at poly.edu.service.ConsultationService.searchByPrice(ConsultationService.java:67)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at poly.edu.service.ConsultationService$$SpringCGLIB$$0.searchByPrice(<generated>)
+	at poly.edu.controller.ConsultationController.searchPrice(ConsultationController.java:88)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:578)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	... 21 more
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:63)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:148)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:502)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:429)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153)
+	at org.hibernate.query.Query.getResultList(Query.java:121)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:138)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:97)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:166)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:156)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+	... 50 more
+Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:404)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:2064)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:878)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:775)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:8005)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:5138)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:370)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:288)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:675)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	... 80 more
+
+[ERROR] poly.edu.BugRegressionGd1Test.TC_ADV_05 -- Time elapsed: 0.415 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: a string containing "<html lang=\"vi\""
+     but: was "<!DOCTYPE html>
+<!--
+    Trang chủ /home/index (MVC-02). Giao diện từ lab1, nhưng KHÔNG còn viết cứng dữ liệu:
+    mọi gói tư vấn, chuyên viên, con số thống kê đều do HomeController đưa vào Model:
+      featuredPackages, featuredConsultants, categories, packageCount, bookingCount, consultantCount
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>CareerPath Booking · Tìm người đồng hành</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <!-- #locale: ngôn ngữ hiện tại do CookieLocaleResolver xác định -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/home/index?lang=vi" title="Tiếng Việt">VI</a>
+                    <span>|</span>
+                    <a href="/home/index?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link active" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+                <a class="nav-link" href="/booking/form">Đặt lịch</a>
+                <a class="nav-link" href="/booking/list">Lịch đã đặt</a>
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: số lượng lấy từ session ở GĐ2, chưa có thì hiện 0 -->
+                <a class="cart-link" href="/cart/index">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span>Giỏ đặt lịch</span>
+                    <span class="cart-count">0</span>
+                </a>
+                <a class="button button-small button-outline" href="/auth/login">
+                    <span>Đăng nhập</span> <span class="login-arrow">↗</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <!-- ===== Hero: tên hệ thống, mô tả ngắn, ô tìm kiếm ===== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> CHỌN ĐÚNG HƯỚNG, VỮNG TƯƠNG LAI</div>
+                <h1>Mở lối tương lai,<br><span>bắt đầu từ hôm nay.</span></h1>
+                <p class="hero-description">Gặp gỡ chuyên gia, tháo gỡ băn khoăn và tự tin bước tiếp trên hành trình học tập, sự nghiệp của bạn.</p>
+                <!-- Tìm kiếm: GET /consultation/search?keyword=... (@RequestParam ở ConsultationController) -->
+                <form class="search-form" action="/consultation/search" method="get" role="search">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" name="keyword" placeholder="Bạn đang cần tư vấn về điều gì?" aria-label="Bạn đang cần tư vấn về điều gì?">
+                    <button class="button button-orange" type="submit">Tìm tư vấn <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="hero-trust">
+                    <!-- chữ viết tắt của các chuyên viên tiêu biểu -->
+                    <div class="mini-avatars">
+                        <span>AT</span><span>PL</span><span>MQ</span><span>HN</span><span>+</span>
+                    </div>
+                    <!-- #{key(${tham số})}: chèn số lượt đặt vào câu {0} trong file messages -->
+                    <span><b>8</b> lượt đặt lịch tư vấn đã được thực hiện</span>
+                </div>
+            </div>
+            <div class="hero-art" aria-label="Sinh viên cùng nhau học tập">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="hero-image"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=960&q=85" alt="Sinh viên cùng nhau học tập"></div>
+                <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+                <div class="floating-note"><span class="note-icon">↗</span><span><b>Định hướng rõ ràng</b><small>Từng bước đến mục tiêu</small></span></div>
+                <div class="hero-art-caption">YOUR NEXT CHAPTER<br><b>STARTS HERE.</b></div>
+            </div>
+            <div class="hero-bottom-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== Thống kê: lấy từ database ===== -->
+    <section class="stats-section">
+        <div class="container stats-inner">
+            <div class="stats-label"><span class="tiny-star">✳</span><span>NHỮNG CON SỐ<br>BIẾT NÓI</span></div>
+            <div class="stat"><strong>11</strong><span>Gói tư vấn đang mở</span></div>
+            <div class="stat"><strong>8</strong><span>Lượt đặt lịch</span></div>
+            <div class="stat"><strong>6</strong><span>Chuyên viên đồng hành</span></div>
+            <div class="stats-footnote">Cập nhật mỗi ngày<br>vì tương lai của bạn.</div>
+        </div>
+    </section>
+
+    <!-- ===== Gói tư vấn nổi bật = được đặt nhiều nhất ===== -->
+    <section class="section packages-section" id="consultations">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">GÓI TƯ VẤN NỔI BẬT</div>
+                    <h2>Chọn hướng đi của bạn.</h2>
+                    <p>Những gói tư vấn được sinh viên đặt nhiều nhất.</p>
+                </div>
+                <a class="text-link" href="/consultation/list">Xem tất cả <span>↗</span></a>
+            </div>
+
+            <!-- Lọc nhanh theo loại: /consultation/category/{id} (@PathVariable) -->
+            <div class="category-pills">
+                <a class="category-pill active" href="/consultation/list">Tất cả <span>11</span></a>
+                <a class="category-pill" href="/consultation/category/CAREER">Định hướng nghề nghiệp</a><a class="category-pill" href="/consultation/category/STUDY">Học tập &amp; du học</a><a class="category-pill" href="/consultation/category/SKILL">Kỹ năng sự nghiệp</a><a class="category-pill" href="/consultation/category/PERSONAL">Phát triển bản thân</a>
+            </div>
+
+            <!-- Danh sách rỗng thì hiện thông báo, có dữ liệu thì hiện lưới thẻ -->
+            
+            <div class="package-grid">
+                <!-- Thẻ gói dùng fragment chung; st.first: gói đứng đầu (đặt nhiều nhất) gắn nhãn "Được yêu thích" -->
+                <!-- th:replace chạy TRƯỚC th:each nếu đặt chung 1 thẻ, nên tách th:each ra th:block bên ngoài -->
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="La bàn sự nghiệp của bạn" loading="lazy" referrerpolicy="no-referrer">
+        <span class="image-label">ĐƯỢC YÊU THÍCH</span>
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/CAREER">ĐỊNH HƯỚNG NGHỀ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>La bàn sự nghiệp của bạn</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">AT</span>
+            Nguyễn Anh Tuấn
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>450.000 ₫</strong>
+            <span>60 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/1">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Phỏng vấn tự tin, ghi điểm" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Phỏng vấn tự tin, ghi điểm</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">PL</span>
+            Lê Phương Linh
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>350.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/7">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="CV &amp; LinkedIn nổi bật" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>CV &amp; LinkedIn nổi bật</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>300.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/8">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Kế hoạch học tập hiệu quả" loading="lazy" referrerpolicy="no-referrer">
+        
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/STUDY">HỌC TẬP &amp; DU HỌC</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Kế hoạch học tập hiệu quả</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>250.000 ₫</strong>
+            <span>30 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/6">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Chuyên viên tiêu biểu = nhiều lượt tư vấn nhất ===== -->
+    <section class="section consultants-section">
+        <div class="container">
+            <div class="section-heading consultant-heading">
+                <div>
+                    <div class="eyebrow">NHỮNG NGƯỜI ĐỒNG HÀNH</div>
+                    <h2>Đi xa hơn, cùng nhau.</h2>
+                    <p>Chuyên viên tiêu biểu với nhiều lượt tư vấn nhất.</p>
+                </div>
+                <a class="text-link" href="/booking/form">Đặt lịch ngay <span>↗</span></a>
+            </div>
+            
+            <div class="consultant-grid">
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Nguyễn Anh Tuấn" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Nguyễn Anh Tuấn</h3>
+                    <p>Chiến lược nghề nghiệp</p>
+                    <div class="consultant-footer"><span>tuan.nguyen@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Lê Phương Linh" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Lê Phương Linh</h3>
+                    <p>Kỹ năng phỏng vấn</p>
+                    <div class="consultant-footer"><span>linh.le@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Phạm Minh Quân" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Phạm Minh Quân</h3>
+                    <p>Tâm lý &amp; phát triển bản thân</p>
+                    <div class="consultant-footer"><span>quan.pham@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Trần Hà Nguyên" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Trần Hà Nguyên</h3>
+                    <p>Du học &amp; học bổng</p>
+                    <div class="consultant-footer"><span>nguyen.tran@careerpath.vn</span><span>↗</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div>
+                <div class="eyebrow">BƯỚC ĐẦU TIÊN LUÔN ĐÁNG GIÁ</div>
+                <h2>Câu chuyện tiếp theo là của bạn.</h2>
+            </div>
+            <a class="button button-orange" href="/booking/form">Đặt lịch tư vấn <span>→</span></a>
+            <span class="closing-star">✳</span>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$0(ContentResultMatchers.java:140)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at poly.edu.BugRegressionGd1Test.TC_ADV_05(BugRegressionGd1Test.java:78)
+
+[ERROR] Failures: 
+[ERROR]   BugRegressionGd1Test.TC_ADV_05:78 Response content
+Expected: a string containing "<html lang=\"vi\""
+     but: was "<!DOCTYPE html>
+<!--
+    Trang chủ /home/index (MVC-02). Giao diện từ lab1, nhưng KHÔNG còn viết cứng dữ liệu:
+    mọi gói tư vấn, chuyên viên, con số thống kê đều do HomeController đưa vào Model:
+      featuredPackages, featuredConsultants, categories, packageCount, bookingCount, consultantCount
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title>CareerPath Booking · Tìm người đồng hành</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<!-- Header + menu -->
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" href="/home/index" aria-label="CareerPath Booking">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <!-- #locale: ngôn ngữ hiện tại do CookieLocaleResolver xác định -->
+                <nav class="language-switch" aria-label="Chọn ngôn ngữ">
+                    <a href="/home/index?lang=vi" title="Tiếng Việt">VI</a>
+                    <span>|</span>
+                    <a href="/home/index?lang=en" title="English">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" aria-label="Điều hướng chính">
+            <button class="mobile-menu" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link active" href="/home/index">Trang chủ</a>
+                <a class="nav-link" href="/consultation/list">Gói tư vấn</a>
+                <a class="nav-link" href="/booking/form">Đặt lịch</a>
+                <a class="nav-link" href="/booking/list">Lịch đã đặt</a>
+                <a class="nav-link" href="/home/about">Về chúng tôi</a>
+                <a class="nav-link" href="/home/help">Trợ giúp</a>
+            </div>
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: số lượng lấy từ session ở GĐ2, chưa có thì hiện 0 -->
+                <a class="cart-link" href="/cart/index">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span>Giỏ đặt lịch</span>
+                    <span class="cart-count">0</span>
+                </a>
+                <a class="button button-small button-outline" href="/auth/login">
+                    <span>Đăng nhập</span> <span class="login-arrow">↗</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main>
+    <!-- ===== Hero: tên hệ thống, mô tả ngắn, ô tìm kiếm ===== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> CHỌN ĐÚNG HƯỚNG, VỮNG TƯƠNG LAI</div>
+                <h1>Mở lối tương lai,<br><span>bắt đầu từ hôm nay.</span></h1>
+                <p class="hero-description">Gặp gỡ chuyên gia, tháo gỡ băn khoăn và tự tin bước tiếp trên hành trình học tập, sự nghiệp của bạn.</p>
+                <!-- Tìm kiếm: GET /consultation/search?keyword=... (@RequestParam ở ConsultationController) -->
+                <form class="search-form" action="/consultation/search" method="get" role="search">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" name="keyword" placeholder="Bạn đang cần tư vấn về điều gì?" aria-label="Bạn đang cần tư vấn về điều gì?">
+                    <button class="button button-orange" type="submit">Tìm tư vấn <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="hero-trust">
+                    <!-- chữ viết tắt của các chuyên viên tiêu biểu -->
+                    <div class="mini-avatars">
+                        <span>AT</span><span>PL</span><span>MQ</span><span>HN</span><span>+</span>
+                    </div>
+                    <!-- #{key(${tham số})}: chèn số lượt đặt vào câu {0} trong file messages -->
+                    <span><b>8</b> lượt đặt lịch tư vấn đã được thực hiện</span>
+                </div>
+            </div>
+            <div class="hero-art" aria-label="Sinh viên cùng nhau học tập">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="hero-image"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=960&q=85" alt="Sinh viên cùng nhau học tập"></div>
+                <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+                <div class="floating-note"><span class="note-icon">↗</span><span><b>Định hướng rõ ràng</b><small>Từng bước đến mục tiêu</small></span></div>
+                <div class="hero-art-caption">YOUR NEXT CHAPTER<br><b>STARTS HERE.</b></div>
+            </div>
+            <div class="hero-bottom-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== Thống kê: lấy từ database ===== -->
+    <section class="stats-section">
+        <div class="container stats-inner">
+            <div class="stats-label"><span class="tiny-star">✳</span><span>NHỮNG CON SỐ<br>BIẾT NÓI</span></div>
+            <div class="stat"><strong>11</strong><span>Gói tư vấn đang mở</span></div>
+            <div class="stat"><strong>8</strong><span>Lượt đặt lịch</span></div>
+            <div class="stat"><strong>6</strong><span>Chuyên viên đồng hành</span></div>
+            <div class="stats-footnote">Cập nhật mỗi ngày<br>vì tương lai của bạn.</div>
+        </div>
+    </section>
+
+    <!-- ===== Gói tư vấn nổi bật = được đặt nhiều nhất ===== -->
+    <section class="section packages-section" id="consultations">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">GÓI TƯ VẤN NỔI BẬT</div>
+                    <h2>Chọn hướng đi của bạn.</h2>
+                    <p>Những gói tư vấn được sinh viên đặt nhiều nhất.</p>
+                </div>
+                <a class="text-link" href="/consultation/list">Xem tất cả <span>↗</span></a>
+            </div>
+
+            <!-- Lọc nhanh theo loại: /consultation/category/{id} (@PathVariable) -->
+            <div class="category-pills">
+                <a class="category-pill active" href="/consultation/list">Tất cả <span>11</span></a>
+                <a class="category-pill" href="/consultation/category/CAREER">Định hướng nghề nghiệp</a><a class="category-pill" href="/consultation/category/STUDY">Học tập &amp; du học</a><a class="category-pill" href="/consultation/category/SKILL">Kỹ năng sự nghiệp</a><a class="category-pill" href="/consultation/category/PERSONAL">Phát triển bản thân</a>
+            </div>
+
+            <!-- Danh sách rỗng thì hiện thông báo, có dữ liệu thì hiện lưới thẻ -->
+            
+            <div class="package-grid">
+                <!-- Thẻ gói dùng fragment chung; st.first: gói đứng đầu (đặt nhiều nhất) gắn nhãn "Được yêu thích" -->
+                <!-- th:replace chạy TRƯỚC th:each nếu đặt chung 1 thẻ, nên tách th:each ra th:block bên ngoài -->
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="La bàn sự nghiệp của bạn" loading="lazy" referrerpolicy="no-referrer">
+        <span class="image-label">ĐƯỢC YÊU THÍCH</span>
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/CAREER">ĐỊNH HƯỚNG NGHỀ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>La bàn sự nghiệp của bạn</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">AT</span>
+            Nguyễn Anh Tuấn
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>450.000 ₫</strong>
+            <span>60 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/1">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Phỏng vấn tự tin, ghi điểm" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Phỏng vấn tự tin, ghi điểm</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">PL</span>
+            Lê Phương Linh
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>350.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/7">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="CV &amp; LinkedIn nổi bật" loading="lazy" referrerpolicy="no-referrer">
+        
+        <span class="image-label label-new">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/SKILL">KỸ NĂNG SỰ NGHIỆP</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>CV &amp; LinkedIn nổi bật</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>300.000 ₫</strong>
+            <span>45 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/8">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+                    <article class="package-card is-active">
+    <div class="package-image">
+        <!-- Ảnh: không có -> ảnh mặc định; link http -> dùng thẳng; tên file -> /images/... -->
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=760&amp;q=80"
+             alt="Kế hoạch học tập hiệu quả" loading="lazy" referrerpolicy="no-referrer">
+        
+        
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a href="/consultation/category/STUDY">HỌC TẬP &amp; DU HỌC</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            
+                <span class="badge badge-success">Đang mở</span>
+                
+            
+        </div>
+        <h3>Kế hoạch học tập hiệu quả</h3>
+        <p class="consultant-line">
+            <span class="avatar avatar-tiny">TH</span>
+            Võ Thanh Hằng
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong>250.000 ₫</strong>
+            <span>30 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <a class="button button-card" href="/consultation/detail/6">
+            Xem chi tiết <span>→</span></a>
+    </div>
+</article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Chuyên viên tiêu biểu = nhiều lượt tư vấn nhất ===== -->
+    <section class="section consultants-section">
+        <div class="container">
+            <div class="section-heading consultant-heading">
+                <div>
+                    <div class="eyebrow">NHỮNG NGƯỜI ĐỒNG HÀNH</div>
+                    <h2>Đi xa hơn, cùng nhau.</h2>
+                    <p>Chuyên viên tiêu biểu với nhiều lượt tư vấn nhất.</p>
+                </div>
+                <a class="text-link" href="/booking/form">Đặt lịch ngay <span>↗</span></a>
+            </div>
+            
+            <div class="consultant-grid">
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Nguyễn Anh Tuấn" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Nguyễn Anh Tuấn</h3>
+                    <p>Chiến lược nghề nghiệp</p>
+                    <div class="consultant-footer"><span>tuan.nguyen@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Lê Phương Linh" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Lê Phương Linh</h3>
+                    <p>Kỹ năng phỏng vấn</p>
+                    <div class="consultant-footer"><span>linh.le@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Phạm Minh Quân" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Phạm Minh Quân</h3>
+                    <p>Tâm lý &amp; phát triển bản thân</p>
+                    <div class="consultant-footer"><span>quan.pham@careerpath.vn</span><span>↗</span></div>
+                </article>
+                <article class="consultant-card">
+                    <div class="consultant-photo">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=500&amp;q=80"
+                             alt="Trần Hà Nguyên" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        
+                    </div>
+                    <h3>Trần Hà Nguyên</h3>
+                    <p>Du học &amp; học bổng</p>
+                    <div class="consultant-footer"><span>nguyen.tran@careerpath.vn</span><span>↗</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div>
+                <div class="eyebrow">BƯỚC ĐẦU TIÊN LUÔN ĐÁNG GIÁ</div>
+                <h2>Câu chuyện tiếp theo là của bạn.</h2>
+            </div>
+            <a class="button button-orange" href="/booking/form">Đặt lịch tư vấn <span>→</span></a>
+            <span class="closing-star">✳</span>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" href="/home/index">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p>Kết nối bạn với những người đồng hành tận tâm trên hành trình học tập và sự nghiệp.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <a href="/home/index">Trang chủ</a>
+            <a href="/consultation/list">Gói tư vấn</a>
+            <a href="/home/about">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3>Hỗ trợ</h3>
+            <a href="/home/help">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a href="/account/profile">Tài khoản</a>
+            <a href="/admin/index">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span>Bạn đang cần định hướng?<br>
+                <a href="/consultation/list">Tìm người đồng hành <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© 2026 CareerPath Booking. Bảo lưu mọi quyền.</span>
+            <span>Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>
+"
+[ERROR]   BugRegressionGd1Test.TC_BOOK_05:43 Status expected:<200> but was:<400>
+[ERROR]   BugRegressionGd1Test.TC_BOOK_15:70 Status expected:<200> but was:<302>
+[ERROR] Errors: 
+[ERROR]   BugRegressionGd1Test.TC_CONS_35:50 » Servlet Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 3 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+[ERROR]   BugRegressionGd1Test.TC_CONS_36:58 » Servlet Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 4 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision.] [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]; SQL [select cp1_0.Id,cp1_0.Active,cp1_0.CategoryId,cp1_0.ConsultantId,cp1_0.CreatedDate,cp1_0.Description,cp1_0.Duration,cp1_0.Image,cp1_0.Name,cp1_0.Price from ConsultationPackages cp1_0 where cp1_0.Price between ? and ? order by cp1_0.Active desc,cp1_0.CreatedDate desc,cp1_0.Id]
+[ERROR] Tests run: 5, Failures: 3, Errors: 2, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project CareerPathBooking: There are test failures.
+[ERROR] 
+[ERROR] See D:\FPT-study\JAVA203_MrBinh\asm\target\gd1-worktree\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

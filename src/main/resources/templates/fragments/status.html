@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Nhãn trạng thái lịch đặt dùng chung (danh sách, chi tiết, lịch tư vấn, quản trị).
+    Gọi: <th:block th:replace="~{fragments/status :: badge(${booking.status})}"></th:block>
+    th:switch / th:case: mỗi trạng thái một màu + chữ theo ngôn ngữ.
+-->
+<th:block th:fragment="badge(status)" th:switch="${status}">
+    <span class="badge badge-new" th:case="'NEW'" th:text="#{booking.status.NEW}">Mới</span>
+    <span class="badge badge-confirmed" th:case="'CONFIRMED'" th:text="#{booking.status.CONFIRMED}">Đã xác nhận</span>
+    <span class="badge badge-done" th:case="'DONE'" th:text="#{booking.status.DONE}">Hoàn tất</span>
+    <span class="badge badge-cancelled" th:case="'CANCELLED'" th:text="#{booking.status.CANCELLED}">Đã hủy</span>
+    <span class="badge badge-muted" th:case="*" th:text="#{booking.status.unknown}">Không xác định</span>
+</th:block>
+</body>
+</html>

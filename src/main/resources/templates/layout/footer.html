@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Footer dùng chung (giao diện từ lab1) -->
+<footer class="site-footer" th:fragment="footer">
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand brand-footer" th:href="@{/home/index}">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <p th:text="#{footer.about}">Kết nối bạn với những người đồng hành tận tâm...</p>
+        </div>
+        <div class="footer-column">
+            <h3 th:text="#{footer.explore}">Khám phá</h3>
+            <a th:href="@{/home/index}" th:text="#{menu.home}">Trang chủ</a>
+            <a th:href="@{/consultation/list}" th:text="#{menu.packages}">Gói tư vấn</a>
+            <a th:href="@{/home/about}" th:text="#{menu.about}">Về chúng tôi</a>
+        </div>
+        <div class="footer-column">
+            <h3 th:text="#{footer.support}">Hỗ trợ</h3>
+            <a th:href="@{/home/help}" th:text="#{footer.faq}">Câu hỏi thường gặp</a>
+            <a href="mailto:hello@careerpath.vn">hello@careerpath.vn</a>
+            <a th:href="@{/account/profile}" th:text="#{menu.account}">Tài khoản</a>
+            <a th:href="@{/admin/index}" th:text="#{footer.admin}">Quản trị</a>
+        </div>
+        <div class="footer-contact">
+            <span class="footer-contact-icon">✳</span>
+            <span><th:block th:text="#{footer.ctaQuestion}">Bạn đang cần định hướng?</th:block><br>
+                <a th:href="@{/consultation/list}"><th:block th:text="#{footer.ctaLink}">Tìm người đồng hành</th:block> <b>↗</b></a></span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span th:text="#{footer.copyright}">© 2026 CareerPath Booking.</span>
+            <span th:text="#{footer.slogan}">Được xây dựng cho những ước mơ lớn.</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

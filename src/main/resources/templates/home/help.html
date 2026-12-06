@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.help} · #{app.name}|">Trợ giúp</title>
+</head>
+<body>
+<main>
+    <section class="help-hero">
+        <div class="container help-hero-inner">
+            <div>
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{help.eyebrow}">CHÚNG TÔI LUÔN Ở ĐÂY</th:block></div>
+                <h1><th:block th:text="#{help.title1}">Cần một lời</th:block><br><span th:text="#{help.title2}">giải đáp?</span></h1>
+                <p th:text="#{help.intro}">...</p>
+            </div>
+            <div class="help-hero-visual">
+                <div class="help-orbit"></div>
+                <div class="help-chat chat-back"><th:block th:text="#{help.chat1}">Chào bạn!</th:block> <span>09:41</span></div>
+                <div class="help-chat chat-front"><th:block th:text="#{help.chat2}">Mình muốn đặt lịch</th:block> <span>09:42　✓✓</span></div>
+                <div class="help-spark">✳</div>
+                <div class="help-visual-caption"><th:block th:text="#{help.caption1}">HERE FOR</th:block><br><b th:text="#{help.caption2}">YOUR NEXT STEP.</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq-section">
+        <div class="container faq-layout">
+            <div class="faq-aside">
+                <div class="eyebrow" th:text="#{help.faq.eyebrow}">HỎI ĐÁP NHANH</div>
+                <h2><th:block th:text="#{help.faq.title1}">Những điều</th:block><br><th:block th:text="#{help.faq.title2}">bạn muốn biết.</th:block></h2>
+                <p th:text="#{help.faq.subtitle}">...</p>
+                <div class="faq-categories">
+                    <a class="faq-category active" href="#faq-list"><th:block th:text="#{help.faq.cat1}">Đặt lịch tư vấn</th:block> <span>↗</span></a>
+                    <a class="faq-category" href="#faq-list" th:text="#{help.faq.cat2}">Thanh toán & chi phí</a>
+                    <a class="faq-category" href="#faq-list" th:text="#{help.faq.cat3}">Tài khoản của bạn</a>
+                </div>
+            </div>
+            <!--
+                th:each với #numbers.sequence(1, 5): sinh 5 câu hỏi từ key help.q1..q5 / help.a1..a5,
+                không viết lặp lại 5 khối HTML. #{${...}}: ghép tên key rồi mới tra theo ngôn ngữ.
+                stat.first: câu đầu tiên mở sẵn (thuộc tính open).
+            -->
+            <div class="faq-list" id="faq-list">
+                <details class="faq-item" th:each="i, stat : ${#numbers.sequence(1, 5)}" th:open="${stat.first}">
+                    <summary>
+                        <span class="faq-index" th:text="${#numbers.formatInteger(i, 2)}">01</span>
+                        <span th:text="#{${'help.q' + i}}">Câu hỏi</span>
+                        <span class="faq-toggle"></span>
+                    </summary>
+                    <p th:text="#{${'help.a' + i}}">Trả lời</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container contact-inner">
+            <div>
+                <div class="eyebrow" th:text="#{help.contact.eyebrow}">VẪN CẦN HỖ TRỢ?</div>
+                <h2><th:block th:text="#{help.contact.title1}">Một cuộc trò chuyện</th:block><br><th:block th:text="#{help.contact.title2}">cũng có thể bắt đầu từ đây.</th:block></h2>
+                <p th:text="#{help.contact.text}">...</p>
+            </div>
+            <div class="contact-cards">
+                <a class="contact-card" href="mailto:hello@careerpath.vn"><span class="contact-icon">✉</span>
+                    <span><small th:text="#{help.contact.email}">GỬI EMAIL</small><b>hello@careerpath.vn</b></span><span class="contact-arrow">↗</span></a>
+                <a class="contact-card" href="tel:+842839001234"><span class="contact-icon contact-icon-orange">☏</span>
+                    <span><small th:text="#{help.contact.phone}">GỌI CHO CHÚNG MÌNH</small><b>(+84) 28 3900 1234</b></span><span class="contact-arrow">↗</span></a>
+                <div class="contact-hours"><span class="hours-dot"></span> <th:block th:text="#{help.contact.hours}">Thứ 2 – Thứ 6</th:block></div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

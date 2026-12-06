@@ -1,0 +1,6 @@
+﻿tc,title,class,status,time_s,message
+TC-BOOK-05,"packageId=abc -> không lỗi 400, form trống (BUG-01)",GĐ1 – Đặt lịch nhanh (/booking/form),Pass,0.985,
+TC-BOOK-15,Email 'a@b' (thiếu tên miền) -> sai định dạng (BUG-03),GĐ1 – Đặt lịch nhanh (/booking/form),Pass,0.175,
+TC-CONS-35,min=NaN -> về danh sách + thông báo (BUG-02),GĐ1 – Trang chủ & gói tư vấn,Pass,0.023,
+TC-CONS-36,min=Infinity -> về danh sách + thông báo (BUG-02),GĐ1 – Trang chủ & gói tư vấn,Pass,0.013,
+TC-ADV-05,lang=fr -> thẻ html lang=vi (BUG-04),"GĐ1 – Hệ thống, trang khung, đa ngôn ngữ",Pass,0.14,

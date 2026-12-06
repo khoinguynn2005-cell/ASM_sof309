@@ -1,0 +1,6 @@
+# MẪU cấu hình kết nối database (file này được commit, KHÔNG chứa mật khẩu thật).
+# Cách dùng: copy file này thành db.properties (cùng thư mục) rồi điền mật khẩu SQL Server của bạn.
+# db.properties đã có trong .gitignore nên không bị đẩy lên git.
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=CareerPathBooking;encrypt=true;trustServerCertificate=true
+spring.datasource.username=sa
+spring.datasource.password=

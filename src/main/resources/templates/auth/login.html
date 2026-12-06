@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+    Đăng nhập /auth/login (ACCOUNT-01).
+    Model: loginForm. Lỗi "sai thông tin" / "tài khoản bị khóa" là lỗi chung của form (result.reject),
+    hiện bằng #fields.globalErrors(); lỗi bỏ trống ô hiện dưới từng ô (th:errors).
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.login} · #{app.name}|">Đăng nhập</title>
+</head>
+<body>
+<main>
+    <section class="page-body auth-section">
+        <div class="container auth-container">
+            <form class="form-card auth-card" th:object="${loginForm}" th:action="@{/auth/login}" method="post" novalidate>
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{app.name}">CareerPath Booking</th:block></div>
+                <h1 th:text="#{login.title}">Đăng nhập</h1>
+                <p class="muted" th:text="#{login.subtitle}">Đăng nhập để đặt lịch và xem lịch tư vấn của bạn.</p>
+
+                <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}">
+                    <span th:each="err : ${#fields.globalErrors()}" th:text="${err}">Sai thông tin</span>
+                </div>
+
+                <div class="field">
+                    <label for="username" th:text="#{login.username}">Tên đăng nhập</label>
+                    <input type="text" th:field="*{username}" th:errorclass="is-invalid" autocomplete="username" autofocus>
+                    <span class="field-error" th:errors="*{username}">Lỗi</span>
+                </div>
+                <div class="field">
+                    <label for="password" th:text="#{login.password}">Mật khẩu</label>
+                    <input type="password" th:field="*{password}" th:errorclass="is-invalid" autocomplete="current-password">
+                    <span class="field-error" th:errors="*{password}">Lỗi</span>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{login.submit}">Đăng nhập</button>
+                    <a class="text-link" th:href="@{/account/forgot-password}" th:text="#{login.forgot}">Quên mật khẩu?</a>
+                </div>
+                <p class="muted auth-links">
+                    <th:block th:text="#{login.noAccount}">Chưa có tài khoản?</th:block>
+                    <a class="text-link" th:href="@{/account/sign-up}" th:text="#{login.signUp}">Đăng ký</a>
+                </p>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

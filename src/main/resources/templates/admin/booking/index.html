@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+    Quản lý lịch đặt /admin/booking/index (ADMIN): lọc theo ngày đặt (từ - đến), trạng thái, chuyên viên; 10 lịch / trang.
+    Model: page, bookings, pageLinks, status, from, to, consultantId, statuses, consultants
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.booking} · #{menu.admin}|">Lịch đặt</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <h2 class="section-title" th:text="#{admin.nav.booking}">Lịch đặt</h2>
+            <form class="toolbar" th:action="@{/admin/booking/index}" method="get">
+                <label class="toolbar-label" th:text="#{admin.booking.bookedFrom}">Ngày đặt từ</label>
+                <input type="date" name="from" th:value="${from}">
+                <label class="toolbar-label" th:text="#{admin.booking.to}">đến</label>
+                <input type="date" name="to" th:value="${to}">
+                <select name="status">
+                    <option value="" th:text="#{admin.status.all}">Mọi trạng thái</option>
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="#{${'booking.status.' + s}}" th:selected="${s == status}">Mới</option>
+                </select>
+                <select name="consultantId">
+                    <option value="" th:text="#{schedule.allConsultants}">Tất cả chuyên viên</option>
+                    <option th:each="c : ${consultants}" th:value="${c.id}" th:text="${c.fullName}" th:selected="${c.id == consultantId}">CV</option>
+                </select>
+                <button class="button button-primary button-small" type="submit" th:text="#{common.filter}">Lọc</button>
+                <a class="text-link" th:href="@{/admin/booking/index}" th:text="#{common.reset}">Làm mới</a>
+            </form>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(bookings)}">
+                <strong th:text="#{booking.list.empty}">Chưa có lịch đặt</strong>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{booking.list.col.code}">Mã</th>
+                        <th th:text="#{booking.list.col.booker}">Người đặt</th>
+                        <th th:text="#{booking.list.col.sessions}">Buổi tư vấn</th>
+                        <th class="right" th:text="#{booking.list.col.total}">Tổng tiền</th>
+                        <th th:text="#{booking.list.col.status}">Trạng thái</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td class="nowrap"><b th:text="'#' + ${b.id}">#1</b><br>
+                            <small class="muted" th:text="${#temporals.format(b.bookingDate, 'dd/MM/yyyy')}">01/01/2026</small></td>
+                        <td>
+                            <b th:text="${b.fullName}">Họ tên</b>
+                            <span class="badge badge-muted" th:if="${b.account == null}" th:text="#{booking.list.guest}">Khách</span><br>
+                            <small class="muted" th:text="${b.account != null} ? ${b.account.username} : ${b.email}">username</small>
+                        </td>
+                        <td>
+                            <div class="session-line" th:each="d : ${b.details}">
+                                <span th:text="${d.consultationPackage.name}">Gói</span>
+                                <small class="muted" th:text="|${d.consultant.fullName} · ${#temporals.format(d.preferredDate, 'dd/MM/yyyy')} ${d.preferredTime}|">CV · ngày</small>
+                            </div>
+                        </td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(b.total, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                        <td><th:block th:replace="~{fragments/status :: badge(${b.status})}"></th:block></td>
+                        <td class="nowrap"><a class="text-link" th:href="@{/admin/booking/detail/{id}(id=${b.id})}" th:text="#{admin.process}">Xử lý</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav th:replace="~{fragments/pagination :: pager(${page}, ${pageLinks})}"></nav>
+        </div>
+    </section>
+</main>
+</body>
+</html>

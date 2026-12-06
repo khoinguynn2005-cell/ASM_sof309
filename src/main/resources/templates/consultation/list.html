@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+    Danh sách gói tư vấn - dùng chung cho các URL (ConsultationController):
+      /consultation/list (lọc kết hợp), /search, /category/{id}, /search-price
+    Model: page (Page), packages, pageLinks, categories, sorts, criteria,
+           mode (all | filter | search | category | price), keyword, selectedCategoryId, selectedCategory, min, max
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.packages} · #{app.name}|">Gói tư vấn</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{consultation.eyebrow}">GÓI TƯ VẤN</th:block></div>
+            <!-- Tiêu đề đổi theo kiểu lọc đang dùng -->
+            <h1 th:switch="${mode}">
+                <th:block th:case="'search'"
+                          th:text="${keyword == null} ? #{consultation.title.all} : #{consultation.title.search(${keyword})}">Kết quả tìm kiếm</th:block>
+                <th:block th:case="'category'"
+                          th:text="${selectedCategory != null} ? ${selectedCategory.name} : #{consultation.category.notFound(${selectedCategoryId})}">Loại</th:block>
+                <th:block th:case="'price'" th:text="#{consultation.title.price}">Tìm theo khoảng giá</th:block>
+                <th:block th:case="'filter'" th:text="#{consultation.title.filter}">Kết quả lọc</th:block>
+                <th:block th:case="*" th:text="#{consultation.title.all}">Tất cả gói tư vấn</th:block>
+            </h1>
+            <p th:text="#{consultation.subtitle}">Tìm gói tư vấn phù hợp theo từ khóa, loại hoặc khoảng giá.</p>
+        </div>
+    </section>
+
+    <section class="page-body">
+        <div class="container">
+            <!--
+                Bộ lọc kết hợp (GĐ2): mọi ô gửi cùng lúc tới /consultation/list bằng GET
+                -> điều kiện nằm trên URL, chuyển trang / đổi ngôn ngữ vẫn giữ.
+            -->
+            <form class="filter-panel filter-combined" th:action="@{/consultation/list}" method="get" role="search">
+                <div class="filter-form">
+                    <label for="keyword" th:text="#{consultation.filter.keyword}">Từ khóa</label>
+                    <input id="keyword" type="search" name="keyword" th:value="${keyword}"
+                           th:placeholder="#{home.search.placeholder}" maxlength="100">
+                </div>
+                <div class="filter-form">
+                    <label for="category" th:text="#{consultation.filter.category}">Loại tư vấn</label>
+                    <select id="category" name="category">
+                        <option value="" th:text="#{consultation.filter.all}">Tất cả</option>
+                        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"
+                                th:selected="${cat.id == selectedCategoryId}">Loại</option>
+                    </select>
+                </div>
+                <div class="filter-form">
+                    <label for="min" th:text="#{consultation.filter.price}">Khoảng giá (₫)</label>
+                    <div class="filter-inputs">
+                        <input id="min" type="number" name="min" min="0" step="1000" th:value="${min}" th:placeholder="#{consultation.filter.min}">
+                        <span class="filter-dash">–</span>
+                        <input id="max" type="number" name="max" min="0" step="1000" th:value="${max}" th:placeholder="#{consultation.filter.max}">
+                    </div>
+                </div>
+                <div class="filter-form">
+                    <label for="sort" th:text="#{consultation.filter.sort}">Sắp xếp</label>
+                    <select id="sort" name="sort">
+                        <option th:each="s : ${sorts}" th:value="${s}" th:text="#{${'sort.' + s}}"
+                                th:selected="${s == criteria.sort}">Mới nhất</option>
+                    </select>
+                </div>
+                <div class="filter-submit">
+                    <button class="button button-primary button-small" type="submit" th:text="#{consultation.filter.apply}">Lọc</button>
+                    <a class="text-link" th:href="@{/consultation/list}" th:text="#{common.reset}">Làm mới</a>
+                </div>
+            </form>
+
+            <!-- Lọc nhanh theo loại: /consultation/category/{id}; loại đang chọn có class active -->
+            <div class="category-pills">
+                <a class="category-pill" th:href="@{/consultation/list}" th:text="#{consultation.filter.all}"
+                   th:classappend="${mode == 'all'} ? 'active'">Tất cả</a>
+                <a class="category-pill" th:each="cat : ${categories}"
+                   th:href="@{/consultation/category/{id}(id=${cat.id})}" th:text="${cat.name}"
+                   th:classappend="${cat.id == selectedCategoryId} ? 'active'">Loại</a>
+            </div>
+
+            <p class="result-count" th:text="#{consultation.resultCount(${page.totalElements})}">12 gói tư vấn</p>
+
+            <!-- Không tìm thấy dữ liệu -->
+            <div class="empty-state" th:if="${#lists.isEmpty(packages)}">
+                <strong th:text="#{consultation.empty.title}">Không tìm thấy gói tư vấn phù hợp</strong>
+                <p th:text="#{consultation.empty.text}">Thử từ khóa khác hoặc xem tất cả gói tư vấn.</p>
+                <a class="button button-outline button-small" th:href="@{/consultation/list}" th:text="#{consultation.empty.back}">Xem tất cả</a>
+            </div>
+
+            <!-- Lưới thẻ gói tư vấn (fragment dùng chung) -->
+            <div class="package-grid package-grid-3" th:unless="${#lists.isEmpty(packages)}">
+                <th:block th:each="pkg : ${packages}">
+                    <article th:replace="~{fragments/package-card :: card(${pkg}, false)}"></article>
+                </th:block>
+            </div>
+
+            <!-- Phân trang: 6 gói / trang, First / Previous / Next / Last, giữ điều kiện tìm kiếm -->
+            <nav th:replace="~{fragments/pagination :: pager(${page}, ${pageLinks})}"></nav>
+        </div>
+    </section>
+</main>
+</body>
+</html>

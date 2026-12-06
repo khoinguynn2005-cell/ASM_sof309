@@ -1,0 +1,1550 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24726 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< poly.edu:CareerPathBooking >---------------------
+[INFO] Building CareerPathBooking 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ CareerPathBooking ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 44 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ CareerPathBooking ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ CareerPathBooking ---
+[INFO] skip non existing resourceDirectory D:\FPT-study\JAVA203_MrBinh\asm\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ CareerPathBooking ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ CareerPathBooking ---
+[INFO] Using configured provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running GĐ2 – Tài khoản
+20:58:34.715 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.tc.AccountTcTest]: AccountTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:34.720 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:34.884 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.AccountTcTest
+20:58:35.113 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-03T20:58:35.480+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.tc.AccountTcTest                : Starting AccountTcTest using Java 19.0.1 with PID 12860 (started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm)
+2026-12-03T20:58:35.482+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.tc.AccountTcTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T20:58:36.406+07:00  INFO 12860 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T20:58:36.506+07:00  INFO 12860 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 87 ms. Found 7 JPA repository interfaces.
+2026-12-03T20:58:37.589+07:00  INFO 12860 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T20:58:37.701+07:00  INFO 12860 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03T20:58:38.411+07:00  INFO 12860 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T20:58:38.500+07:00  INFO 12860 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T20:58:38.943+07:00  INFO 12860 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 4dddd359-cb5d-4b08-85d6-656ac5d3e550
+2026-12-03T20:58:38.946+07:00  INFO 12860 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T20:58:39.058+07:00  INFO 12860 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T20:58:40.269+07:00  INFO 12860 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T20:58:40.540+07:00  INFO 12860 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T20:58:40.649+07:00  INFO 12860 --- [CareerPathBooking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T20:58:42.446+07:00  INFO 12860 --- [CareerPathBooking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T20:58:42.446+07:00  INFO 12860 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T20:58:42.449+07:00  INFO 12860 --- [CareerPathBooking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-03T20:58:42.480+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.tc.AccountTcTest                : Started AccountTcTest in 7.381 seconds (process running for 9.161)
+2026-12-03T20:58:42.485+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-03T20:58:42.486+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-03T20:58:42.486+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-03T20:58:42.487+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-03T20:58:42.487+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-03T20:58:42.498+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-03T20:58:42.499+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-03T20:58:42.502+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-03T20:58:42.504+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-03T20:58:42.505+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-03T20:58:42.506+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-03T20:58:42.506+07:00  INFO 12860 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    select
+        top (?) a1_0.Username 
+    from
+        Accounts a1_0 
+    where
+        upper(a1_0.Email)=upper(?)
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+2026-12-03T20:58:43.214+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | POST /account/sign-up | user=- | role=GUEST | ALLOWED | 302 | 311ms
+2026-12-03T20:58:43.292+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | POST /auth/login | user=sv_test01 | role=STUDENT | ALLOWED | 302 | 65ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.879 s -- in GĐ2 – Tài khoản
+[INFO] Running GĐ2 – Quản trị (CRUD)
+2026-12-03T20:58:43.323+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.AdminCrudTcTest]: AdminCrudTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.324+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.328+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.AdminCrudTcTest
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        upper(cc1_0.Name)=upper(?)
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+2026-12-03T20:58:43.396+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | POST /admin/category/create | user=admin | role=ADMIN | ALLOWED | 302 | 55ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in GĐ2 – Quản trị (CRUD)
+[INFO] Running GĐ2 – Đăng nhập, phân quyền, ghi log
+2026-12-03T20:58:43.410+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.AuthSecurityTcTest]: AuthSecurityTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.411+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.416+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.AuthSecurityTcTest
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+2026-12-03T20:58:43.506+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | POST /auth/login | user=minhlinh | role=STUDENT | ALLOWED | 302 | 73ms
+2026-12-03T20:58:43.520+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | GET /admin/index | user=minhlinh | role=STUDENT | BLOCKED | 302 | 0ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in GĐ2 – Đăng nhập, phân quyền, ghi log
+[INFO] Running GĐ2 – Lịch đặt theo vai trò & lịch tư vấn
+2026-12-03T20:58:43.530+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.BookingRoleTcTest]: BookingRoleTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.530+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.533+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.BookingRoleTcTest
+Hibernate: 
+    select
+        b1_0.Id,
+        b1_0.Username,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty,
+        d1_0.PackageId,
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    left join
+        BookingDetails d1_0 
+            on b1_0.Id=d1_0.BookingId 
+    left join
+        Consultants c1_0 
+            on c1_0.Id=d1_0.ConsultantId 
+    left join
+        ConsultationPackages cp1_0 
+            on cp1_0.Id=d1_0.PackageId 
+    where
+        b1_0.Username=? 
+    order by
+        b1_0.BookingDate desc,
+        b1_0.Id desc
+2026-12-03T20:58:43.908+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | GET /booking/list | user=minhlinh | role=STUDENT | ALLOWED | 200 | 366ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.385 s -- in GĐ2 – Lịch đặt theo vai trò & lịch tư vấn
+[INFO] Running GĐ2 – Giỏ đặt lịch & checkout
+2026-12-03T20:58:43.917+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.CartCheckoutTcTest]: CartCheckoutTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.917+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:43.919+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.CartCheckoutTcTest
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:43.936+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | GET /cart/add/1 | user=- | role=GUEST | ALLOWED | 302 | 10ms
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        c1_0.FullName
+2026-12-03T20:58:43.998+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:43 | GET /cart/index | user=- | role=GUEST | ALLOWED | 200 | 61ms
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:44.017+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /cart/add/2 | user=- | role=GUEST | ALLOWED | 302 | 4ms
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:44.022+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /cart/add/6 | user=- | role=GUEST | ALLOWED | 302 | 4ms
+2026-12-03T20:58:44.029+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 5ms
+2026-12-03T20:58:44.032+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | POST /cart/update | user=- | role=GUEST | ALLOWED | 302 | 1ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        top (?) bd1_0.Id 
+    from
+        BookingDetails bd1_0 
+    join
+        Bookings b1_0 
+            on b1_0.Id=bd1_0.BookingId 
+    where
+        bd1_0.ConsultantId=? 
+        and bd1_0.PreferredDate=? 
+        and bd1_0.PreferredTime=? 
+        and b1_0.Status<>?
+Hibernate: 
+    select
+        top (?) bd1_0.Id 
+    from
+        BookingDetails bd1_0 
+    join
+        Bookings b1_0 
+            on b1_0.Id=bd1_0.BookingId 
+    where
+        bd1_0.ConsultantId=? 
+        and bd1_0.PreferredDate=? 
+        and bd1_0.PreferredTime=? 
+        and b1_0.Status<>?
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-03T20:58:44.092+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | POST /booking/checkout | user=minhlinh | role=STUDENT | ALLOWED | 302 | 56ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        b1_0.Id,
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty,
+        d1_0.PackageId,
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    left join
+        Accounts a1_0 
+            on a1_0.Username=b1_0.Username 
+    left join
+        BookingDetails d1_0 
+            on b1_0.Id=d1_0.BookingId 
+    left join
+        Consultants c1_0 
+            on c1_0.Id=d1_0.ConsultantId 
+    left join
+        ConsultationPackages cp1_0 
+            on cp1_0.Id=d1_0.PackageId 
+    where
+        b1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        c1_0.FullName
+2026-12-03T20:58:44.122+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /cart/index | user=minhlinh | role=STUDENT | ALLOWED | 200 | 10ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in GĐ2 – Giỏ đặt lịch & checkout
+[INFO] Running GĐ1 – Đặt lịch nhanh (/booking/form)
+2026-12-03T20:58:44.129+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1BookingTcTest]: Gd1BookingTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.129+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.131+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1BookingTcTest
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    select
+        top (?) bd1_0.Id 
+    from
+        BookingDetails bd1_0 
+    join
+        Bookings b1_0 
+            on b1_0.Id=bd1_0.BookingId 
+    where
+        bd1_0.ConsultantId=? 
+        and bd1_0.PreferredDate=? 
+        and bd1_0.PreferredTime=? 
+        and b1_0.Status<>?
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Bookings
+        (Username, Attachment, BookingDate, Email, FullName, Note, Phone, Status) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        BookingDetails
+        (BookingId, ConsultantId, PackageId, Paid, PreferredDate, PreferredTime, Price) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-12-03T20:58:44.166+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | POST /booking/save | user=minhlinh | role=STUDENT | ALLOWED | 302 | 22ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        b1_0.Id,
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty,
+        d1_0.PackageId,
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    left join
+        Accounts a1_0 
+            on a1_0.Username=b1_0.Username 
+    left join
+        BookingDetails d1_0 
+            on b1_0.Id=d1_0.BookingId 
+    left join
+        Consultants c1_0 
+            on c1_0.Id=d1_0.ConsultantId 
+    left join
+        ConsultationPackages cp1_0 
+            on cp1_0.Id=d1_0.PackageId 
+    where
+        b1_0.Id=?
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in GĐ1 – Đặt lịch nhanh (/booking/form)
+[INFO] Running GĐ1 – Trang chủ & gói tư vấn
+2026-12-03T20:58:44.188+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1HomeConsultationTcTest]: Gd1HomeConsultationTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.188+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.190+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1HomeConsultationTcTest
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        (
+            ? is null 
+            or lower(cp1_0.Name) like ? escape '!'
+        ) 
+        and (
+            ? is null 
+            or cp1_0.CategoryId=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Price>=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Price<=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Active=?
+        ) 
+    order by
+        cp1_0.Active desc,
+        cp1_0.CreatedDate desc,
+        cp1_0.Id
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        (
+            ? is null 
+            or lower(cp1_0.Name) like ? escape '!'
+        ) 
+        and (
+            ? is null 
+            or cp1_0.CategoryId=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Price>=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Price<=?
+        ) 
+        and (
+            ? is null 
+            or cp1_0.Active=?
+        )
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:44.277+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /consultation/list | user=- | role=GUEST | ALLOWED | 200 | 81ms
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.PackageId=cp1_0.Id) desc,
+        cp1_0.CreatedDate desc
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1 
+    order by
+        cp1_0.CreatedDate desc,
+        cp1_0.Id desc
+Hibernate: 
+    select
+        top (?) c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.ConsultantId=c1_0.Id) desc,
+        c1_0.FullName
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        count_big(cp1_0.Id) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        count_big(c1_0.Id) 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:44.382+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /home/index | user=- | role=GUEST | ALLOWED | 200 | 72ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.201 s -- in GĐ1 – Trang chủ & gói tư vấn
+[INFO] Running GĐ1 – Hệ thống, trang khung, đa ngôn ngữ
+2026-12-03T20:58:44.390+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1SystemPagesTcTest]: Gd1SystemPagesTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.390+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.393+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1SystemPagesTcTest
+Hibernate: 
+    select
+        count_big(cp1_0.Id) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1
+Hibernate: 
+    select
+        count_big(c1_0.Id) 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+2026-12-03T20:58:44.436+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /system/status | user=- | role=GUEST | ALLOWED | 200 | 35ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in GĐ1 – Hệ thống, trang khung, đa ngôn ngữ
+[INFO] Running GĐ2 – Báo cáo thống kê
+2026-12-03T20:58:44.485+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.ReportTcTest]: ReportTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.485+07:00  INFO 12860 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T20:58:44.488+07:00  INFO 12860 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.ReportTcTest
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Name,
+        sum(bd1_0.Price),
+        count_big(bd1_0.Id),
+        max(bd1_0.Price),
+        min(bd1_0.Price),
+        avg(bd1_0.Price) 
+    from
+        BookingDetails bd1_0 
+    join
+        ConsultationPackages cp1_0 
+            on cp1_0.Id=bd1_0.PackageId 
+    join
+        ConsultationCategories c1_0 
+            on c1_0.Id=cp1_0.CategoryId 
+    join
+        Bookings b1_0 
+            on b1_0.Id=bd1_0.BookingId 
+    where
+        b1_0.Status<>'CANCELLED' 
+    group by
+        c1_0.Id,
+        c1_0.Name 
+    order by
+        sum(bd1_0.Price) desc
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.FullName,
+        c1_0.Specialty,
+        count_big(bd1_0.Id),
+        sum(bd1_0.Price) 
+    from
+        BookingDetails bd1_0 
+    join
+        Consultants c1_0 
+            on c1_0.Id=bd1_0.ConsultantId 
+    join
+        Bookings b1_0 
+            on b1_0.Id=bd1_0.BookingId 
+    where
+        b1_0.Status<>'CANCELLED' 
+    group by
+        c1_0.Id,
+        c1_0.FullName,
+        c1_0.Specialty 
+    order by
+        count_big(bd1_0.Id) desc,
+        sum(bd1_0.Price) desc
+Hibernate: 
+    SELECT
+        TOP 10 a.Username AS username,
+        a.Fullname AS fullname,
+        COUNT(DISTINCT b.Id) AS bookingCount,
+        SUM(d.Price) AS totalSpent,
+        MIN(b.BookingDate) AS firstBooking,
+        MAX(b.BookingDate) AS lastBooking 
+    FROM
+        Accounts a      
+    JOIN
+        Bookings b 
+            ON b.Username = a.Username      
+    JOIN
+        BookingDetails d 
+            ON d.BookingId = b.Id 
+    WHERE
+        b.Status <> 'CANCELLED' 
+    GROUP BY
+        a.Username,
+        a.Fullname 
+    ORDER BY
+        bookingCount DESC,
+        totalSpent DESC,
+        a.Username 
+2026-12-03T20:58:44.592+07:00  INFO 12860 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:44 | GET /admin/report/index | user=admin | role=ADMIN | ALLOWED | 200 | 96ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.115 s -- in GĐ2 – Báo cáo thống kê
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+20:58:45.580 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.selenium.AdminCategoryCrudUiTest]: AdminCategoryCrudUiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.583 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.selenium.BaseUiTest]: BaseUiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.584 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.springframework.test.context.testng.AbstractTestNGSpringContextTests]: AbstractTestNGSpringContextTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.725 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.selenium.AdminCategoryCrudUiTest
+20:58:45.871 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.selenium.SignUpLoginUiTest]: SignUpLoginUiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.872 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [poly.edu.selenium.BaseUiTest]: BaseUiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.872 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.springframework.test.context.testng.AbstractTestNGSpringContextTests]: AbstractTestNGSpringContextTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:58:45.875 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.selenium.SignUpLoginUiTest
+20:58:46.162 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-03T20:58:46.455+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.selenium.AdminCategoryCrudUiTest   : Starting AdminCategoryCrudUiTest using Java 19.0.1 with PID 16068 (D:\FPT-study\JAVA203_MrBinh\asm\target\test-classes started by Khoy in D:\FPT-study\JAVA203_MrBinh\asm)
+2026-12-03T20:58:46.458+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.selenium.AdminCategoryCrudUiTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T20:58:47.128+07:00  INFO 16068 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T20:58:47.213+07:00  INFO 16068 --- [CareerPathBooking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 7 JPA repository interfaces.
+2026-12-03T20:58:47.932+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-03T20:58:47.949+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T20:58:47.949+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03T20:58:48.032+07:00  INFO 16068 --- [CareerPathBooking] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1546 ms
+2026-12-03T20:58:48.313+07:00  INFO 16068 --- [CareerPathBooking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T20:58:48.379+07:00  INFO 16068 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03T20:58:48.860+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T20:58:48.902+07:00  INFO 16068 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T20:58:49.142+07:00  INFO 16068 --- [CareerPathBooking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 30383916-5254-407e-bc7e-a73bb5d14f44
+2026-12-03T20:58:49.144+07:00  INFO 16068 --- [CareerPathBooking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T20:58:49.233+07:00  INFO 16068 --- [CareerPathBooking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=CareerPathBooking;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.6 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: CareerPathBooking/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T20:58:50.157+07:00  INFO 16068 --- [CareerPathBooking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T20:58:50.376+07:00  INFO 16068 --- [CareerPathBooking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T20:58:50.483+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T20:58:52.007+07:00  INFO 16068 --- [CareerPathBooking] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 59373 (http) with context path '/'
+2026-12-03T20:58:52.013+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.selenium.AdminCategoryCrudUiTest   : Started AdminCategoryCrudUiTest in 5.864 seconds (process running for 7.199)
+2026-12-03T20:58:52.017+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ========== KIEM TRA KET NOI DATABASE ==========
+2026-12-03T20:58:52.019+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : Ket noi thanh cong!
+2026-12-03T20:58:52.019+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Server   : Microsoft SQL Server 16.00.1000
+2026-12-03T20:58:52.019+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Database : CareerPathBooking
+2026-12-03T20:58:52.019+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Tai khoan: sa
+2026-12-03T20:58:52.029+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationCategories : 4 dong
+2026-12-03T20:58:52.034+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Accounts               : 7 dong
+2026-12-03T20:58:52.036+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Consultants            : 6 dong
+2026-12-03T20:58:52.039+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang ConsultationPackages   : 12 dong
+2026-12-03T20:58:52.042+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang Bookings               : 8 dong
+2026-12-03T20:58:52.043+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   :   Bang BookingDetails         : 12 dong
+2026-12-03T20:58:52.044+07:00  INFO 16068 --- [CareerPathBooking] [           main] p.edu.config.DatabaseConnectionChecker   : ===============================================
+2026-12-03T20:58:53.236+07:00  WARN 16068 --- [CareerPathBooking] [           main] o.o.selenium.devtools.CdpVersionFinder   : Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+2026-12-03T20:58:53.425+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T20:58:53.426+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T20:58:53.429+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-03T20:58:54.094+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-1] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:54 | GET /auth/login | user=- | role=GUEST | ALLOWED | 200 | 635ms
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+2026-12-03T20:58:55.161+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-6] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:55 | POST /auth/login | user=admin | role=ADMIN | ALLOWED | 302 | 138ms
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    order by
+        cp1_0.Active desc,
+        cp1_0.CreatedDate desc,
+        cp1_0.Id
+Hibernate: 
+    select
+        count_big(cp1_0.Id) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1
+Hibernate: 
+    select
+        count_big(c1_0.Id) 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        distinct top (?) b1_0.Id,
+        b1_0.Username,
+        b1_0.Attachment,
+        b1_0.BookingDate,
+        b1_0.Email,
+        b1_0.FullName,
+        b1_0.Note,
+        b1_0.Phone,
+        b1_0.Status 
+    from
+        Bookings b1_0 
+    left join
+        BookingDetails d1_0 
+            on b1_0.Id=d1_0.BookingId 
+    where
+        (
+            ? is null 
+            or b1_0.Status=?
+        ) 
+        and (
+            ? is null 
+            or b1_0.BookingDate>=?
+        ) 
+        and (
+            ? is null 
+            or b1_0.BookingDate<=?
+        ) 
+        and (
+            ? is null 
+            or d1_0.ConsultantId=?
+        ) 
+    order by
+        b1_0.BookingDate desc,
+        b1_0.Id desc
+Hibernate: 
+    select
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        d1_0.PackageId,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price 
+    from
+        BookingDetails d1_0 
+    where
+        d1_0.BookingId=?
+Hibernate: 
+    select
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        d1_0.PackageId,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price 
+    from
+        BookingDetails d1_0 
+    where
+        d1_0.BookingId=?
+Hibernate: 
+    select
+        d1_0.BookingId,
+        d1_0.Id,
+        d1_0.ConsultantId,
+        d1_0.PackageId,
+        d1_0.Paid,
+        d1_0.PreferredDate,
+        d1_0.PreferredTime,
+        d1_0.Price 
+    from
+        BookingDetails d1_0 
+    where
+        d1_0.BookingId=?
+2026-12-03T20:58:55.409+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-7] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:55 | GET /admin/index | user=admin | role=ADMIN | ALLOWED | 200 | 242ms
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        cc1_0.Id,
+        count_big(p1_0.Id) 
+    from
+        ConsultationCategories cc1_0 
+    left join
+        ConsultationPackages p1_0 
+            on cc1_0.Id=p1_0.CategoryId 
+    group by
+        cc1_0.Id
+2026-12-03T20:58:55.871+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-8] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:55 | GET /admin/category/index | user=admin | role=ADMIN | ALLOWED | 200 | 50ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        upper(cc1_0.Name)=upper(?)
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    insert 
+    into
+        ConsultationCategories
+        (Name, Id) 
+    values
+        (?, ?)
+2026-12-03T20:58:56.178+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-9] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:56 | POST /admin/category/create | user=admin | role=ADMIN | ALLOWED | 302 | 90ms
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        cc1_0.Id,
+        count_big(p1_0.Id) 
+    from
+        ConsultationCategories cc1_0 
+    left join
+        ConsultationPackages p1_0 
+            on cc1_0.Id=p1_0.CategoryId 
+    group by
+        cc1_0.Id
+2026-12-03T20:58:56.204+07:00  INFO 16068 --- [CareerPathBooking] [-auto-1-exec-10] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:56 | GET /admin/category/index | user=admin | role=ADMIN | ALLOWED | 200 | 24ms
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        cc1_0.Id,
+        count_big(p1_0.Id) 
+    from
+        ConsultationCategories cc1_0 
+    left join
+        ConsultationPackages p1_0 
+            on cc1_0.Id=p1_0.CategoryId 
+    group by
+        cc1_0.Id
+2026-12-03T20:58:56.348+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-1] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:56 | GET /admin/category/index | user=admin | role=ADMIN | ALLOWED | 200 | 29ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    select
+        top (?) cp1_0.Id 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.CategoryId=?
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+Hibernate: 
+    delete 
+    from
+        ConsultationCategories 
+    where
+        Id=?
+2026-12-03T20:58:56.497+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-4] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:56 | POST /admin/category/delete/UI_CAT | user=admin | role=ADMIN | ALLOWED | 302 | 46ms
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        cc1_0.Id,
+        count_big(p1_0.Id) 
+    from
+        ConsultationCategories cc1_0 
+    left join
+        ConsultationPackages p1_0 
+            on cc1_0.Id=p1_0.CategoryId 
+    group by
+        cc1_0.Id
+2026-12-03T20:58:56.534+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-3] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:56 | GET /admin/category/index | user=admin | role=ADMIN | ALLOWED | 200 | 32ms
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    where
+        cc1_0.Id=?
+2026-12-03T20:58:57.440+07:00  WARN 16068 --- [CareerPathBooking] [           main] o.o.selenium.devtools.CdpVersionFinder   : Unable to find an exact match for CDP version 159, returning the closest version; found: 155; Please update to a Selenium version that supports CDP version 159
+2026-12-03T20:58:57.478+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-7] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:57 | GET /account/sign-up | user=- | role=GUEST | ALLOWED | 200 | 21ms
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    select
+        top (?) a1_0.Username 
+    from
+        Accounts a1_0 
+    where
+        upper(a1_0.Email)=upper(?)
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    insert 
+    into
+        Accounts
+        (Active, Email, Fullname, Password, Role, Username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-03T20:58:58.574+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-5] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:58 | POST /account/sign-up | user=- | role=GUEST | ALLOWED | 302 | 101ms
+2026-12-03T20:58:58.584+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-6] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:58 | GET /auth/login?username=ui_6325876 | user=- | role=GUEST | ALLOWED | 200 | 6ms
+2026-12-03T20:58:58.666+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-7] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:58 | GET /auth/login | user=- | role=GUEST | ALLOWED | 200 | 5ms
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+2026-12-03T20:58:58.915+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-9] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:58 | POST /auth/login | user=ui_6325876 | role=STUDENT | ALLOWED | 302 | 68ms
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.PackageId=cp1_0.Id) desc,
+        cp1_0.CreatedDate desc
+Hibernate: 
+    select
+        top (?) cp1_0.Id,
+        cp1_0.Active,
+        cp1_0.CategoryId,
+        cp1_0.ConsultantId,
+        cp1_0.CreatedDate,
+        cp1_0.Description,
+        cp1_0.Duration,
+        cp1_0.Image,
+        cp1_0.Name,
+        cp1_0.Price 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1 
+    order by
+        cp1_0.CreatedDate desc,
+        cp1_0.Id desc
+Hibernate: 
+    select
+        top (?) c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1 
+    order by
+        (select
+            count_big(bd1_0.Id) 
+        from
+            BookingDetails bd1_0 
+        where
+            bd1_0.ConsultantId=c1_0.Id) desc,
+        c1_0.FullName
+Hibernate: 
+    select
+        cc1_0.Id,
+        cc1_0.Name 
+    from
+        ConsultationCategories cc1_0 
+    order by
+        cc1_0.Name
+Hibernate: 
+    select
+        count_big(cp1_0.Id) 
+    from
+        ConsultationPackages cp1_0 
+    where
+        cp1_0.Active=1
+Hibernate: 
+    select
+        count_big(*) 
+    from
+        Bookings b1_0
+Hibernate: 
+    select
+        count_big(c1_0.Id) 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Active=1
+Hibernate: 
+    select
+        c1_0.Id,
+        c1_0.Username,
+        c1_0.Active,
+        c1_0.Avatar,
+        c1_0.Email,
+        c1_0.FullName,
+        c1_0.Specialty 
+    from
+        Consultants c1_0 
+    where
+        c1_0.Id=?
+2026-12-03T20:58:59.041+07:00  INFO 16068 --- [CareerPathBooking] [o-auto-1-exec-8] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:58:59 | GET /home/index | user=ui_6325876 | role=STUDENT | ALLOWED | 200 | 121ms
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    select
+        a1_0.Username,
+        a1_0.Active,
+        a1_0.Email,
+        a1_0.Fullname,
+        a1_0.Password,
+        a1_0.Role 
+    from
+        Accounts a1_0 
+    where
+        a1_0.Username=?
+Hibernate: 
+    delete 
+    from
+        Accounts 
+    where
+        Username=?
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.77 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.802 s
+[INFO] Finished at: 2026-12-03T20:59:00+07:00
+[INFO] ------------------------------------------------------------------------

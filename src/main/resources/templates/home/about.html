@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Gọi layout chung: truyền <title> và <main> của trang này vào layout/base :: view(title, content) -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.about} · #{app.name}|">Về chúng tôi</title>
+</head>
+<body>
+<main>
+    <section class="page-hero about-hero">
+        <div class="container page-hero-inner">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{about.eyebrow}">VỀ CAREERPATH BOOKING</th:block></div>
+            <h1><th:block th:text="#{about.title1}">Mỗi lựa chọn tốt</th:block><br><span th:text="#{about.title2}">bắt đầu từ một cuộc trò chuyện.</span></h1>
+            <p th:text="#{about.intro}">Giới thiệu</p>
+            <div class="about-hero-art">
+                <div class="about-photo about-photo-one"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" th:alt="#{about.photo1}" alt=""></div>
+                <div class="about-photo about-photo-two"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80" th:alt="#{about.photo2}" alt=""></div>
+                <div class="about-quote"><th:block th:text="#{about.quote1}">Không cần có tất cả câu trả lời.</th:block><br><b th:text="#{about.quote2}">Chỉ cần biết nơi để bắt đầu.</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section mission-section">
+        <div class="container mission-grid">
+            <div class="eyebrow" th:text="#{about.mission.eyebrow}">LÝ DO CHÚNG TÔI Ở ĐÂY</div>
+            <div>
+                <h2 th:text="#{about.mission.title}">Định hướng không nên là hành trình đơn độc.</h2>
+                <p class="mission-copy" th:text="#{about.mission.text}">...</p>
+                <a class="text-link" th:href="@{/consultation/list}"><th:block th:text="#{about.mission.link}">Tìm người đồng hành</th:block> <span>↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section how-section">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" th:text="#{about.steps.eyebrow}">BẮT ĐẦU THẬT DỄ DÀNG</div>
+                    <h2 th:text="#{about.steps.title}">Bốn bước, gần hơn với mục tiêu.</h2>
+                    <p th:text="#{about.steps.subtitle}">...</p>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card"><div class="step-number">01 <span>↗</span></div><div class="step-icon">⌕</div>
+                    <h3 th:text="#{about.step1.title}">Khám phá</h3><p th:text="#{about.step1.text}">...</p></article>
+                <article class="step-card"><div class="step-number">02 <span>↗</span></div><div class="step-icon step-icon-orange">＋</div>
+                    <h3 th:text="#{about.step2.title}">Thêm vào giỏ</h3><p th:text="#{about.step2.text}">...</p></article>
+                <article class="step-card"><div class="step-number">03 <span>↗</span></div><div class="step-icon step-icon-lilac">✓</div>
+                    <h3 th:text="#{about.step3.title}">Xác nhận lịch</h3><p th:text="#{about.step3.text}">...</p></article>
+                <article class="step-card"><div class="step-number">04 <span>↗</span></div><div class="step-icon step-icon-green">✳</div>
+                    <h3 th:text="#{about.step4.title}">Bắt đầu hành trình</h3><p th:text="#{about.step4.text}">...</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container values-inner">
+            <div>
+                <div class="eyebrow" th:text="#{about.values.eyebrow}">NHỮNG ĐIỀU CHÚNG TÔI TIN</div>
+                <h2><th:block th:text="#{about.values.title1}">Lấy con người</th:block><br><th:block th:text="#{about.values.title2}">làm điểm bắt đầu.</th:block></h2>
+            </div>
+            <div class="value-list">
+                <div><span>01</span><b th:text="#{about.value1.title}">...</b><p th:text="#{about.value1.text}">...</p></div>
+                <div><span>02</span><b th:text="#{about.value2.title}">...</b><p th:text="#{about.value2.text}">...</p></div>
+                <div><span>03</span><b th:text="#{about.value3.title}">...</b><p th:text="#{about.value3.text}">...</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div>
+                <div class="eyebrow" th:text="#{about.cta.eyebrow}">SẴN SÀNG BẮT ĐẦU?</div>
+                <h2 th:text="#{about.cta.title}">Con đường của bạn, lựa chọn của bạn.</h2>
+            </div>
+            <a class="button button-orange" th:href="@{/consultation/list}"><th:block th:text="#{about.cta.button}">Khám phá gói tư vấn</th:block> <span>→</span></a>
+            <span class="closing-star">✳</span>
+        </div>
+    </section>
+</main>
+</body>
+</html>

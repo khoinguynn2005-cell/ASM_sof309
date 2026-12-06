@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Thanh menu khu quản trị, dùng chung cho mọi trang /admin/**.
+    Gọi: <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    Mục đang mở tô màu theo currentPath (GlobalModelAdvice).
+-->
+<nav class="admin-nav" th:fragment="nav" th:aria-label="#{menu.admin}">
+    <div class="container admin-nav-inner">
+        <a th:href="@{/admin/index}" th:classappend="${currentPath == '/admin/index' or currentPath == '/admin'} ? 'active'"
+           th:text="#{admin.nav.dashboard}">Tổng quan</a>
+        <a th:href="@{/admin/category/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/category')} ? 'active'"
+           th:text="#{admin.nav.category}">Loại tư vấn</a>
+        <a th:href="@{/admin/package/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/package')} ? 'active'"
+           th:text="#{admin.nav.package}">Gói tư vấn</a>
+        <a th:href="@{/admin/consultant/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/consultant')} ? 'active'"
+           th:text="#{admin.nav.consultant}">Chuyên viên</a>
+        <a th:href="@{/admin/account/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/account')} ? 'active'"
+           th:text="#{admin.nav.account}">Tài khoản</a>
+        <a th:href="@{/admin/booking/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/booking')} ? 'active'"
+           th:text="#{admin.nav.booking}">Lịch đặt</a>
+        <a th:href="@{/consultant/schedule}" th:text="#{menu.schedule}">Lịch tư vấn</a>
+        <a th:href="@{/admin/report/index}" th:classappend="${#strings.startsWith(currentPath, '/admin/report')} ? 'active'"
+           th:text="#{admin.nav.report}">Báo cáo</a>
+    </div>
+</nav>
+</body>
+</html>

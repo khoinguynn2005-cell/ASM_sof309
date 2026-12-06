@@ -1,0 +1,39 @@
+13858-2026-12-03T20:50:05.352+07:00  INFO 17324 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:50:05 | GET /home/help | user=- | role=GUEST | ALLOWED | 200 | 7ms
+13859-[ERROR] Tests run: 44, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 1.198 s <<< FAILURE! -- in GĐ1 – Trang chủ & gói tư vấn
+13860:[ERROR] poly.edu.tc.Gd1HomeConsultationTcTest.cons15 -- Time elapsed: 0.041 s <<< FAILURE!
+13861-java.lang.AssertionError: Model attribute 'keyword' expected:<> but was:<null>
+13862-	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+13863-	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+13864-	at org.springframework.test.web.servlet.result.ModelResultMatchers.lambda$attribute$1(ModelResultMatchers.java:74)
+13865-	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+13866-	at poly.edu.tc.Gd1HomeConsultationTcTest.cons15(Gd1HomeConsultationTcTest.java:211)
+13867-
+13868:[ERROR] poly.edu.tc.Gd1HomeConsultationTcTest.cons32 -- Time elapsed: 0.006 s <<< ERROR!
+13869-java.lang.NullPointerException: Cannot invoke "org.springframework.data.domain.Page.getContent()" because "p" is null
+13870-	at poly.edu.tc.TcSupport.allPackageIds(TcSupport.java:65)
+13871-	at poly.edu.tc.Gd1HomeConsultationTcTest.cons32(Gd1HomeConsultationTcTest.java:340)
+13872-
+13873-[INFO] Running GĐ1 – Hệ thống, trang khung, đa ngôn ngữ
+13874-2026-12-03T20:50:05.362+07:00  INFO 17324 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1SystemPagesTcTest]: Gd1SystemPagesTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13875-2026-12-03T20:50:05.362+07:00  INFO 17324 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.TcSupport]: TcSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13876-2026-12-03T20:50:05.365+07:00  INFO 17324 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1SystemPagesTcTest
+13877-2026-12-03T20:50:05.375+07:00  INFO 17324 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:50:05 | GET /auth/login | user=- | role=GUEST | ALLOWED | 200 | 3ms
+13878-Hibernate: 
+13879-    select
+13880-        a1_0.Username,
+--
+14917-2026-12-03T20:50:05.729+07:00  INFO 17324 --- [CareerPathBooking] [           main] poly.edu.interceptor.LogInterceptor      : [ACCESS] 03/12/2026 20:50:05 | GET /system/status | user=- | role=GUEST | ALLOWED | 200 | 3ms
+14918-[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.373 s <<< FAILURE! -- in GĐ1 – Hệ thống, trang khung, đa ngôn ngữ
+14919:[ERROR] poly.edu.tc.Gd1SystemPagesTcTest.adv02 -- Time elapsed: 0.021 s <<< FAILURE!
+14920-java.lang.AssertionError: Model attribute 'langUrlEn' expected:</consultation/search?keyword=cv&lang=en> but was:</consultation/search?lang=en>
+14921-	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+14922-	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+14923-	at org.springframework.test.web.servlet.result.ModelResultMatchers.lambda$attribute$1(ModelResultMatchers.java:74)
+14924-	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+14925-	at poly.edu.tc.Gd1SystemPagesTcTest.adv02(Gd1SystemPagesTcTest.java:103)
+14926-
+14927-[INFO] Running GĐ1 – Giới hạn upload trên server thật
+14928-2026-12-03T20:50:05.736+07:00  INFO 17324 --- [CareerPathBooking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [poly.edu.tc.Gd1UploadLimitTcTest]: Gd1UploadLimitTcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14929-2026-12-03T20:50:05.737+07:00  INFO 17324 --- [CareerPathBooking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration poly.edu.CareerPathBookingApplication for test class poly.edu.tc.Gd1UploadLimitTcTest
+14930-2026-12-03T20:50:05.822+07:00  INFO 17324 --- [CareerPathBooking] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+14931-

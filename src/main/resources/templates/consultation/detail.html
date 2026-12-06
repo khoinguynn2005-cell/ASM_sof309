@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+    Chi tiết gói tư vấn: /consultation/detail/{id}
+    Model: packageId, pkg (null nếu không tìm thấy), related (gói cùng loại)
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${pkg != null} ? |${pkg.name} · #{app.name}| : |#{consultation.detail.notFound.title} · #{app.name}|">Chi tiết gói</title>
+</head>
+<body>
+<main>
+    <!-- ===== Không tìm thấy gói (HTTP 404) ===== -->
+    <section class="page-body" th:if="${pkg == null}">
+        <div class="container">
+            <div class="empty-state">
+                <strong th:text="#{consultation.detail.notFound.title}">Không tìm thấy gói tư vấn</strong>
+                <p th:text="#{consultation.detail.notFound.text(${packageId})}">Không có gói tư vấn mã 999.</p>
+                <a class="button button-outline button-small" th:href="@{/consultation/list}" th:text="#{consultation.empty.back}">Xem tất cả</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Có gói ===== -->
+    <th:block th:unless="${pkg == null}">
+        <section class="page-body detail-section">
+            <div class="container">
+                <nav class="breadcrumb">
+                    <a th:href="@{/home/index}" th:text="#{menu.home}">Trang chủ</a> /
+                    <a th:href="@{/consultation/list}" th:text="#{menu.packages}">Gói tư vấn</a> /
+                    <a th:href="@{/consultation/category/{id}(id=${pkg.category.id})}" th:text="${pkg.category.name}">Loại</a> /
+                    <span th:text="${pkg.name}">Tên gói</span>
+                </nav>
+
+                <div class="detail-layout" th:classappend="${pkg.active} ? 'is-active' : 'is-inactive'">
+                    <div class="detail-image">
+                        <img th:src="@{${pkg.imageUrl}}"
+                             th:alt="${pkg.name}" alt="" referrerpolicy="no-referrer">
+                    </div>
+
+                    <div class="detail-info">
+                        <div class="detail-tags">
+                            <a class="category-pill" th:href="@{/consultation/category/{id}(id=${pkg.category.id})}" th:text="${pkg.category.name}">Loại</a>
+                            <th:block th:switch="${pkg.active}">
+                                <span class="badge badge-success" th:case="true" th:text="#{package.status.active}">Đang mở</span>
+                                <span class="badge badge-muted" th:case="*" th:text="#{package.status.inactive}">Tạm ngừng</span>
+                            </th:block>
+                            <span class="badge badge-warning" th:if="${pkg.recentlyAdded}" th:text="#{package.label.new}">MỚI</span>
+                        </div>
+
+                        <h1 th:text="${pkg.name}">Tên gói</h1>
+                        <p class="detail-description" th:text="${pkg.description ?: #messages.msg('consultation.detail.noDescription')}">Mô tả</p>
+
+                        <dl class="fact-list">
+                            <div>
+                                <dt th:text="#{consultation.detail.price}">Giá</dt>
+                                <dd class="fact-price" th:text="|${#numbers.formatDecimal(pkg.price, 0, 'POINT', 0, 'COMMA')} ₫|">450.000 ₫</dd>
+                            </div>
+                            <div>
+                                <dt th:text="#{consultation.detail.duration}">Thời lượng</dt>
+                                <dd th:text="#{package.minutes(${pkg.duration})}">60 phút</dd>
+                            </div>
+                            <div>
+                                <dt th:text="#{consultation.detail.code}">Mã gói</dt>
+                                <dd th:text="'#' + ${pkg.id}">#1</dd>
+                            </div>
+                            <div>
+                                <dt th:text="#{consultation.detail.createdDate}">Ngày mở</dt>
+                                <!-- Định dạng ngày: LocalDate -> 22/09/2026 -->
+                                <dd th:text="${#temporals.format(pkg.createdDate, 'dd/MM/yyyy')}">01/01/2026</dd>
+                            </div>
+                        </dl>
+
+                        <!-- Chuyên viên phụ trách -->
+                        <div class="consultant-box" th:if="${pkg.consultant != null}">
+                            <img class="consultant-avatar" th:if="${pkg.consultant.avatarUrl != null}"
+                                 th:src="@{${pkg.consultant.avatarUrl}}"
+                                 th:alt="${pkg.consultant.fullName}" alt="" referrerpolicy="no-referrer">
+                            <span class="consultant-avatar avatar" th:unless="${pkg.consultant.avatarUrl != null}"
+                                  th:text="${pkg.consultant.initials}">AT</span>
+                            <div>
+                                <small th:text="#{consultation.detail.consultant}">Chuyên viên phụ trách</small>
+                                <b th:text="${pkg.consultant.fullName}">Họ tên</b>
+                                <span th:text="${pkg.consultant.specialty}">Chuyên môn</span>
+                            </div>
+                        </div>
+
+                        <!--
+                            Chỉ gói đang mở mới cho đặt lịch; chỉ Khách / Student thấy nút (Consultant, Admin không đặt lịch).
+                            Thêm vào giỏ: đặt nhiều gói một lần · Đặt lịch gói này: đặt nhanh 1 gói (chọn sẵn qua ?packageId=)
+                        -->
+                        <div class="form-actions">
+                            <th:block th:if="${pkg.active and (currentUser == null or currentUser.student)}">
+                                <a class="button button-orange" th:href="@{/cart/add/{id}(id=${pkg.id})}">
+                                    <th:block th:text="#{cart.addButton}">Thêm vào giỏ</th:block> <span>+</span></a>
+                                <a class="button button-outline" th:href="@{/booking/form(packageId=${pkg.id})}"
+                                   th:text="#{consultation.detail.book}">Đặt lịch gói này</a>
+                            </th:block>
+                            <span class="alert alert-info" th:unless="${pkg.active}" th:text="#{consultation.detail.inactive}">Gói đang tạm ngừng nhận lịch.</span>
+                            <a class="button button-outline" th:href="@{/consultation/list}" th:text="#{consultation.detail.back}">Quay lại danh sách</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Gói tư vấn cùng loại ===== -->
+        <section class="section packages-section related-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow" th:text="#{consultation.related.eyebrow}">CÓ THỂ BẠN QUAN TÂM</div>
+                        <h2 th:text="#{consultation.related.title}">Gói tư vấn cùng loại</h2>
+                    </div>
+                    <a class="text-link" th:href="@{/consultation/category/{id}(id=${pkg.category.id})}">
+                        <th:block th:text="#{consultation.related.viewAll}">Xem cả loại</th:block> <span>↗</span></a>
+                </div>
+                <div class="empty-state" th:if="${#lists.isEmpty(related)}">
+                    <strong th:text="#{consultation.related.empty}">Chưa có gói khác cùng loại</strong>
+                </div>
+                <div class="package-grid" th:unless="${#lists.isEmpty(related)}">
+                    <th:block th:each="item : ${related}">
+                        <article th:replace="~{fragments/package-card :: card(${item}, false)}"></article>
+                    </th:block>
+                </div>
+            </div>
+        </section>
+    </th:block>
+</main>
+</body>
+</html>

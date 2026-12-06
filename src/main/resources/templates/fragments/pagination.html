@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Thanh phân trang dùng chung (QUERY-02): First, Previous, số trang, Next, Last + tổng số trang, tổng số bản ghi.
+    Gọi: <nav th:replace="~{fragments/pagination :: pager(${page}, ${pageLinks})}"></nav>
+      - page      : Page<?> của Spring Data (getTotalPages, getTotalElements, getNumber)
+      - pageLinks : List<PageLink> do Controller dựng (url đã giữ nguyên điều kiện tìm kiếm)
+-->
+<nav class="pager" th:fragment="pager(page, links)" th:if="${page.totalElements > 0}" th:aria-label="#{page.label}">
+    <div class="pager-info"
+         th:text="#{page.info(${page.number + 1}, ${page.totalPages}, ${page.totalElements})}">Trang 1/2 · 12 bản ghi</div>
+    <div class="pager-links">
+        <th:block th:each="l : ${links}">
+            <span class="pager-link" th:if="${l.disabled}" th:classappend="'pager-' + ${l.type}"
+                  th:text="#{${'page.' + l.type}}">«</span>
+            <a class="pager-link" th:unless="${l.disabled}" th:href="${l.url}"
+               th:classappend="|pager-${l.type} ${l.active ? 'active' : ''}|"
+               th:text="${l.type == 'number'} ? ${l.number} : #{${'page.' + l.type}}"
+               th:aria-current="${l.active} ? 'page'">1</a>
+        </th:block>
+    </div>
+</nav>
+</body>
+</html>

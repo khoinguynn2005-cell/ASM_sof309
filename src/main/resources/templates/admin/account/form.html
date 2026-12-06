@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+    Thêm / sửa tài khoản (ADMIN). Model: accountForm (editing = true khi sửa), roles.
+    Khi sửa: username không đổi được; mật khẩu để trống = giữ mật khẩu cũ.
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.account} · #{menu.admin}|">Tài khoản</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <form class="form-card" th:object="${accountForm}" method="post" novalidate
+                  th:action="*{editing} ? @{/admin/account/update} : @{/admin/account/create}">
+                <h2 class="section-title" th:text="*{editing} ? #{admin.account.edit(*{username})} : #{admin.account.create}">Thêm tài khoản</h2>
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+                <div class="alert alert-info" th:if="*{editing and username == currentUser.username}" th:text="#{admin.account.selfNote}">
+                    Đây là tài khoản của bạn.</div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="username"><th:block th:text="#{login.username}">Tên đăng nhập</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{username}" th:errorclass="is-invalid" maxlength="50" th:readonly="*{editing}">
+                        <span class="field-error" th:errors="*{username}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="password">
+                            <th:block th:text="#{login.password}">Mật khẩu</th:block>
+                            <span class="required" th:unless="*{editing}">*</span>
+                        </label>
+                        <input type="password" th:field="*{password}" th:errorclass="is-invalid" maxlength="50" autocomplete="new-password">
+                        <span class="field-hint" th:text="*{editing} ? #{admin.account.passwordKeep} : #{account.password.hint}">Ít nhất 6 ký tự</span>
+                        <span class="field-error" th:errors="*{password}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="fullname"><th:block th:text="#{account.fullname}">Họ tên</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{fullname}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{fullname}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="email"><th:block th:text="#{account.email}">Email</th:block> <span class="required">*</span></label>
+                        <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{email}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="role"><th:block th:text="#{account.role}">Vai trò</th:block> <span class="required">*</span></label>
+                        <!-- Phân quyền: chọn role -->
+                        <select th:field="*{role}" th:errorclass="is-invalid">
+                            <option th:each="r : ${roles}" th:value="${r}" th:text="#{${'role.' + r}}">Vai trò</option>
+                        </select>
+                        <span class="field-error" th:errors="*{role}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label>&nbsp;</label>
+                        <label class="checkbox"><input type="checkbox" th:field="*{active}">
+                            <span th:text="#{common.active}">Đang hoạt động</span></label>
+                    </div>
+                </div>
+                <input type="hidden" th:field="*{editing}">
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{common.save}">Lưu</button>
+                    <a class="button button-outline" th:href="@{/admin/account/index}" th:text="#{common.back}">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

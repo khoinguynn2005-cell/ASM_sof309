@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Header + menu dùng chung (giao diện từ lab1).
+    GlobalModelAdvice đưa vào Model cho mọi trang: currentPath, langUrlVi, langUrlEn,
+    currentUser (null = khách), cartCount.
+    Menu thay đổi theo vai trò: Khách / STUDENT / CONSULTANT / ADMIN.
+-->
+<header class="site-header" th:fragment="header">
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <a class="brand" th:href="@{/home/index}" th:aria-label="#{app.name}">
+                <span class="brand-mark"><span></span><span></span><span></span></span>
+                <span>CareerPath <b>Booking</b></span>
+            </a>
+            <div class="utility-actions">
+                <!-- Đổi ngôn ngữ: giữ nguyên trang hiện tại, chỉ thay ?lang= -->
+                <nav class="language-switch" th:aria-label="#{lang.choose}">
+                    <a th:href="${langUrlVi}" th:title="#{lang.vi}"
+                       th:classappend="${#locale.language == 'vi'} ? 'active'">VI</a>
+                    <span>|</span>
+                    <a th:href="${langUrlEn}" th:title="#{lang.en}"
+                       th:classappend="${#locale.language == 'en'} ? 'active'">EN</a>
+                </nav>
+                <span class="utility-divider"></span>
+                <span class="utility-caption" th:text="#{app.tagline}">Đồng hành cùng bạn trên mọi chặng đường</span>
+            </div>
+        </div>
+    </div>
+    <div class="nav-wrap">
+        <nav class="container main-nav" th:aria-label="#{menu.main}">
+            <button class="mobile-menu" type="button" th:aria-label="#{menu.open}" aria-expanded="false">☰</button>
+            <!-- th:classappend: trang nào đang mở thì menu đó được tô màu (class active) -->
+            <div class="nav-links">
+                <a class="nav-link" th:href="@{/home/index}" th:text="#{menu.home}"
+                   th:classappend="${currentPath == '/' or currentPath == '/home/index'} ? 'active'">Trang chủ</a>
+                <a class="nav-link" th:href="@{/consultation/list}" th:text="#{menu.packages}"
+                   th:classappend="${#strings.startsWith(currentPath, '/consultation')} ? 'active'">Gói tư vấn</a>
+
+                <!-- Khách + Student: đặt lịch, lịch đã đặt -->
+                <th:block th:if="${currentUser == null or currentUser.student}">
+                    <a class="nav-link" th:href="@{/booking/form}" th:text="#{menu.booking}"
+                       th:classappend="${#strings.startsWith(currentPath, '/booking/form') or #strings.startsWith(currentPath, '/booking/save')} ? 'active'">Đặt lịch</a>
+                    <a class="nav-link" th:href="@{/booking/list}" th:text="#{menu.myBookings}"
+                       th:classappend="${#strings.startsWith(currentPath, '/booking/list') or #strings.startsWith(currentPath, '/booking/detail')} ? 'active'">Lịch đã đặt</a>
+                </th:block>
+                <!-- Consultant: lịch được phân công -->
+                <a class="nav-link" th:if="${currentUser != null and currentUser.consultant}"
+                   th:href="@{/consultant/schedule}" th:text="#{menu.schedule}"
+                   th:classappend="${#strings.startsWith(currentPath, '/consultant')} ? 'active'">Lịch tư vấn</a>
+                <!-- Admin: khu quản trị -->
+                <a class="nav-link" th:if="${currentUser != null and currentUser.admin}"
+                   th:href="@{/admin/index}" th:text="#{menu.admin}"
+                   th:classappend="${#strings.startsWith(currentPath, '/admin')} ? 'active'">Quản trị</a>
+
+                <a class="nav-link" th:href="@{/home/about}" th:text="#{menu.about}"
+                   th:classappend="${currentPath == '/home/about'} ? 'active'">Về chúng tôi</a>
+                <a class="nav-link" th:href="@{/home/help}" th:text="#{menu.help}"
+                   th:classappend="${currentPath == '/home/help'} ? 'active'">Trợ giúp</a>
+            </div>
+
+            <div class="nav-account">
+                <!-- Giỏ đặt lịch: chỉ Khách và Student (đúng ma trận phân quyền /cart/**) -->
+                <a class="cart-link" th:if="${currentUser == null or currentUser.student}" th:href="@{/cart/index}"
+                   th:classappend="${#strings.startsWith(currentPath, '/cart')} ? 'active'">
+                    <span class="cart-icon" aria-hidden="true">▱</span>
+                    <span th:text="#{menu.cart}">Giỏ đặt lịch</span>
+                    <span class="cart-count" th:text="${cartCount}">0</span>
+                </a>
+
+                <!-- Chưa đăng nhập -->
+                <a class="button button-small button-outline" th:if="${currentUser == null}" th:href="@{/auth/login}">
+                    <span th:text="#{menu.login}">Đăng nhập</span> <span class="login-arrow">↗</span>
+                </a>
+
+                <!-- Đã đăng nhập: tên + menu thả xuống (hiện khi rê chuột / bấm vào) -->
+                <div class="profile-menu" th:if="${currentUser != null}">
+                    <button class="profile-trigger" type="button">
+                        <span class="avatar avatar-small" th:classappend="${currentUser.admin} ? 'avatar-admin'"
+                              th:text="${#strings.substring(currentUser.username, 0, 2).toUpperCase()}">ML</span>
+                        <span class="profile-name" th:text="${currentUser.fullname}">Họ tên</span>
+                        <span class="role-badge" th:text="#{${'role.' + currentUser.role}}">Vai trò</span>
+                        <span class="chevron">⌄</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        <th:block th:if="${currentUser.student}">
+                            <a th:href="@{/booking/list}" th:text="#{menu.myBookings}">Lịch đã đặt</a>
+                            <a th:href="@{/booking/my-packages}" th:text="#{menu.myPackages}">Gói đã từng đặt</a>
+                        </th:block>
+                        <a th:if="${currentUser.consultant}" th:href="@{/consultant/schedule}" th:text="#{menu.schedule}">Lịch tư vấn</a>
+                        <th:block th:if="${currentUser.admin}">
+                            <a th:href="@{/admin/index}" th:text="#{menu.admin}">Quản trị</a>
+                            <a th:href="@{/admin/booking/index}" th:text="#{admin.module.booking.title}">Lịch đặt</a>
+                            <a th:href="@{/admin/report/index}" th:text="#{admin.module.report.title}">Báo cáo</a>
+                        </th:block>
+                        <a th:href="@{/account/profile}" th:text="#{menu.profile}">Hồ sơ</a>
+                        <a th:href="@{/account/change-password}" th:text="#{menu.changePassword}">Đổi mật khẩu</a>
+                        <a th:href="@{/auth/logout}" th:text="#{menu.logout}">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

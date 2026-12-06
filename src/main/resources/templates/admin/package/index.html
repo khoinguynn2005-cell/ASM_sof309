@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+    Quản lý gói tư vấn /admin/package/index (ADMIN): lọc, sắp xếp, phân trang.
+    Model: page, packages, pageLinks, criteria, status (all|active|inactive), categories, sorts
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.package} · #{menu.admin}|">Gói tư vấn</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <div class="list-head">
+                <h2 class="section-title" th:text="#{admin.nav.package}">Gói tư vấn</h2>
+                <a class="button button-orange button-small" th:href="@{/admin/package/create}">
+                    <th:block th:text="#{admin.package.create}">Thêm gói</th:block> <span>+</span></a>
+            </div>
+
+            <form class="toolbar" th:action="@{/admin/package/index}" method="get">
+                <input type="search" name="keyword" th:value="${criteria.keyword}" th:placeholder="#{consultation.filter.keyword}">
+                <select name="category">
+                    <option value="" th:text="#{consultation.filter.all}">Tất cả loại</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"
+                            th:selected="${c.id == criteria.categoryId}">Loại</option>
+                </select>
+                <select name="status">
+                    <option value="all" th:selected="${status == 'all'}" th:text="#{admin.status.all}">Mọi trạng thái</option>
+                    <option value="active" th:selected="${status == 'active'}" th:text="#{package.status.active}">Đang mở</option>
+                    <option value="inactive" th:selected="${status == 'inactive'}" th:text="#{package.status.inactive}">Tạm ngừng</option>
+                </select>
+                <select name="sort">
+                    <option th:each="s : ${sorts}" th:value="${s}" th:text="#{${'sort.' + s}}" th:selected="${s == criteria.sort}">Mới nhất</option>
+                </select>
+                <button class="button button-primary button-small" type="submit" th:text="#{common.filter}">Lọc</button>
+                <a class="text-link" th:href="@{/admin/package/index}" th:text="#{common.reset}">Làm mới</a>
+            </form>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(packages)}">
+                <strong th:text="#{consultation.empty.title}">Không có gói tư vấn</strong>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(packages)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th th:text="#{cart.col.package}">Gói</th>
+                        <th th:text="#{consultation.filter.category}">Loại</th>
+                        <th th:text="#{booking.consultant}">Chuyên viên</th>
+                        <th class="right" th:text="#{consultation.detail.price}">Giá</th>
+                        <th class="right" th:text="#{consultation.detail.duration}">Thời lượng</th>
+                        <th th:text="#{booking.list.col.status}">Trạng thái</th>
+                        <th th:text="#{common.actions}">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${packages}" th:classappend="${!p.active} ? 'row-past'">
+                        <td class="mono" th:text="${p.id}">1</td>
+                        <td>
+                            <div class="cart-package">
+                                <img th:src="@{${p.imageUrl}}" alt="" referrerpolicy="no-referrer">
+                                <div>
+                                    <a th:href="@{/consultation/detail/{id}(id=${p.id})}" th:text="${p.name}">Tên gói</a>
+                                    <small class="muted" th:text="${#temporals.format(p.createdDate, 'dd/MM/yyyy')}">01/01/2026</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td th:text="${p.category.name}">Loại</td>
+                        <td th:text="${p.consultant != null} ? ${p.consultant.fullName} : '—'">Chuyên viên</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(p.price, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                        <td class="right" th:text="#{package.minutes(${p.duration})}">60 phút</td>
+                        <td>
+                            <th:block th:switch="${p.active}">
+                                <span class="badge badge-success" th:case="true" th:text="#{package.status.active}">Đang mở</span>
+                                <span class="badge badge-muted" th:case="*" th:text="#{package.status.inactive}">Tạm ngừng</span>
+                            </th:block>
+                        </td>
+                        <td class="nowrap">
+                            <a class="text-link" th:href="@{/admin/package/edit/{id}(id=${p.id})}" th:text="#{common.edit}">Sửa</a>
+                            <form class="inline-form" th:action="@{/admin/package/delete/{id}(id=${p.id})}" method="post"
+                                  th:data-confirm="#{common.confirmDelete}">
+                                <button class="link-button danger" type="submit" th:text="#{common.delete}">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav th:replace="~{fragments/pagination :: pager(${page}, ${pageLinks})}"></nav>
+        </div>
+    </section>
+</main>
+</body>
+</html>

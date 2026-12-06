@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+    Trang chủ /home/index (MVC-02). Giao diện từ lab1, nhưng KHÔNG còn viết cứng dữ liệu:
+    mọi gói tư vấn, chuyên viên, con số thống kê đều do HomeController đưa vào Model:
+      featuredPackages, featuredConsultants, categories, packageCount, bookingCount, consultantCount
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{app.name} · #{title.home}|">CareerPath Booking</title>
+</head>
+<body>
+<main>
+    <!-- ===== Hero: tên hệ thống, mô tả ngắn, ô tìm kiếm ===== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{home.hero.eyebrow}">CHỌN ĐÚNG HƯỚNG</th:block></div>
+                <h1><th:block th:text="#{home.hero.title1}">Mở lối tương lai,</th:block><br><span th:text="#{home.hero.title2}">bắt đầu từ hôm nay.</span></h1>
+                <p class="hero-description" th:text="#{home.hero.description}">Mô tả ngắn</p>
+                <!-- Tìm kiếm: GET /consultation/search?keyword=... (@RequestParam ở ConsultationController) -->
+                <form class="search-form" th:action="@{/consultation/search}" method="get" role="search">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input type="search" name="keyword" th:placeholder="#{home.search.placeholder}" th:aria-label="#{home.search.placeholder}">
+                    <button class="button button-orange" type="submit"><th:block th:text="#{home.search.button}">Tìm tư vấn</th:block> <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="hero-trust">
+                    <!-- chữ viết tắt của các chuyên viên tiêu biểu -->
+                    <div class="mini-avatars">
+                        <span th:each="c : ${featuredConsultants}" th:text="${c.initials}">AT</span><span>+</span>
+                    </div>
+                    <!-- #{key(${tham số})}: chèn số lượt đặt vào câu {0} trong file messages -->
+                    <span th:utext="#{home.hero.trust(${bookingCount})}">8 lượt đặt lịch</span>
+                </div>
+            </div>
+            <div class="hero-art" th:aria-label="#{home.hero.imageAlt}">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="hero-image"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=960&q=85" th:alt="#{home.hero.imageAlt}" alt=""></div>
+                <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+                <div class="floating-note"><span class="note-icon">↗</span><span><b th:text="#{home.hero.note1}">Định hướng rõ ràng</b><small th:text="#{home.hero.note2}">Từng bước đến mục tiêu</small></span></div>
+                <div class="hero-art-caption">YOUR NEXT CHAPTER<br><b>STARTS HERE.</b></div>
+            </div>
+            <div class="hero-bottom-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== Thống kê: lấy từ database ===== -->
+    <section class="stats-section">
+        <div class="container stats-inner">
+            <div class="stats-label"><span class="tiny-star">✳</span><span th:utext="#{home.stats.label}">NHỮNG CON SỐ</span></div>
+            <div class="stat"><strong th:text="${packageCount}">0</strong><span th:text="#{home.stats.packages}">Gói tư vấn</span></div>
+            <div class="stat"><strong th:text="${bookingCount}">0</strong><span th:text="#{home.stats.bookings}">Lượt đặt lịch</span></div>
+            <div class="stat"><strong th:text="${consultantCount}">0</strong><span th:text="#{home.stats.consultants}">Chuyên viên</span></div>
+            <div class="stats-footnote" th:utext="#{home.stats.footnote}">Cập nhật mỗi ngày</div>
+        </div>
+    </section>
+
+    <!-- ===== Gói tư vấn nổi bật = được đặt nhiều nhất ===== -->
+    <section class="section packages-section" id="consultations">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" th:text="#{home.packages.eyebrow}">GÓI TƯ VẤN NỔI BẬT</div>
+                    <h2 th:text="#{home.packages.title}">Chọn hướng đi của bạn.</h2>
+                    <p th:text="#{home.packages.subtitle}">...</p>
+                </div>
+                <a class="text-link" th:href="@{/consultation/list}"><th:block th:text="#{home.packages.viewAll}">Xem tất cả</th:block> <span>↗</span></a>
+            </div>
+
+            <!-- Lọc nhanh theo loại: /consultation/category/{id} (@PathVariable) -->
+            <div class="category-pills">
+                <a class="category-pill active" th:href="@{/consultation/list}"><th:block th:text="#{home.packages.all}">Tất cả</th:block> <span th:text="${packageCount}">0</span></a>
+                <a class="category-pill" th:each="cat : ${categories}"
+                   th:href="@{/consultation/category/{id}(id=${cat.id})}" th:text="${cat.name}">Loại</a>
+            </div>
+
+            <!-- Danh sách rỗng thì hiện thông báo, có dữ liệu thì hiện lưới thẻ -->
+            <div class="empty-state" th:if="${#lists.isEmpty(featuredPackages)}">
+                <strong th:text="#{home.packages.empty}">Chưa có gói tư vấn nổi bật</strong>
+            </div>
+            <div class="package-grid" th:unless="${#lists.isEmpty(featuredPackages)}">
+                <!-- Thẻ gói dùng fragment chung; st.first: gói đứng đầu (đặt nhiều nhất) gắn nhãn "Được yêu thích" -->
+                <!-- th:replace chạy TRƯỚC th:each nếu đặt chung 1 thẻ, nên tách th:each ra th:block bên ngoài -->
+                <th:block th:each="pkg, st : ${featuredPackages}">
+                    <article th:replace="~{fragments/package-card :: card(${pkg}, ${st.first})}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Gói tư vấn mới (GĐ2 - WEB-01): 4 gói đang mở tạo gần đây nhất ===== -->
+    <section class="section new-packages-section" th:unless="${#lists.isEmpty(newPackages)}">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" th:text="#{home.new.eyebrow}">GÓI TƯ VẤN MỚI</div>
+                    <h2 th:text="#{home.new.title}">Điều mới mẻ đang chờ bạn.</h2>
+                    <p th:text="#{home.new.subtitle}">Những gói tư vấn vừa được mở.</p>
+                </div>
+                <a class="text-link" th:href="@{/consultation/list(sort='newest')}"><th:block th:text="#{home.packages.viewAll}">Xem tất cả</th:block> <span>↗</span></a>
+            </div>
+            <div class="package-grid">
+                <th:block th:each="pkg : ${newPackages}">
+                    <article th:replace="~{fragments/package-card :: card(${pkg}, false)}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Chuyên viên tiêu biểu = nhiều lượt tư vấn nhất ===== -->
+    <section class="section consultants-section">
+        <div class="container">
+            <div class="section-heading consultant-heading">
+                <div>
+                    <div class="eyebrow" th:text="#{home.consultants.eyebrow}">NHỮNG NGƯỜI ĐỒNG HÀNH</div>
+                    <h2 th:text="#{home.consultants.title}">Đi xa hơn, cùng nhau.</h2>
+                    <p th:text="#{home.consultants.subtitle}">...</p>
+                </div>
+                <a class="text-link" th:href="@{/booking/form}"><th:block th:text="#{home.consultants.book}">Đặt lịch ngay</th:block> <span>↗</span></a>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(featuredConsultants)}">
+                <strong th:text="#{home.consultants.empty}">Chưa có chuyên viên</strong>
+            </div>
+            <div class="consultant-grid" th:unless="${#lists.isEmpty(featuredConsultants)}">
+                <article class="consultant-card" th:each="c : ${featuredConsultants}">
+                    <div class="consultant-photo">
+                        <img th:if="${c.avatarUrl != null}"
+                             th:src="@{${c.avatarUrl}}"
+                             th:alt="${c.fullName}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                        <!-- Chưa có ảnh: hiện chữ viết tắt của họ tên -->
+                        <div class="photo-initials" th:unless="${c.avatarUrl != null}" th:text="${c.initials}">AT</div>
+                    </div>
+                    <h3 th:text="${c.fullName}">Họ tên</h3>
+                    <p th:text="${c.specialty}">Chuyên môn</p>
+                    <div class="consultant-footer"><span th:text="${c.email}">email</span><span>↗</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div>
+                <div class="eyebrow" th:text="#{home.cta.eyebrow}">BƯỚC ĐẦU TIÊN LUÔN ĐÁNG GIÁ</div>
+                <h2 th:text="#{home.cta.title}">Câu chuyện tiếp theo là của bạn.</h2>
+            </div>
+            <a class="button button-orange" th:href="@{/booking/form}"><th:block th:text="#{home.cta.button}">Đặt lịch tư vấn</th:block> <span>→</span></a>
+            <span class="closing-star">✳</span>
+        </div>
+    </section>
+</main>
+</body>
+</html>

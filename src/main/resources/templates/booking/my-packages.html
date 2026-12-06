@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+    Gói đã từng đặt /booking/my-packages (Student). Model: packages (projection MyPackageView:
+    packageId, packageName, times, lastDate) - kết quả câu JPQL có GROUP BY, không tính lịch đã hủy.
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{menu.myPackages} · #{app.name}|">Gói đã từng đặt</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{booking.eyebrow}">ĐẶT LỊCH</th:block></div>
+            <h1 th:text="#{menu.myPackages}">Gói đã từng đặt</h1>
+            <p th:text="#{myPackages.subtitle}">Các gói bạn đã đặt (không tính lịch đã hủy).</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container">
+            <div class="empty-state" th:if="${#lists.isEmpty(packages)}">
+                <strong th:text="#{myPackages.empty}">Bạn chưa đặt gói nào</strong>
+                <div class="form-actions center">
+                    <a class="button button-primary button-small" th:href="@{/consultation/list}" th:text="#{menu.packages}">Gói tư vấn</a>
+                </div>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(packages)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th th:text="#{cart.col.package}">Gói</th>
+                        <th class="right" th:text="#{myPackages.times}">Số buổi đã đặt</th>
+                        <th th:text="#{myPackages.lastDate}">Buổi gần nhất</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p, st : ${packages}">
+                        <td th:text="${st.count}">1</td>
+                        <td><a th:href="@{/consultation/detail/{id}(id=${p.packageId})}" th:text="${p.packageName}">Gói</a></td>
+                        <td class="right" th:text="${p.times}">1</td>
+                        <td th:text="${#temporals.format(p.lastDate, 'dd/MM/yyyy')}">01/01/2026</td>
+                        <td class="nowrap"><a class="text-link" th:href="@{/cart/add/{id}(id=${p.packageId})}" th:text="#{myPackages.bookAgain}">Đặt lại</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

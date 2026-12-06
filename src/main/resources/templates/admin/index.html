@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+    Tổng quan quản trị /admin/index (ADMIN).
+    Model: categoryCount, packageCount, activePackageCount, consultantCount, bookingCount, modules, newBookings
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.admin} · #{app.name}|">Quản trị</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <h1 class="section-title" th:text="#{admin.title}">Bảng điều khiển</h1>
+
+            <!-- Số liệu lấy từ database (AdminController) -->
+            <div class="stat-cards">
+                <div class="stat-card"><span th:text="#{admin.stat.categories}">Loại tư vấn</span><strong th:text="${categoryCount}">0</strong></div>
+                <div class="stat-card">
+                    <span th:text="#{admin.stat.packages}">Gói tư vấn</span><strong th:text="${packageCount}">0</strong>
+                    <small th:text="#{admin.stat.activePackages(${activePackageCount})}">11 đang mở</small>
+                </div>
+                <div class="stat-card"><span th:text="#{admin.stat.consultants}">Chuyên viên</span><strong th:text="${consultantCount}">0</strong></div>
+                <div class="stat-card"><span th:text="#{admin.stat.bookings}">Lịch đặt</span><strong th:text="${bookingCount}">0</strong></div>
+            </div>
+
+            <h2 class="section-title" th:text="#{admin.modules}">Chức năng quản trị</h2>
+            <!-- th:each trên danh sách tên module; #{${...}}: ghép tên key rồi tra theo ngôn ngữ -->
+            <div class="module-grid">
+                <a class="module-card" th:each="m, st : ${modules}" th:href="@{|/admin/${m}/index|}">
+                    <span class="module-index" th:text="${#numbers.formatInteger(st.count, 2)}">01</span>
+                    <b th:text="#{${'admin.module.' + m + '.title'}}">Quản lý</b>
+                    <p th:text="#{${'admin.module.' + m + '.text'}}">Mô tả</p>
+                    <span class="text-link"><th:block th:text="#{admin.open}">Mở</th:block> ↗</span>
+                </a>
+            </div>
+
+            <h2 class="section-title form-section" th:text="#{admin.newBookings}">Lịch mới cần xác nhận</h2>
+            <div class="empty-state" th:if="${#lists.isEmpty(newBookings)}">
+                <strong th:text="#{admin.newBookings.empty}">Không có lịch mới</strong>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(newBookings)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{booking.list.col.code}">Mã</th>
+                        <th th:text="#{booking.list.col.booker}">Người đặt</th>
+                        <th class="right" th:text="#{booking.list.col.total}">Tổng tiền</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="b : ${newBookings}">
+                        <td class="nowrap"><b th:text="'#' + ${b.id}">#1</b><br>
+                            <small class="muted" th:text="${#temporals.format(b.bookingDate, 'dd/MM/yyyy')}">01/01/2026</small></td>
+                        <td><b th:text="${b.fullName}">Họ tên</b><br><small class="muted" th:text="${b.email}">email</small></td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(b.total, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                        <td class="nowrap"><a class="text-link" th:href="@{/admin/booking/detail/{id}(id=${b.id})}" th:text="#{admin.process}">Xử lý</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

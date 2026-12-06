@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Hồ sơ /account/profile (cần đăng nhập). Model: profileForm, account. Không hiện mật khẩu. -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.account} · #{app.name}|">Tài khoản</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{account.eyebrow}">TÀI KHOẢN</th:block></div>
+            <h1 th:text="#{account.title}">Tài khoản của bạn</h1>
+            <p th:text="#{account.subtitle}">Quản lý hồ sơ và mật khẩu.</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container booking-layout">
+            <form class="form-card" th:object="${profileForm}" th:action="@{/account/profile}" method="post" novalidate>
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label th:text="#{login.username}">Tên đăng nhập</label>
+                        <input type="text" th:value="${account.username}" disabled>
+                    </div>
+                    <div class="field">
+                        <label th:text="#{account.role}">Vai trò</label>
+                        <input type="text" th:value="${#messages.msg('role.' + account.role)}" disabled>
+                    </div>
+                    <div class="field full">
+                        <label for="fullname"><th:block th:text="#{account.fullname}">Họ tên</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{fullname}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{fullname}">Lỗi</span>
+                    </div>
+                    <div class="field full">
+                        <label for="email"><th:block th:text="#{account.email}">Email</th:block> <span class="required">*</span></label>
+                        <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{email}">Lỗi</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{common.save}">Lưu</button>
+                    <a class="button button-outline" th:href="@{/account/change-password}" th:text="#{menu.changePassword}">Đổi mật khẩu</a>
+                </div>
+            </form>
+            <aside class="booking-aside">
+                <h3 th:text="#{account.quickLinks}">Lối tắt</h3>
+                <ul>
+                    <li th:if="${currentUser.student}"><a class="text-link" th:href="@{/booking/list}" th:text="#{menu.myBookings}">Lịch đã đặt</a></li>
+                    <li th:if="${currentUser.student}"><a class="text-link" th:href="@{/booking/my-packages}" th:text="#{menu.myPackages}">Gói đã từng đặt</a></li>
+                    <li th:if="${currentUser.consultant}"><a class="text-link" th:href="@{/consultant/schedule}" th:text="#{menu.schedule}">Lịch tư vấn</a></li>
+                    <li th:if="${currentUser.admin}"><a class="text-link" th:href="@{/admin/index}" th:text="#{menu.admin}">Quản trị</a></li>
+                    <li><a class="text-link" th:href="@{/auth/logout}" th:text="#{menu.logout}">Đăng xuất</a></li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
+</body>
+</html>

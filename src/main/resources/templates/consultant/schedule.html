@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+    Lịch tư vấn /consultant/schedule (Consultant + Admin).
+    Model: details (BookingDetail), scope (upcoming | all), selectedConsultantId,
+           consultants (chỉ Admin, để lọc), linked (chỉ Consultant: tài khoản đã gắn hồ sơ chuyên viên chưa)
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{menu.schedule} · #{app.name}|">Lịch tư vấn</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{schedule.eyebrow}">LỊCH TƯ VẤN</th:block></div>
+            <h1 th:text="${currentUser.admin} ? #{schedule.titleAdmin} : #{schedule.title}">Lịch tư vấn của bạn</h1>
+            <p th:text="#{schedule.subtitle(${#lists.size(details)})}">Có 5 buổi</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container">
+            <div class="alert alert-info" th:if="${linked != null and !linked}" th:text="#{schedule.notLinked}">
+                Tài khoản chưa được gắn với hồ sơ chuyên viên.</div>
+
+            <!-- Bộ lọc: GET để giữ điều kiện trên URL -->
+            <form class="toolbar" th:action="@{/consultant/schedule}" method="get">
+                <select name="scope">
+                    <option value="upcoming" th:selected="${scope == 'upcoming'}" th:text="#{schedule.scope.upcoming}">Sắp tới</option>
+                    <option value="all" th:selected="${scope == 'all'}" th:text="#{schedule.scope.all}">Tất cả</option>
+                </select>
+                <select name="consultantId" th:if="${currentUser.admin}">
+                    <option value="" th:text="#{schedule.allConsultants}">Tất cả chuyên viên</option>
+                    <option th:each="c : ${consultants}" th:value="${c.id}" th:text="${c.fullName}"
+                            th:selected="${c.id == selectedConsultantId}">Chuyên viên</option>
+                </select>
+                <button class="button button-primary button-small" type="submit" th:text="#{common.filter}">Lọc</button>
+            </form>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(details)}">
+                <strong th:text="#{schedule.empty}">Không có buổi tư vấn nào</strong>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(details)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{booking.list.col.time}">Thời gian</th>
+                        <th th:text="#{cart.col.package}">Gói</th>
+                        <th th:if="${currentUser.admin}" th:text="#{booking.consultant}">Chuyên viên</th>
+                        <th th:text="#{schedule.student}">Người đặt</th>
+                        <th th:text="#{booking.list.col.status}">Trạng thái</th>
+                        <th th:text="#{booking.list.col.payment}">Thanh toán</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Buổi đã qua làm mờ bằng th:classappend -->
+                    <tr th:each="d : ${details}"
+                        th:classappend="${d.preferredDate.isBefore(#temporals.createToday())} ? 'row-past'">
+                        <td class="nowrap">
+                            <b th:text="${#temporals.format(d.preferredDate, 'dd/MM/yyyy')}">01/01/2026</b><br>
+                            <small class="muted" th:text="${d.preferredTime}">09:00-10:00</small>
+                        </td>
+                        <td th:text="${d.consultationPackage.name}">Gói</td>
+                        <td th:if="${currentUser.admin}" th:text="${d.consultant.fullName}">Chuyên viên</td>
+                        <td>
+                            <b th:text="${d.booking.fullName}">Họ tên</b><br>
+                            <small class="muted" th:text="|${d.booking.email} · ${d.booking.phone}|">email · sđt</small>
+                        </td>
+                        <td><th:block th:replace="~{fragments/status :: badge(${d.booking.status})}"></th:block></td>
+                        <td><span class="badge" th:classappend="${d.paid} ? 'badge-success' : 'badge-warning'"
+                                  th:text="${d.paid} ? #{booking.paid} : #{booking.unpaid}">Chưa thanh toán</span></td>
+                        <td class="nowrap"><a class="text-link" th:href="@{/booking/detail/{id}(id=${d.booking.id})}"
+                                              th:text="#{booking.list.viewDetail}">Chi tiết</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

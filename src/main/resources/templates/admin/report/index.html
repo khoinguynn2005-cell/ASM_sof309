@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+    Báo cáo thống kê /admin/report/index (REPORT-01, ADMIN). Không tính lịch đã hủy.
+    Model: revenue (doanh thu theo loại), customers (top 10 khách - native SQL), consultants (chuyên viên được đặt nhiều),
+           totalRevenue, totalSessions, maxRevenue, maxSessions (để vẽ thanh tỉ lệ bằng CSS)
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.report} · #{menu.admin}|">Báo cáo</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <h1 class="section-title" th:text="#{report.title}">Báo cáo thống kê</h1>
+            <p class="muted" th:text="#{report.note}">Không tính lịch đã hủy.</p>
+
+            <div class="stat-cards">
+                <div class="stat-card"><span th:text="#{report.totalRevenue}">Tổng doanh thu</span>
+                    <strong th:text="|${#numbers.formatDecimal(totalRevenue, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</strong></div>
+                <div class="stat-card"><span th:text="#{report.totalSessions}">Tổng lượt đặt</span><strong th:text="${totalSessions}">0</strong></div>
+                <div class="stat-card"><span th:text="#{report.customers}">Khách hàng có lịch</span><strong th:text="${#lists.size(customers)}">0</strong></div>
+                <div class="stat-card"><span th:text="#{report.consultantsBooked}">Chuyên viên có lịch</span><strong th:text="${#lists.size(consultants)}">0</strong></div>
+            </div>
+
+            <!-- ===== 1. Doanh thu theo loại tư vấn ===== -->
+            <h2 class="section-title form-section" th:text="#{report.revenue.title}">Doanh thu theo loại tư vấn</h2>
+            <div class="empty-state" th:if="${#lists.isEmpty(revenue)}"><strong th:text="#{report.empty}">Chưa có dữ liệu</strong></div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(revenue)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{consultation.filter.category}">Loại</th>
+                        <th class="right" th:text="#{report.revenue}">Tổng doanh thu</th>
+                        <th class="right" th:text="#{report.sessions}">Tổng lượt đặt</th>
+                        <th class="right" th:text="#{report.maxPrice}">Giá cao nhất</th>
+                        <th class="right" th:text="#{report.minPrice}">Giá thấp nhất</th>
+                        <th class="right" th:text="#{report.avgPrice}">Giá trung bình</th>
+                        <th class="bar-col"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${revenue}">
+                        <td th:text="${r.categoryName}">Loại</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(r.revenue, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <td class="right" th:text="${r.sessions}">0</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(r.maxPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(r.minPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(r.avgPrice, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <!-- Thanh ngang: độ dài = doanh thu / doanh thu lớn nhất -->
+                        <td class="bar-col"><span class="bar" th:style="|width: ${r.revenue * 100 / maxRevenue}%|"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===== 2. Top 10 khách hàng đặt lịch nhiều nhất (native SQL) ===== -->
+            <h2 class="section-title form-section" th:text="#{report.customers.title}">Top 10 khách hàng</h2>
+            <div class="empty-state" th:if="${#lists.isEmpty(customers)}"><strong th:text="#{report.empty}">Chưa có dữ liệu</strong></div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(customers)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th th:text="#{login.username}">Username</th>
+                        <th th:text="#{account.fullname}">Họ tên</th>
+                        <th class="right" th:text="#{report.bookingCount}">Số lịch</th>
+                        <th class="right" th:text="#{report.totalSpent}">Tổng tiền</th>
+                        <th th:text="#{report.firstBooking}">Ngày đặt đầu tiên</th>
+                        <th th:text="#{report.lastBooking}">Ngày đặt gần nhất</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c, st : ${customers}">
+                        <td th:text="${st.count}">1</td>
+                        <td class="mono" th:text="${c.username}">minhlinh</td>
+                        <td th:text="${c.fullname}">Họ tên</td>
+                        <td class="right" th:text="${c.bookingCount}">0</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(c.totalSpent, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <td th:text="${#temporals.format(c.firstBooking, 'dd/MM/yyyy')}">01/01/2026</td>
+                        <td th:text="${#temporals.format(c.lastBooking, 'dd/MM/yyyy')}">01/01/2026</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===== 3. Chuyên viên được đặt nhiều nhất ===== -->
+            <h2 class="section-title form-section" th:text="#{report.consultants.title}">Chuyên viên được đặt nhiều nhất</h2>
+            <div class="empty-state" th:if="${#lists.isEmpty(consultants)}"><strong th:text="#{report.empty}">Chưa có dữ liệu</strong></div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(consultants)}">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th th:text="#{report.consultantId}">Mã CV</th>
+                        <th th:text="#{account.fullname}">Tên</th>
+                        <th th:text="#{admin.consultant.specialty}">Chuyên môn</th>
+                        <th class="right" th:text="#{report.consultSessions}">Lượt tư vấn</th>
+                        <th class="right" th:text="#{report.relatedRevenue}">Doanh thu liên quan</th>
+                        <th class="bar-col"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${consultants}">
+                        <td class="mono" th:text="${c.consultantId}">1</td>
+                        <td th:text="${c.fullName}">Tên</td>
+                        <td th:text="${c.specialty ?: '—'}">Chuyên môn</td>
+                        <td class="right" th:text="${c.sessions}">0</td>
+                        <td class="right nowrap" th:text="|${#numbers.formatDecimal(c.revenue, 0, 'POINT', 0, 'COMMA')} ₫|">0</td>
+                        <td class="bar-col"><span class="bar bar-orange" th:style="|width: ${c.sessions * 100 / maxSessions}%|"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

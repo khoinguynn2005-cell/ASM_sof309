@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+    Thêm / sửa gói tư vấn (ADMIN). Model: packageForm (id null = thêm mới), categories, consultants
+    Ảnh: chọn file để upload (lưu vào uploads/packages) HOẶC nhập link / tên file vào ô "image".
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.package} · #{menu.admin}|">Gói tư vấn</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <form class="form-card" th:object="${packageForm}" method="post" enctype="multipart/form-data" novalidate
+                  th:action="*{id == null} ? @{/admin/package/create} : @{/admin/package/update}">
+                <h2 class="section-title"
+                    th:text="*{id == null} ? #{admin.package.create} : #{admin.package.edit(*{id})}">Thêm gói</h2>
+                <input type="hidden" th:field="*{id}">
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="name"><th:block th:text="#{admin.package.name}">Tên gói</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{name}" th:errorclass="is-invalid" maxlength="150">
+                        <span class="field-error" th:errors="*{name}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="categoryId"><th:block th:text="#{consultation.filter.category}">Loại</th:block> <span class="required">*</span></label>
+                        <!-- Chọn loại tư vấn từ database -->
+                        <select th:field="*{categoryId}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{admin.choose}">-- Chọn --</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Loại</option>
+                        </select>
+                        <span class="field-error" th:errors="*{categoryId}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="consultantId" th:text="#{consultation.detail.consultant}">Chuyên viên phụ trách</label>
+                        <select th:field="*{consultantId}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{admin.none}">-- Không --</option>
+                            <option th:each="c : ${consultants}" th:value="${c.id}"
+                                    th:text="${c.active} ? ${c.fullName} : |${c.fullName} (#{common.inactive})|">Chuyên viên</option>
+                        </select>
+                        <span class="field-error" th:errors="*{consultantId}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="price"><th:block th:text="#{admin.package.price}">Giá (₫)</th:block> <span class="required">*</span></label>
+                        <!-- type="text": với ô number, Thymeleaf bỏ qua @NumberFormat và hiện 350000.0 (Lab4 đã gặp) -->
+                        <input type="text" inputmode="decimal" th:field="*{price}" th:errorclass="is-invalid">
+                        <span class="field-error" th:errors="*{price}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="duration"><th:block th:text="#{admin.package.duration}">Thời lượng (phút)</th:block> <span class="required">*</span></label>
+                        <input type="number" th:field="*{duration}" th:errorclass="is-invalid" min="15" max="480" step="5">
+                        <span class="field-error" th:errors="*{duration}">Lỗi</span>
+                    </div>
+                    <div class="field full">
+                        <label for="description" th:text="#{admin.package.description}">Mô tả</label>
+                        <textarea th:field="*{description}" th:errorclass="is-invalid" maxlength="500"></textarea>
+                        <span class="field-error" th:errors="*{description}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="imageFile" th:text="#{admin.image.upload}">Tải ảnh lên</label>
+                        <input type="file" id="imageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.gif"
+                               th:classappend="${#fields.hasErrors('imageFile')} ? 'is-invalid'">
+                        <span class="field-hint" th:text="#{admin.image.hint}">JPG, PNG, WEBP, GIF ≤ 5MB</span>
+                        <span class="field-error" th:errors="*{imageFile}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="image" th:text="#{admin.image.ref}">Hoặc link ảnh</label>
+                        <input type="text" th:field="*{image}" th:errorclass="is-invalid" maxlength="255" placeholder="https://...">
+                        <span class="field-error" th:errors="*{image}">Lỗi</span>
+                    </div>
+                    <div class="field full" th:if="*{image != null and image != ''}">
+                        <label th:text="#{admin.image.current}">Ảnh hiện tại</label>
+                        <img class="image-preview" th:src="@{${packageForm.image.startsWith('http') or packageForm.image.startsWith('/') ? packageForm.image : '/images/' + packageForm.image}}"
+                             alt="" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="field full">
+                        <label class="checkbox"><input type="checkbox" th:field="*{active}">
+                            <span th:text="#{admin.package.activeLabel}">Đang mở nhận lịch</span></label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{common.save}">Lưu</button>
+                    <a class="button button-outline" th:href="@{/admin/package/index}" th:text="#{common.back}">Quay lại</a>
+                    <a class="text-link" th:if="*{id != null}" th:href="@{/consultation/detail/{id}(id=*{id})}"
+                       target="_blank" th:text="#{admin.viewPublic}">Xem trang công khai</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+    Layout chung cho mọi trang (MVC-07), cơ chế giống Lab4:
+    trang con gọi  th:replace="~{layout/base :: view(~{::title}, ~{::main})}"
+    -> truyền thẻ <title> và thẻ <main> của trang con vào 2 tham số title, content.
+    Header, menu, footer, thông báo flash chỉ viết 1 lần ở thư mục layout/, không copy sang từng trang.
+
+    th:lang: chỉ nhận vi/en (ngôn ngữ có file messages); ?lang=fr không còn ghi lang="fr" (BUG-04).
+-->
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="view(title, content)"
+      th:lang="${#locale.language == 'en'} ? 'en' : 'vi'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Tiêu đề trình duyệt: lấy thẻ <title> của trang con -->
+    <title th:replace="${title}">CareerPath Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- site.css: giao diện từ lab1; app.css: thành phần mới (form, bảng, nhãn trạng thái...) -->
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<!-- Header + menu -->
+<header th:replace="~{layout/header :: header}">HEADER</header>
+
+<!--
+    Thông báo flash dùng chung: Controller gọi
+      redirectAttributes.addFlashAttribute("successKey" | "errorKey", "key.trong.messages")
+      (+ "messageArg" nếu câu thông báo có {0})
+    rồi redirect -> trang đích hiện thông báo 1 lần.
+-->
+<div class="flash-area" th:if="${successKey != null or errorKey != null}">
+    <div class="container">
+        <div class="alert alert-success" th:if="${successKey != null}" th:text="#{${successKey}(${messageArg})}">Thành công</div>
+        <div class="alert alert-error" th:if="${errorKey != null}" th:text="#{${errorKey}(${messageArg})}">Lỗi</div>
+    </div>
+</div>
+
+<!-- Nội dung riêng của từng trang: thẻ <main> của trang con -->
+<main th:replace="${content}">CONTENT</main>
+
+<!-- Footer -->
+<footer th:replace="~{layout/footer :: footer}">FOOTER</footer>
+
+<script th:src="@{/js/site.js}"></script>
+</body>
+</html>

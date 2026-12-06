@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+    Xác nhận đặt lịch /booking/checkout (BOOKING-01) - cần đăng nhập Student.
+    Model: checkoutForm, items (giỏ), packageMap (gói đọc lại từ DB -> giá mới nhất),
+           consultantMap, problems (Map id gói -> danh sách key lỗi), total
+    Có lỗi ở bất kỳ gói nào thì không cho xác nhận, phải quay lại giỏ sửa.
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.checkout} · #{app.name}|">Xác nhận đặt lịch</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{booking.eyebrow}">ĐẶT LỊCH</th:block></div>
+            <h1 th:text="#{checkout.title}">Xác nhận đặt lịch</h1>
+            <p th:text="#{checkout.subtitle}">Kiểm tra lại các buổi tư vấn và thông tin liên hệ.</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container booking-layout">
+            <form class="form-card" th:object="${checkoutForm}" th:action="@{/booking/checkout}" method="post" novalidate>
+                <!-- Lỗi ở các buổi trong giỏ -->
+                <div class="alert alert-error" th:unless="${#maps.isEmpty(problems)}">
+                    <div>
+                        <b th:text="#{checkout.problems}">Một số buổi chưa hợp lệ</b>
+                        <a class="text-link" th:href="@{/cart/index}" th:text="#{checkout.backToCart}">Quay lại giỏ để sửa</a>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{cart.col.package}">Gói</th>
+                            <th th:text="#{booking.consultant}">Chuyên viên</th>
+                            <th th:text="#{booking.list.col.time}">Thời gian</th>
+                            <th class="right" th:text="#{consultation.detail.price}">Giá</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${items}" th:classappend="${problems.containsKey(item.packageId)} ? 'row-error'">
+                            <td>
+                                <b th:text="${item.packageName}">Gói</b>
+                                <ul class="cell-errors" th:if="${problems.containsKey(item.packageId)}">
+                                    <li th:each="key : ${problems[item.packageId]}" th:text="#{${key}}">Lỗi</li>
+                                </ul>
+                            </td>
+                            <td th:text="${item.consultantId != null and consultantMap.containsKey(item.consultantId)} ? ${consultantMap[item.consultantId].fullName} : '—'">Chuyên viên</td>
+                            <td class="nowrap">
+                                <th:block th:text="${item.preferredDate != null} ? ${#temporals.format(item.preferredDate, 'dd/MM/yyyy')} : '—'">01/01/2026</th:block>
+                                <br><small class="muted" th:text="${item.preferredTime ?: '—'}">09:00-10:00</small>
+                            </td>
+                            <td class="right nowrap"
+                                th:text="${packageMap.containsKey(item.packageId)} ? |${#numbers.formatDecimal(packageMap[item.packageId].price, 0, 'POINT', 0, 'COMMA')} ₫| : '—'">0 ₫</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3" class="right"><b th:text="#{booking.list.col.total}">Tổng tiền</b></td>
+                            <td class="right nowrap"><b th:text="|${#numbers.formatDecimal(total, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</b></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <h3 class="section-title form-section" th:text="#{checkout.contact}">Thông tin liên hệ</h3>
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="fullName"><th:block th:text="#{booking.fullName}">Họ tên</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{fullName}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{fullName}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="email"><th:block th:text="#{booking.email}">Email</th:block> <span class="required">*</span></label>
+                        <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{email}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="phone"><th:block th:text="#{booking.phone}">Số điện thoại</th:block> <span class="required">*</span></label>
+                        <input type="tel" th:field="*{phone}" th:errorclass="is-invalid" maxlength="11" inputmode="numeric">
+                        <span class="field-error" th:errors="*{phone}">Lỗi</span>
+                    </div>
+                    <div class="field full">
+                        <label for="note" th:text="#{booking.note}">Ghi chú</label>
+                        <textarea th:field="*{note}" th:errorclass="is-invalid" maxlength="255"></textarea>
+                        <span class="field-error" th:errors="*{note}">Lỗi</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-orange" type="submit" th:disabled="${!#maps.isEmpty(problems)}">
+                        <th:block th:text="#{checkout.submit}">Xác nhận đặt lịch</th:block> <span>→</span></button>
+                    <a class="button button-outline" th:href="@{/cart/index}" th:text="#{checkout.backToCart}">Quay lại giỏ</a>
+                </div>
+            </form>
+            <aside class="booking-aside">
+                <h3 th:text="#{booking.aside.title}">Lưu ý</h3>
+                <ul>
+                    <li th:text="#{checkout.aside.1}">...</li>
+                    <li th:text="#{checkout.aside.2}">...</li>
+                    <li th:text="#{checkout.aside.3}">...</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+    Giỏ đặt lịch /cart/index (CART-01). Giỏ lưu trong session (CartService @SessionScope).
+    Model: cartForm.items (List<CartItem>), total, consultants, timeSlots
+
+    Một form duy nhất bao cả bảng; mỗi nút gửi tới URL khác nhau bằng formaction:
+      Cập nhật giỏ -> /cart/update · Tiếp tục đặt lịch -> /cart/update?next=checkout
+      Bỏ gói -> /cart/remove/{id} · Xóa giỏ -> /cart/clear
+    th:field="*{items[__${st.index}__].consultantId}" -> name="items[0].consultantId" để Spring bind vào List.
+-->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{title.cart} · #{app.name}|">Giỏ đặt lịch</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div class="container">
+            <div class="eyebrow"><span class="eyebrow-star">✳</span> <th:block th:text="#{cart.eyebrow}">GIỎ ĐẶT LỊCH</th:block></div>
+            <h1 th:text="#{cart.title}">Giỏ đặt lịch</h1>
+            <p th:text="#{cart.subtitle}">Chọn chuyên viên, ngày và khung giờ cho từng gói rồi xác nhận một lần.</p>
+        </div>
+    </section>
+    <section class="page-body">
+        <div class="container">
+            <div class="empty-state" th:if="${#lists.isEmpty(cartForm.items)}">
+                <strong th:text="#{cart.empty}">Giỏ đặt lịch đang trống</strong>
+                <p th:text="#{cart.emptyHint}">Hãy xem các gói tư vấn.</p>
+                <div class="form-actions center">
+                    <a class="button button-primary button-small" th:href="@{/consultation/list}" th:text="#{menu.packages}">Gói tư vấn</a>
+                </div>
+            </div>
+
+            <form th:unless="${#lists.isEmpty(cartForm.items)}" th:object="${cartForm}" th:action="@{/cart/update}" method="post">
+                <div class="table-wrap">
+                    <table class="table cart-table">
+                        <thead>
+                        <tr>
+                            <th th:text="#{cart.col.package}">Gói tư vấn</th>
+                            <th th:text="#{booking.consultant}">Chuyên viên</th>
+                            <th th:text="#{booking.preferredDate}">Ngày</th>
+                            <th th:text="#{booking.preferredTime}">Khung giờ</th>
+                            <th class="right" th:text="#{consultation.detail.price}">Giá</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item, st : *{items}">
+                            <td>
+                                <input type="hidden" th:field="*{items[__${st.index}__].packageId}">
+                                <div class="cart-package">
+                                    <img th:src="@{${item.imageUrl}}" alt="" referrerpolicy="no-referrer">
+                                    <div>
+                                        <a th:href="@{/consultation/detail/{id}(id=${item.packageId})}" th:text="${item.packageName}">Gói</a>
+                                        <small class="muted" th:text="#{package.minutes(${item.duration})}">60 phút</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <select th:field="*{items[__${st.index}__].consultantId}" class="cell-input">
+                                    <option value="" th:text="#{booking.consultant.choose}">-- Chọn --</option>
+                                    <option th:each="c : ${consultants}" th:value="${c.id}" th:text="${c.fullName}">Chuyên viên</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="date" class="cell-input" th:field="*{items[__${st.index}__].preferredDate}"
+                                       th:min="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
+                            </td>
+                            <td>
+                                <select th:field="*{items[__${st.index}__].preferredTime}" class="cell-input">
+                                    <option value="" th:text="#{booking.preferredTime.choose}">-- Chọn --</option>
+                                    <option th:each="slot : ${timeSlots}" th:value="${slot}" th:text="${slot}">08:00-09:00</option>
+                                </select>
+                            </td>
+                            <td class="right nowrap" th:text="|${#numbers.formatDecimal(item.price, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</td>
+                            <td class="nowrap">
+                                <button class="link-button danger" type="submit"
+                                        th:formaction="@{/cart/remove/{id}(id=${item.packageId})}" th:text="#{cart.remove}">Bỏ</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="4" class="right"><b th:text="#{cart.total}">Tổng tạm tính</b></td>
+                            <td class="right nowrap"><b th:text="|${#numbers.formatDecimal(total, 0, 'POINT', 0, 'COMMA')} ₫|">0 ₫</b></td>
+                            <td></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <p class="field-hint" th:text="#{cart.hint}">Giá chính thức được tính lại ở bước xác nhận.</p>
+                <div class="form-actions">
+                    <button class="button button-orange" type="submit" th:formaction="@{/cart/update(next='checkout')}">
+                        <th:block th:text="#{cart.checkout}">Tiếp tục đặt lịch</th:block> <span>→</span></button>
+                    <button class="button button-outline" type="submit" th:text="#{cart.update}">Cập nhật giỏ</button>
+                    <a class="button button-outline" th:href="@{/consultation/list}" th:text="#{cart.continue}">Chọn thêm gói</a>
+                    <button class="link-button danger" type="submit" th:formaction="@{/cart/clear}"
+                            th:data-confirm="#{cart.clear.confirm}" th:text="#{cart.clear}">Xóa giỏ</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

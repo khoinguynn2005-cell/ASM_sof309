@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Thêm / sửa chuyên viên (ADMIN). Model: consultantForm (id null = thêm), consultantAccounts (tài khoản role CONSULTANT) -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: view(~{::title}, ~{::main})}">
+<head>
+    <title th:text="|#{admin.nav.consultant} · #{menu.admin}|">Chuyên viên</title>
+</head>
+<body>
+<main>
+    <nav th:replace="~{fragments/admin-nav :: nav}"></nav>
+    <section class="page-body">
+        <div class="container">
+            <form class="form-card" th:object="${consultantForm}" method="post" enctype="multipart/form-data" novalidate
+                  th:action="*{id == null} ? @{/admin/consultant/create} : @{/admin/consultant/update}">
+                <h2 class="section-title" th:text="*{id == null} ? #{admin.consultant.create} : #{admin.consultant.edit}">Thêm chuyên viên</h2>
+                <input type="hidden" th:field="*{id}">
+                <div class="alert alert-error" th:if="${#fields.hasErrors('*')}" th:text="#{form.checkAgain}">Vui lòng kiểm tra lại</div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="fullName"><th:block th:text="#{account.fullname}">Họ tên</th:block> <span class="required">*</span></label>
+                        <input type="text" th:field="*{fullName}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{fullName}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="email"><th:block th:text="#{account.email}">Email</th:block> <span class="required">*</span></label>
+                        <input type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{email}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="specialty" th:text="#{admin.consultant.specialty}">Chuyên môn</label>
+                        <input type="text" th:field="*{specialty}" th:errorclass="is-invalid" maxlength="100">
+                        <span class="field-error" th:errors="*{specialty}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="username" th:text="#{admin.consultant.account}">Tài khoản đăng nhập</label>
+                        <select th:field="*{username}" th:errorclass="is-invalid">
+                            <option value="" th:text="#{admin.none}">-- Không --</option>
+                            <option th:each="a : ${consultantAccounts}" th:value="${a.username}"
+                                    th:text="|${a.username} · ${a.fullname}|">tuan</option>
+                        </select>
+                        <span class="field-hint" th:text="#{admin.consultant.account.hint}">Tài khoản có vai trò Chuyên viên</span>
+                        <span class="field-error" th:errors="*{username}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="avatarFile" th:text="#{admin.image.upload}">Tải ảnh lên</label>
+                        <input type="file" id="avatarFile" name="avatarFile" accept=".jpg,.jpeg,.png,.webp,.gif"
+                               th:classappend="${#fields.hasErrors('avatarFile')} ? 'is-invalid'">
+                        <span class="field-error" th:errors="*{avatarFile}">Lỗi</span>
+                    </div>
+                    <div class="field">
+                        <label for="avatar" th:text="#{admin.image.ref}">Hoặc link ảnh</label>
+                        <input type="text" th:field="*{avatar}" th:errorclass="is-invalid" maxlength="255" placeholder="https://...">
+                        <span class="field-error" th:errors="*{avatar}">Lỗi</span>
+                    </div>
+                    <div class="field full">
+                        <label class="checkbox"><input type="checkbox" th:field="*{active}">
+                            <span th:text="#{common.active}">Đang hoạt động</span></label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit" th:text="#{common.save}">Lưu</button>
+                    <a class="button button-outline" th:href="@{/admin/consultant/index}" th:text="#{common.back}">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Thẻ gói tư vấn dùng chung cho trang chủ, danh sách và "gói cùng loại" ở trang chi tiết.
+    Gọi: <article th:replace="~{fragments/package-card :: card(${pkg}, ${st.first})}"></article>
+      - pkg     : đối tượng ConsultationPackage
+      - popular : true thì gắn nhãn "ĐƯỢC YÊU THÍCH"
+    Viết 1 lần ở đây, sửa giao diện thẻ thì cả 3 trang cùng đổi.
+-->
+<article class="package-card" th:fragment="card(pkg, popular)"
+         th:classappend="${pkg.active} ? 'is-active' : 'is-inactive'">
+    <div class="package-image">
+        <!-- pkg.imageUrl (ConsultationPackage.getImageUrl): ảnh mặc định / link ngoài / ảnh upload / /images/... -->
+        <img th:src="@{${pkg.imageUrl}}"
+             th:alt="${pkg.name}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="image-label" th:if="${popular}" th:text="#{package.label.popular}">ĐƯỢC YÊU THÍCH</span>
+        <span class="image-label label-new" th:if="${!popular and pkg.active and pkg.recentlyAdded}"
+              th:text="#{package.label.new}">MỚI</span>
+    </div>
+    <div class="package-content">
+        <div class="package-meta">
+            <a th:href="@{/consultation/category/{id}(id=${pkg.category.id})}"
+               th:text="${#strings.toUpperCase(pkg.category.name)}">LOẠI</a>
+            <!-- th:switch / th:case: hiển thị trạng thái theo cột Active -->
+            <th:block th:switch="${pkg.active}">
+                <span class="badge badge-success" th:case="true" th:text="#{package.status.active}">Đang mở</span>
+                <span class="badge badge-muted" th:case="*" th:text="#{package.status.inactive}">Tạm ngừng</span>
+            </th:block>
+        </div>
+        <h3 th:text="${pkg.name}">Tên gói</h3>
+        <p class="consultant-line" th:if="${pkg.consultant != null}">
+            <span class="avatar avatar-tiny" th:text="${pkg.consultant.initials}">AT</span>
+            <th:block th:text="${pkg.consultant.fullName}">Chuyên viên</th:block>
+        </p>
+        <div class="package-bottom">
+            <!-- Định dạng tiền: 450000.0 -> 450.000 ₫ -->
+            <strong th:text="|${#numbers.formatDecimal(pkg.price, 0, 'POINT', 0, 'COMMA')} ₫|">450.000 ₫</strong>
+            <span th:text="#{package.minutes(${pkg.duration})}">60 phút</span>
+        </div>
+        <!-- Link chi tiết đúng id: /consultation/detail/{id} -->
+        <div class="card-actions">
+            <a class="button button-card" th:href="@{/consultation/detail/{id}(id=${pkg.id})}">
+                <th:block th:text="#{package.detail}">Xem chi tiết</th:block> <span>→</span></a>
+            <!-- Thêm vào giỏ: gói đang mở + người xem là Khách/Student (currentUser từ GlobalModelAdvice) -->
+            <a class="button button-card button-cart" th:if="${pkg.active and (currentUser == null or currentUser.student)}"
+               th:href="@{/cart/add/{id}(id=${pkg.id})}" th:title="#{cart.addButton}" th:aria-label="#{cart.addButton}">+ ▱</a>
+        </div>
+    </div>
+</article>
+</body>
+</html>
