@@ -40,3 +40,4 @@ src/main/resources/db.properties
 
 ### File khoa tam cua Office (Word/Excel dang mo) ###
 ~$*
+.env

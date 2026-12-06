@@ -19,7 +19,7 @@ import org.testng.annotations.Listeners;
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @TestPropertySource(properties = "app.upload.dir=target/test-uploads")
-@Listeners(ExtentReportListener.class)
+@Listeners({ExtentReportListener.class, poly.edu.testlog.TestNgLogListener.class})
 public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
 
     @LocalServerPort
