@@ -8,8 +8,6 @@ import org.openqa.selenium.support.events.WebDriverListener;
 
 /**
  * Chế độ TRÌNH DIỄN (thuyết trình): làm chậm từng thao tác của trình duyệt để người xem kịp theo dõi.
- * Mặc định tự bật khi Chrome HIỆN (1500 ms) và tắt khi chạy ẩn/CI; chỉnh bằng -DslowMo=<mili giây> (0 = tắt).
- * Cách chọn tốc độ nằm ở BaseUiTest.openBrowser().
  *
  * Gắn vào WebDriver bằng EventFiringDecorator (xem BaseUiTest) nên MỌI Page Object và test đều được làm chậm
  * mà không phải sửa từng hàm:

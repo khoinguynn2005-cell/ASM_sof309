@@ -33,9 +33,6 @@
         <!-- surefire-testng chưa có bản 3.6.x -> ghim 3.5.6 cho cả plugin và 2 provider -->
         <surefire.version>3.5.6</surefire.version>
         <headless>false</headless>
-        <!-- Chế độ trình diễn: auto = Chrome hiện thì chậm 1500 ms/thao tác, headless (CI) thì không chậm.
-             Ghi đè: -DslowMo=2500 (chậm hơn) hoặc -DslowMo=0 (tắt). -->
-        <slowMo>auto</slowMo>
     </properties>
     <dependencies>
         <dependency>
@@ -193,7 +190,6 @@
                     <systemPropertyVariables>
                         <!-- Selenium: mặc định HIỆN Chrome trên máy dev; CI truyền -Dheadless=true để chạy ẩn -->
                         <headless>${headless}</headless>
-                        <slowMo>${slowMo}</slowMo>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
