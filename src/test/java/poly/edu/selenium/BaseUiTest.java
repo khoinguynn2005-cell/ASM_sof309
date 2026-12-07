@@ -23,9 +23,6 @@ import org.testng.annotations.Listeners;
 @Listeners({ExtentReportListener.class, poly.edu.testlog.TestNgLogListener.class})
 public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
 
-    /** Tốc độ mặc định khi Chrome hiện trên màn hình (mili giây mỗi thao tác). */
-    private static final long DEFAULT_SLOW_MO_MS = 1500;
-
     @LocalServerPort
     protected int port;
 
@@ -36,8 +33,7 @@ public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
     @BeforeClass(alwaysRun = true, dependsOnMethods = "springTestContextPrepareTestInstance")
     public void openBrowser() {
         ChromeOptions options = new ChromeOptions();
-        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
-        if (headless) {
+        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
             // Chạy ẩn (CI): tự đặt kích thước "màn hình ảo"
             options.addArguments("--headless=new", "--window-size=1366,900");
         } else {
@@ -47,13 +43,8 @@ public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
         }
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
         WebDriver chrome = new ChromeDriver(options);
-        // Chế độ trình diễn: làm chậm từng thao tác để người xem theo dõi kịp.
-        //  - Không truyền gì ("auto"): Chrome HIỆN -> chậm 1500 ms; Chrome ẨN (CI) -> không chậm.
-        //  - -DslowMo=2500: tự chọn tốc độ; -DslowMo=0: tắt hẳn (chạy nhanh dù Chrome hiện).
-        String slowMoProp = System.getProperty("slowMo", "auto");
-        long slowMo = (slowMoProp.isBlank() || "auto".equalsIgnoreCase(slowMoProp))
-                ? (headless ? 0 : DEFAULT_SLOW_MO_MS)
-                : Long.parseLong(slowMoProp);
+        // Chế độ trình diễn: -DslowMo=1500 làm chậm từng thao tác (mặc định 0 = tắt, CI không bị chậm)
+        long slowMo = Long.parseLong(System.getProperty("slowMo", "0"));
         driver = slowMo > 0
                 ? new EventFiringDecorator<>(new SlowMoListener(chrome, slowMo)).decorate(chrome)
                 : chrome;

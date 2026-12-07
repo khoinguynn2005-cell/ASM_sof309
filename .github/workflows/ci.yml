@@ -50,14 +50,7 @@ jobs:
           cache: maven
 
       - name: Chờ SQL Server sẵn sàng rồi nạp database.sql
-        run: |
-          for i in $(seq 1 30); do
-            docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1 && break
-            echo "SQL Server chưa sẵn sàng ($i)..."; sleep 3
-          done
-          docker cp database/database.sql ${{ job.services.mssql.id }}:/tmp/database.sql
-          # -f 65001: đọc file UTF-8 để giữ đúng tiếng Việt; -b: lỗi SQL -> step fail
-          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -f 65001 -i /tmp/database.sql
+        run: bash .github/scripts/load-database.sh ${{ job.services.mssql.id }}
 
       - name: Chạy nhóm smoke
         run: |
@@ -103,13 +96,7 @@ jobs:
           cache: maven
 
       - name: Chờ SQL Server sẵn sàng rồi nạp database.sql
-        run: |
-          for i in $(seq 1 30); do
-            docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1 && break
-            echo "SQL Server chưa sẵn sàng ($i)..."; sleep 3
-          done
-          docker cp database/database.sql ${{ job.services.mssql.id }}:/tmp/database.sql
-          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$DB_PASSWORD" -C -b -f 65001 -i /tmp/database.sql
+        run: bash .github/scripts/load-database.sh ${{ job.services.mssql.id }}
 
       - name: Chạy toàn bộ test (Chrome headless có sẵn trên runner)
         run: |
