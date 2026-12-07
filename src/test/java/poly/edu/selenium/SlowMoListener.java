@@ -8,6 +8,7 @@ import org.openqa.selenium.support.events.WebDriverListener;
 
 /**
  * Chế độ TRÌNH DIỄN (thuyết trình): làm chậm từng thao tác của trình duyệt để người xem kịp theo dõi.
+ * Bật bằng  -DslowMo=1500  (mili giây, mặc định 0 = tắt nên CI và lần chạy thường không bị chậm).
  *
  * Gắn vào WebDriver bằng EventFiringDecorator (xem BaseUiTest) nên MỌI Page Object và test đều được làm chậm
  * mà không phải sửa từng hàm:

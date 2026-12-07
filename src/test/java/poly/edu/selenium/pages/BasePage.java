@@ -45,6 +45,15 @@ public abstract class BasePage {
         WebElement oldPage = driver.findElement(By.tagName("html"));
         scrollToCenterAndClick(button);
         wait.until(ExpectedConditions.stalenessOf(oldPage));
+        waitForPageLoaded();
+    }
+
+    /**
+     * Trang cũ "stale" mới chỉ là trang mới BẮT ĐẦU tải. Chờ thêm readyState = complete, tránh lỗi ngẫu nhiên
+     * "Node with given id does not belong to the document" khi đọc URL / phần tử lúc trang đang thay (UI-05, 07/12/2026).
+     */
+    protected void waitForPageLoaded() {
+        wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
     }
 
     /** Như trên nhưng có hộp thoại confirm() của trình duyệt cần bấm OK trước. */
@@ -53,6 +62,7 @@ public abstract class BasePage {
         scrollToCenterAndClick(button);
         wait.until(ExpectedConditions.alertIsPresent()).accept();
         wait.until(ExpectedConditions.stalenessOf(oldPage));
+        waitForPageLoaded();
     }
 
     /**
