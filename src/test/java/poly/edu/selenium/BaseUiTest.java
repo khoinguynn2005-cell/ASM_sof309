@@ -3,7 +3,6 @@ package poly.edu.selenium;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.events.EventFiringDecorator;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.TestPropertySource;
@@ -11,8 +10,6 @@ import org.springframework.test.context.testng.AbstractTestNGSpringContextTests;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Listeners;
-
-import java.util.Map;
 
 /**
  * Lớp nền cho kịch bản Selenium (Y4): TestNG + Spring Boot chạy server thật ở cổng ngẫu nhiên.
@@ -44,20 +41,7 @@ public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
             options.addArguments("--start-maximized");
         }
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
-        // Tắt trình quản lý mật khẩu + cảnh báo "mật khẩu bị lộ" của Chrome. Tài khoản mẫu dùng 123456 nên vài giây
-        // sau khi đăng nhập Chrome bật hộp thoại cảnh báo, hộp thoại này chặn mọi thao tác gõ / bấm
-        // -> test chờ trang mới bị Timeout ngẫu nhiên (gặp ở UI-19, UI-20 ngày 07/12/2026).
-        options.setExperimentalOption("prefs", Map.of(
-                "credentials_enable_service", false,
-                "profile.password_manager_enabled", false,
-                "profile.password_manager_leak_detection", false));
-        options.addArguments("--disable-features=PasswordLeakDetection");
-        WebDriver chrome = new ChromeDriver(options);
-        // Chế độ trình diễn: -DslowMo=1500 làm chậm từng thao tác (mặc định 0 = tắt, CI không bị chậm)
-        long slowMo = Long.parseLong(System.getProperty("slowMo", "0"));
-        driver = slowMo > 0
-                ? new EventFiringDecorator<>(new SlowMoListener(chrome, slowMo)).decorate(chrome)
-                : chrome;
+        driver = new ChromeDriver(options);
         baseUrl = "http://localhost:" + port;
     }
 
