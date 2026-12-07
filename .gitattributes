@@ -1,2 +1,5 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Script shell luôn dùng LF (chạy trên runner Linux của GitHub Actions)
+*.sh text eol=lf
