@@ -3,7 +3,6 @@ package poly.edu.selenium;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.events.EventFiringDecorator;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.TestPropertySource;
@@ -42,12 +41,7 @@ public abstract class BaseUiTest extends AbstractTestNGSpringContextTests {
             options.addArguments("--start-maximized");
         }
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
-        WebDriver chrome = new ChromeDriver(options);
-        // Chế độ trình diễn: -DslowMo=1500 làm chậm từng thao tác (mặc định 0 = tắt, CI không bị chậm)
-        long slowMo = Long.parseLong(System.getProperty("slowMo", "0"));
-        driver = slowMo > 0
-                ? new EventFiringDecorator<>(new SlowMoListener(chrome, slowMo)).decorate(chrome)
-                : chrome;
+        driver = new ChromeDriver(options);
         baseUrl = "http://localhost:" + port;
     }
 
