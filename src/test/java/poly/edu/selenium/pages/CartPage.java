@@ -15,8 +15,6 @@ import java.util.List;
 public class CartPage extends BasePage {
 
     private static final By ROWS = By.cssSelector("table.cart-table tbody tr");
-    /** "Tiếp tục đặt lịch": lưu giỏ rồi sang /booking/checkout (formaction có next=checkout). */
-    private static final By CHECKOUT = By.cssSelector("button[formaction*='next=checkout']");
 
     public CartPage(WebDriver driver, String baseUrl) {
         super(driver, baseUrl);
@@ -43,13 +41,8 @@ public class CartPage extends BasePage {
     }
 
     /** Chọn chuyên viên đầu tiên (bỏ dòng "-- Chọn --") ở dòng row. */
-    public void chooseFirstConsultant(int row) {
-        new Select(field(row, "consultantId")).selectByIndex(1);
     }
 
-    /** Chọn khung giờ thứ slotIndex (1 = khung giờ đầu tiên, bỏ dòng "-- Chọn --") ở dòng row. */
-    public void chooseTimeSlot(int row, int slotIndex) {
-        new Select(field(row, "preferredTime")).selectByIndex(slotIndex);
     }
 
     /**
@@ -61,8 +54,5 @@ public class CartPage extends BasePage {
                 "arguments[0].value = arguments[1];", field(row, "preferredDate"), isoDate);
     }
 
-    /** Lưu giỏ rồi sang trang xác nhận đặt lịch. */
-    public void continueToCheckout() {
-        clickAndWaitForNewPage(driver.findElement(CHECKOUT));
     }
 }
